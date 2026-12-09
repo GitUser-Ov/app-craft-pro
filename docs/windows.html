@@ -1,0 +1,2892 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>光枢 · Prism — Windows 11 Fluent 2 × 空间液态玻璃工作台</title>
+  <style>
+    :root {
+      --font-sans: "Noto Sans SC", "Source Han Sans SC", sans-serif;
+
+      /* === Windows 11 Crystal Daylight Bloom × Ultra-Clear Spatial Liquid Glass === */
+      --wall-bg:
+        radial-gradient(56% 64% at 18% 24%, rgba(66, 154, 255, 0.88) 0%, transparent 62%),
+        radial-gradient(54% 60% at 80% 20%, rgba(255, 178, 120, 0.84) 0%, transparent 60%),
+        radial-gradient(58% 64% at 52% 82%, rgba(56, 208, 162, 0.78) 0%, transparent 64%),
+        radial-gradient(48% 54% at 86% 78%, rgba(164, 134, 255, 0.64) 0%, transparent 62%),
+        #C7DCF4;
+      --win-mica: rgba(238, 245, 255, 0.40);
+      --win-rail: rgba(255, 255, 255, 0.22);
+      --win-rim: rgba(255, 255, 255, 0.92);
+      --win-outer-line: rgba(255, 255, 255, 0.76);
+      --win-shadow:
+        0 44px 104px -22px rgba(8, 28, 66, 0.34),
+        0 14px 34px -10px rgba(8, 28, 66, 0.16),
+        inset 0 1.8px 0 rgba(255, 255, 255, 0.98);
+
+      --ink-primary: #091322;
+      --ink-secondary: rgba(9, 19, 34, 0.66);
+      --ink-muted: rgba(9, 19, 34, 0.46);
+
+      --accent: #0067C0;
+      --accent-bright: #0078D4;
+      --accent-soft: rgba(0, 103, 192, 0.13);
+      --emerald: #0D865E;
+      --emerald-bright: #34D399;
+      --amber: #D9651C;
+      --amber-bright: #FB923C;
+      --rose: #DF466E;
+      --danger: #C42B1C;
+
+      /* True Ice-Clear 3D Sculpted Spatial Liquid Glass Cards (Low-Alpha Core + Crisp Specular Bevel!) */
+      --slab-r: 20px;
+      --slab-bg: linear-gradient(154deg,
+        rgba(255, 255, 255, 0.48) 0%,
+        rgba(255, 255, 255, 0.16) 30%,
+        rgba(234, 246, 255, 0.12) 62%,
+        rgba(255, 255, 255, 0.36) 100%);
+      --slab-border: rgba(255, 255, 255, 0.88);
+      --slab-bevel-top: inset 0 2px 1px rgba(255, 255, 255, 1);
+      --slab-bevel-ramp: inset 0 16px 26px -12px rgba(255, 255, 255, 0.72);
+      --slab-bevel-bot: inset 0 -2px 1.6px rgba(82, 152, 236, 0.30);
+      --slab-prism-l: inset 1.5px 0 1.2px rgba(255, 255, 255, 0.94);
+      --slab-prism-r: inset -1.5px 0 1.6px rgba(66, 158, 255, 0.38);
+      --slab-shadow:
+        0 2px 6px rgba(10, 28, 60, 0.06),
+        0 16px 34px -14px rgba(14, 38, 82, 0.17),
+        0 26px 48px -20px rgba(0, 114, 224, 0.14);
+
+      --hero-bg:
+        radial-gradient(112% 106% at 22% 90%, rgba(16, 178, 124, 0.44) 0%, rgba(52, 204, 154, 0.20) 48%, transparent 82%),
+        radial-gradient(104% 98% at 86% 20%, rgba(252, 140, 58, 0.34) 0%, rgba(255, 192, 126, 0.14) 50%, transparent 82%),
+        linear-gradient(154deg, rgba(255, 255, 255, 0.50) 0%, rgba(236, 248, 255, 0.14) 46%, rgba(255, 255, 255, 0.38) 100%);
+      --hero-shadow:
+        var(--slab-bevel-top), var(--slab-bevel-ramp),
+        inset 0 -2px 1.6px rgba(255, 255, 255, 0.76),
+        inset 0 -20px 30px -14px rgba(18, 170, 122, 0.28),
+        var(--slab-prism-l), var(--slab-prism-r),
+        0 24px 48px -18px rgba(16, 136, 98, 0.26),
+        0 8px 18px -8px rgba(14, 36, 76, 0.14);
+
+      --hero-rose-bg:
+        radial-gradient(94% 94% at 50% 56%, rgba(238, 68, 116, 0.46) 0%, rgba(248, 132, 166, 0.22) 52%, rgba(255, 240, 246, 0.18) 100%),
+        linear-gradient(156deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 228, 238, 0.14) 48%, rgba(224, 68, 112, 0.22) 100%);
+      --hero-rose-ink: #3B0918;
+
+      --row-surface: rgba(255, 255, 255, 0.60);
+      --row-hover: rgba(255, 255, 255, 0.84);
+      --row-sep: rgba(11, 19, 32, 0.085);
+      --surface-subtle: rgba(255, 255, 255, 0.36);
+      --surface-hover: rgba(255, 255, 255, 0.56);
+      --border-subtle: rgba(11, 19, 32, 0.10);
+      --input-bg: rgba(255, 255, 255, 0.58);
+      --acrylic-menu: rgba(246, 250, 255, 0.86);
+      --overlay-glass-bg: linear-gradient(156deg, rgba(255, 255, 255, 0.94) 0%, rgba(242, 249, 255, 0.88) 52%, rgba(255, 255, 255, 0.92) 100%);
+      --detail-solid: #F5F9FE;
+      --splash-bg:
+        radial-gradient(50% 56% at 24% 26%, rgba(102, 178, 255, 0.50) 0%, transparent 64%),
+        radial-gradient(48% 54% at 76% 28%, rgba(255, 192, 144, 0.44) 0%, transparent 62%),
+        radial-gradient(52% 54% at 54% 78%, rgba(92, 220, 182, 0.40) 0%, transparent 64%),
+        #E6F0FB;
+      --droplet-pill-bg: linear-gradient(166deg, rgba(255, 255, 255, 0.88) 0%, rgba(226, 242, 255, 0.36) 50%, rgba(255, 255, 255, 0.72) 100%);
+      --droplet-pill-shadow:
+        0 6px 16px -6px rgba(0, 103, 192, 0.24),
+        inset 0 1.8px 1px rgba(255, 255, 255, 0.98),
+        inset 0 -1.4px 1.2px rgba(72, 156, 255, 0.28);
+      --glass-track-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(236, 246, 255, 0.18) 54%, rgba(255, 255, 255, 0.34) 100%);
+      --glass-track-shadow:
+        0 8px 22px -10px rgba(10, 28, 60, 0.14),
+        inset 0 1.4px 0.8px rgba(255, 255, 255, 0.92),
+        inset 0 -1px 1px rgba(90, 152, 232, 0.18);
+      --taskbar-bg: rgba(238, 246, 255, 0.62);
+      --taskbar-rim: rgba(255, 255, 255, 0.88);
+    }
+
+    [data-theme="dark"] {
+      --wall-bg:
+        radial-gradient(54% 62% at 20% 24%, rgba(26, 124, 248, 0.56) 0%, transparent 62%),
+        radial-gradient(52% 56% at 78% 22%, rgba(236, 114, 46, 0.38) 0%, transparent 60%),
+        radial-gradient(56% 60% at 52% 82%, rgba(18, 172, 124, 0.44) 0%, transparent 64%),
+        radial-gradient(46% 52% at 86% 78%, rgba(146, 86, 246, 0.32) 0%, transparent 62%),
+        #050912;
+      --win-mica: rgba(13, 19, 33, 0.58);
+      --win-rail: rgba(8, 12, 24, 0.34);
+      --win-rim: rgba(255, 255, 255, 0.22);
+      --win-outer-line: rgba(186, 222, 255, 0.20);
+      --win-shadow:
+        0 48px 116px -18px rgba(0, 0, 0, 0.88),
+        0 14px 36px -10px rgba(0, 0, 0, 0.68),
+        inset 0 1.2px 0 rgba(255, 255, 255, 0.28);
+
+      --ink-primary: #F5F8FD;
+      --ink-secondary: rgba(235, 242, 252, 0.68);
+      --ink-muted: rgba(218, 228, 244, 0.46);
+
+      --accent: #60CDFF;
+      --accent-bright: #93DFFF;
+      --accent-soft: rgba(96, 205, 255, 0.16);
+      --emerald: #34D399;
+      --emerald-bright: #6EE7B7;
+      --amber: #FB923C;
+      --amber-bright: #FDBA74;
+      --rose: #FB7185;
+      --danger: #FF6359;
+
+      --slab-bg: linear-gradient(154deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(22, 32, 52, 0.30) 28%,
+        rgba(10, 16, 28, 0.44) 62%,
+        rgba(255, 255, 255, 0.08) 100%);
+      --slab-border: rgba(255, 255, 255, 0.22);
+      --slab-bevel-top: inset 0 1.6px 0.9px rgba(255, 255, 255, 0.56);
+      --slab-bevel-ramp: inset 0 14px 24px -14px rgba(190, 228, 255, 0.22);
+      --slab-bevel-bot: inset 0 -1.5px 1.2px rgba(96, 205, 255, 0.30);
+      --slab-prism-l: inset 1.2px 0 1px rgba(255, 255, 255, 0.28);
+      --slab-prism-r: inset -1.2px 0 1.2px rgba(96, 205, 255, 0.32);
+      --slab-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.44),
+        0 18px 38px -16px rgba(0, 0, 0, 0.80),
+        0 24px 46px -22px rgba(64, 158, 255, 0.20);
+
+      --hero-bg:
+        radial-gradient(112% 106% at 22% 90%, rgba(22, 196, 136, 0.40) 0%, rgba(16, 128, 86, 0.20) 48%, transparent 82%),
+        radial-gradient(104% 98% at 86% 20%, rgba(246, 124, 48, 0.34) 0%, rgba(182, 82, 32, 0.14) 50%, transparent 82%),
+        linear-gradient(154deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 24, 42, 0.38) 48%, rgba(255, 255, 255, 0.07) 100%);
+      --hero-shadow:
+        var(--slab-bevel-top), var(--slab-bevel-ramp), var(--slab-bevel-bot),
+        inset 0 -18px 28px -14px rgba(24, 196, 134, 0.30),
+        var(--slab-prism-l), var(--slab-prism-r),
+        0 24px 48px -16px rgba(16, 185, 129, 0.28),
+        0 8px 20px -10px rgba(0, 0, 0, 0.72);
+
+      --hero-rose-bg:
+        radial-gradient(94% 94% at 50% 56%, rgba(238, 72, 120, 0.46) 0%, rgba(172, 46, 86, 0.24) 52%, rgba(18, 16, 28, 0.50) 100%),
+        linear-gradient(154deg, rgba(255, 255, 255, 0.11) 0%, rgba(38, 16, 26, 0.38) 50%, rgba(251, 113, 133, 0.20) 100%);
+      --hero-rose-ink: #FFF1F5;
+
+      --row-surface: rgba(20, 28, 44, 0.62);
+      --row-hover: rgba(30, 42, 66, 0.82);
+      --row-sep: rgba(255, 255, 255, 0.09);
+      --surface-subtle: rgba(255, 255, 255, 0.075);
+      --surface-hover: rgba(255, 255, 255, 0.12);
+      --border-subtle: rgba(255, 255, 255, 0.14);
+      --input-bg: rgba(255, 255, 255, 0.08);
+      --acrylic-menu: rgba(18, 24, 38, 0.90);
+      --overlay-glass-bg: linear-gradient(156deg, rgba(30, 40, 62, 0.86) 0%, rgba(16, 22, 36, 0.80) 54%, rgba(26, 36, 56, 0.84) 100%);
+      --detail-solid: #121827;
+      --splash-bg:
+        radial-gradient(50% 56% at 24% 26%, rgba(24, 114, 232, 0.38) 0%, transparent 64%),
+        radial-gradient(48% 54% at 76% 28%, rgba(226, 108, 44, 0.28) 0%, transparent 62%),
+        radial-gradient(52% 54% at 54% 78%, rgba(18, 158, 114, 0.32) 0%, transparent 64%),
+        #080D18;
+      --droplet-pill-bg: linear-gradient(166deg, rgba(255, 255, 255, 0.22) 0%, rgba(96, 205, 255, 0.14) 50%, rgba(255, 255, 255, 0.12) 100%);
+      --droplet-pill-shadow:
+        0 8px 20px -6px rgba(0, 0, 0, 0.52),
+        inset 0 1.4px 0.8px rgba(255, 255, 255, 0.62),
+        inset 0 -1.2px 1px rgba(96, 205, 255, 0.36);
+      --glass-track-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(16, 24, 40, 0.44) 56%, rgba(255, 255, 255, 0.06) 100%);
+      --glass-track-shadow:
+        0 10px 26px -10px rgba(0, 0, 0, 0.56),
+        inset 0 1.2px 0.8px rgba(255, 255, 255, 0.30),
+        inset 0 -1px 1px rgba(96, 205, 255, 0.18);
+      --taskbar-bg: rgba(14, 19, 32, 0.68);
+      --taskbar-rim: rgba(255, 255, 255, 0.16);
+    }
+
+    .flat-2d-compare .prism-slab,
+    .flat-2d-compare .prism-hero {
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+      backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important;
+    }
+    .flat-2d-compare .prism-slab::before,
+    .flat-2d-compare .prism-hero::before,
+    .flat-2d-compare .prism-slab::after,
+    .flat-2d-compare .prism-hero::after { opacity: 0 !important; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; height: 100dvh; overflow: hidden; overscroll-behavior: none;
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased; color: var(--ink-primary); background: var(--wall-bg);
+      transition: background 440ms ease, color 300ms ease;
+    }
+    button, nav, header, .win-chrome {
+      -webkit-user-select: none; user-select: none; touch-action: manipulation; font-family: var(--font-sans);
+    }
+    input {
+      font-family: var(--font-sans); font-size: 16px; color: var(--ink-primary);
+      background: var(--input-bg); border: 1px solid var(--border-subtle); outline: none;
+    }
+    .pressable { cursor: pointer; transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease, opacity 140ms ease; }
+    .pressable:active { transform: scale(0.965); }
+
+    /* =========================================================================
+     * AUTHENTIC WINDOWS 11 DESKTOP STAGE + MICA APP WINDOW
+     * ========================================================================= */
+    .win-desktop {
+      position: relative; width: 100%; height: 100dvh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px 20px 64px; overflow: hidden;
+    }
+    .bloom-field { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bloom-petal { position: absolute; border-radius: 50%; filter: blur(68px); will-change: transform; }
+    .bp1 { width: 520px; height: 420px; top: -80px; left: 8%; background: radial-gradient(circle, rgba(96, 174, 255, 0.56) 0%, transparent 72%); animation: wDriftA 22s ease-in-out infinite alternate; }
+    .bp2 { width: 480px; height: 420px; top: 8%; right: 8%; background: radial-gradient(circle, rgba(255, 196, 146, 0.52) 0%, transparent 72%); animation: wDriftB 25s ease-in-out infinite alternate; }
+    .bp3 { width: 540px; height: 440px; bottom: 4%; left: 32%; background: radial-gradient(circle, rgba(84, 218, 174, 0.48) 0%, transparent 72%); animation: wDriftC 24s ease-in-out infinite alternate; }
+    [data-theme="dark"] .bp1 { background: radial-gradient(circle, rgba(32, 118, 240, 0.38) 0%, transparent 72%); }
+    [data-theme="dark"] .bp2 { background: radial-gradient(circle, rgba(232, 112, 46, 0.30) 0%, transparent 72%); }
+    [data-theme="dark"] .bp3 { background: radial-gradient(circle, rgba(20, 168, 120, 0.32) 0%, transparent 72%); }
+    @keyframes wDriftA { from { transform: translate3d(0,0,0); } to { transform: translate3d(32px,24px,0); } }
+    @keyframes wDriftB { from { transform: translate3d(0,0,0); } to { transform: translate3d(-28px,26px,0); } }
+    @keyframes wDriftC { from { transform: translate3d(0,0,0); } to { transform: translate3d(24px,-22px,0); } }
+
+    .win-scale-slot {
+      position: relative; z-index: 2; width: 100%; flex: 1; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Authentic Windows 11 App Window (1220x744 Locked Proportions, 12px Corner Radius!) */
+    .win11-window {
+      position: relative; width: 1220px; height: 744px; border-radius: 12px;
+      background: var(--win-mica); border: 1px solid var(--win-outer-line);
+      backdrop-filter: blur(36px) saturate(215%); -webkit-backdrop-filter: blur(36px) saturate(215%);
+      box-shadow: var(--win-shadow); overflow: hidden; isolation: isolate;
+      display: flex; flex-direction: column; transform-origin: center center; flex-shrink: 0;
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, background 360ms ease;
+    }
+    /* Living Optical Silk Light Ribbons Inside Window so Every Glass Slab Refracts True Color! */
+    .win-ambient-silk { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .win-silk-pole { position: absolute; border-radius: 50%; filter: blur(66px); will-change: transform; }
+    .ws1 { width: 460px; height: 380px; top: -60px; left: 16%; background: radial-gradient(circle, rgba(78, 168, 255, 0.42) 0%, transparent 72%); animation: wDriftA 22s ease-in-out infinite alternate; }
+    .ws2 { width: 440px; height: 380px; top: 4%; right: 4%; background: radial-gradient(circle, rgba(255, 186, 128, 0.40) 0%, transparent 72%); animation: wDriftB 24s ease-in-out infinite alternate; }
+    .ws3 { width: 480px; height: 400px; bottom: -80px; left: 26%; background: radial-gradient(circle, rgba(64, 214, 168, 0.40) 0%, transparent 72%); animation: wDriftC 21s ease-in-out infinite alternate; }
+    .ws4 { width: 400px; height: 360px; bottom: -50px; right: 12%; background: radial-gradient(circle, rgba(244, 126, 178, 0.32) 0%, transparent 72%); animation: wDriftA 26s ease-in-out infinite alternate-reverse; }
+    [data-theme="dark"] .ws1 { background: radial-gradient(circle, rgba(32, 126, 255, 0.32) 0%, transparent 72%); }
+    [data-theme="dark"] .ws2 { background: radial-gradient(circle, rgba(238, 118, 48, 0.24) 0%, transparent 72%); }
+    [data-theme="dark"] .ws3 { background: radial-gradient(circle, rgba(20, 178, 128, 0.28) 0%, transparent 72%); }
+    [data-theme="dark"] .ws4 { background: radial-gradient(circle, rgba(228, 68, 134, 0.24) 0%, transparent 72%); }
+    .win11-window.is-minimized { transform: translateY(160px) scale(0.76) !important; opacity: 0; pointer-events: none; }
+    .optical-grain {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.018;
+      background-image: radial-gradient(rgba(11, 19, 32, 0.65) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+    [data-theme="dark"] .optical-grain { opacity: 0.028; background-image: radial-gradient(rgba(255, 255, 255, 0.5) 0.5px, transparent 0.5px); }
+
+    /* === ART-DIRECTED 3-ACT SPATIAL PRISM LAUNCH INSIDE WIN11 WINDOW === */
+    .launch-splash {
+      position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--splash-bg);
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1), filter 380ms ease;
+    }
+    .launch-splash.is-exit { opacity: 0; transform: scale(1.08); filter: blur(12px); pointer-events: none; }
+    .launch-splash.is-gone { display: none; }
+    #splashCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .splash-core { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    @property --beam-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+    @keyframes beamSpin { to { --beam-angle: 360deg; } }
+    .splash-emblem-ring {
+      position: relative; width: 104px; height: 104px; border-radius: 26px; padding: 2px;
+      transform: scale(0.48) rotate(-12deg); opacity: 0; filter: blur(10px);
+      transition: transform 520ms cubic-bezier(0.18, 1.28, 0.34, 1), opacity 260ms ease, filter 360ms ease;
+    }
+    .splash-emblem-ring::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px;
+      background: conic-gradient(from var(--beam-angle), #FFFFFF 0deg, #60CDFF 85deg, #34D399 170deg, #FB923C 255deg, #F472B6 315deg, #FFFFFF 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      animation: beamSpin 2.2s linear infinite;
+    }
+    .launch-splash.is-emblem .splash-emblem-ring { transform: scale(1) rotate(0deg); opacity: 1; filter: blur(0); }
+    .splash-emblem {
+      position: relative; width: 100%; height: 100%; border-radius: 24px;
+      background: radial-gradient(90% 90% at 24% 18%, rgba(255, 255, 255, 0.90) 0%, rgba(206, 236, 255, 0.36) 46%, rgba(16, 185, 129, 0.16) 78%, rgba(255, 255, 255, 0.56) 100%);
+      box-shadow: inset 0 2px 1.2px rgba(255, 255, 255, 0.96), 0 24px 60px -12px rgba(0, 103, 192, 0.42);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    [data-theme="dark"] .splash-emblem {
+      background: radial-gradient(90% 90% at 24% 18%, rgba(255, 255, 255, 0.28) 0%, rgba(30, 82, 152, 0.46) 48%, rgba(16, 120, 88, 0.32) 82%, rgba(255, 255, 255, 0.14) 100%);
+      box-shadow: inset 0 1.8px 1px rgba(255, 255, 255, 0.66), 0 26px 64px -10px rgba(0, 120, 212, 0.52);
+    }
+    .splash-emblem::after {
+      content: ""; position: absolute; inset: -45%;
+      background: linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.90) 50%, transparent 62%);
+      transform: translateX(-115%);
+    }
+    .launch-splash.is-emblem .splash-emblem::after { animation: emblemSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.10s forwards; }
+    @keyframes emblemSweep { to { transform: translateX(115%); } }
+    .splash-brand {
+      text-align: center; opacity: 0; transform: translateY(10px); filter: blur(12px); letter-spacing: 0.24em;
+      transition: opacity 400ms ease 80ms, transform 460ms cubic-bezier(0.22, 1, 0.36, 1) 80ms, filter 420ms ease 80ms, letter-spacing 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+    }
+    .launch-splash.is-emblem .splash-brand { opacity: 1; transform: translateY(0); filter: blur(0); letter-spacing: -0.02em; }
+    .splash-title { font-size: 28px; font-weight: 500; }
+    .splash-sub { font-size: 12px; color: var(--ink-secondary); margin-top: 5px; letter-spacing: 0.18em; opacity: 0.78; }
+
+    .cascade-item { transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease; }
+    .is-hydrating .cascade-item { opacity: 0; transform: translateY(14px) scale(0.98); }
+    .cascade-d1 { transition-delay: 20ms; }
+    .cascade-d2 { transition-delay: 65ms; }
+    .cascade-d3 { transition-delay: 110ms; }
+
+    /* === WINDOWS 11 NATIVE TITLE BAR === */
+    .win-titlebar {
+      position: relative; z-index: 25; height: 48px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 0 0 14px; border-bottom: 1px solid var(--row-sep);
+    }
+    .win-tb-left { display: flex; align-items: center; gap: 10px; min-width: 240px; }
+    .win-nav-toggle {
+      width: 34px; height: 32px; border-radius: 6px; border: none; background: transparent;
+      color: var(--ink-primary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .win-nav-toggle:hover { background: var(--surface-hover); }
+    .win-app-mark {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: linear-gradient(145deg, #60CDFF 0%, #0067C0 68%, #10B981 100%);
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 103, 192, 0.34), inset 0 1px 0.8px rgba(255, 255, 255, 0.85);
+    }
+    .win-app-name { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .win-app-badge {
+      font-size: 10.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-subtle); color: var(--ink-secondary);
+    }
+
+    /* Center Windows 11 Global Command Search Capsule (Unified 3D Liquid Glass!) */
+    .win-cmd-trigger {
+      width: 344px; height: 32px; border-radius: 999px; padding: 0 7px 0 13px;
+      background: var(--glass-track-bg); border: 1px solid var(--slab-border);
+      backdrop-filter: blur(20px) saturate(195%); -webkit-backdrop-filter: blur(20px) saturate(195%);
+      box-shadow: var(--glass-track-shadow);
+      color: var(--ink-secondary); font-size: 12.5px;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+      transition: background 180ms ease, box-shadow 180ms ease, transform 140ms ease;
+    }
+    .win-cmd-trigger:hover { background: var(--droplet-pill-bg); color: var(--ink-primary); }
+    .win-kbd {
+      font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: var(--droplet-pill-bg); color: var(--ink-muted); border: 1px solid var(--slab-border);
+      box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.72);
+    }
+
+    /* Right Title Bar Tools + Authentic Windows 11 Caption Controls (Min / Max / Close) */
+    .win-tb-right { display: flex; align-items: center; height: 100%; }
+    .win-tb-tools { display: flex; align-items: center; gap: 6px; padding-right: 10px; }
+    .win-pill-btn {
+      height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--slab-border);
+      background: var(--glass-track-bg); color: var(--ink-primary); font-size: 11.5px; font-weight: 500;
+      backdrop-filter: blur(18px) saturate(190%); -webkit-backdrop-filter: blur(18px) saturate(190%);
+      box-shadow: inset 0 1.2px 0.8px rgba(255, 255, 255, 0.72), 0 4px 12px -6px rgba(10, 28, 60, 0.16);
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    }
+    [data-theme="dark"] .win-pill-btn { box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.28), 0 4px 12px -6px rgba(0, 0, 0, 0.48); }
+    .win-pill-btn:hover { background: var(--droplet-pill-bg); }
+    .win-pill-btn.is-on {
+      background: linear-gradient(155deg, rgba(26, 138, 232, 0.84) 0%, rgba(0, 103, 192, 0.90) 100%);
+      border-color: rgba(255, 255, 255, 0.52); color: #FFFFFF;
+      box-shadow: inset 0 1.5px 0.8px rgba(255, 255, 255, 0.58), 0 6px 16px -6px rgba(0, 103, 192, 0.44);
+    }
+    [data-theme="dark"] .win-pill-btn.is-on {
+      background: linear-gradient(155deg, rgba(118, 212, 255, 0.88) 0%, rgba(64, 178, 245, 0.92) 100%);
+      border-color: rgba(255, 255, 255, 0.45); color: #051124; font-weight: 600;
+    }
+
+    /* Live Windows Focus Session 3D Liquid Glass Capsule (Elastic Surface-Tension Bloom, ZERO Hard Cut!) */
+    .win-focus-pill {
+      height: 28px; max-width: 0; padding: 0; margin-right: -6px; border-radius: 999px;
+      border: 0px solid rgba(52, 211, 153, 0.48); overflow: hidden; white-space: nowrap;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.58) 0%, rgba(52, 211, 153, 0.20) 56%, rgba(16, 185, 129, 0.26) 100%);
+      backdrop-filter: blur(20px) saturate(200%); -webkit-backdrop-filter: blur(20px) saturate(200%);
+      box-shadow: inset 0 1.4px 0.8px rgba(255, 255, 255, 0.88), 0 6px 16px -6px rgba(15, 138, 97, 0.32);
+      color: var(--emerald); font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      opacity: 0; pointer-events: none; transform: scale(0.58);
+      transition:
+        max-width 420ms cubic-bezier(0.22, 1.28, 0.36, 1),
+        padding 360ms cubic-bezier(0.22, 1.24, 0.36, 1),
+        margin-right 360ms ease,
+        transform 440ms cubic-bezier(0.18, 1.38, 0.34, 1),
+        opacity 220ms ease;
+    }
+    [data-theme="dark"] .win-focus-pill {
+      background: linear-gradient(155deg, rgba(52, 211, 153, 0.24) 0%, rgba(16, 120, 86, 0.30) 100%);
+      box-shadow: inset 0 1.2px 0.7px rgba(255, 255, 255, 0.34), 0 6px 18px -6px rgba(16, 185, 129, 0.36);
+    }
+    .win-focus-pill.is-live {
+      max-width: 152px; padding: 0 12px; margin-right: 0; border-width: 1px;
+      opacity: 1; pointer-events: auto; transform: scale(1);
+    }
+    /* Airborne Optical Droplet + Refractive Liquid Slipstream Tail Flying From Trigger Button -> Title Bar Pill */
+    .focus-flight-drop, .focus-flight-tail {
+      position: absolute; left: 0; top: 0; border-radius: 50%; z-index: 95;
+      pointer-events: none; opacity: 0; will-change: transform, opacity;
+    }
+    .focus-flight-drop {
+      width: 20px; height: 20px;
+      background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #6EE7B7 44%, #0D865E 100%);
+      box-shadow: 0 0 22px rgba(52, 211, 153, 0.78), inset 0 1.5px 1px #FFFFFF;
+    }
+    .focus-flight-tail {
+      width: 14px; height: 14px;
+      background: radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.88) 0%, rgba(52, 211, 153, 0.56) 65%, transparent 100%);
+      filter: blur(1.5px);
+    }
+    .win-spin-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      border: 1.8px solid rgba(16, 185, 129, 0.25); border-top-color: var(--emerald);
+      animation: laSpin 1.3s linear infinite;
+    }
+    @keyframes laSpin { to { transform: rotate(360deg); } }
+
+    /* Authentic Windows 11 Minimize / Maximize / Close Caption Buttons */
+    .win-captions { display: flex; align-items: stretch; height: 100%; }
+    .win-cap-btn {
+      width: 46px; height: 100%; border: none; background: transparent; color: var(--ink-primary);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .win-cap-btn:hover { background: var(--surface-hover); }
+    .win-cap-btn.is-close:hover { background: #C42B1C; color: #FFFFFF; }
+
+    /* === WINDOWS 11 BODY: LEFT NAVIGATIONVIEW RAIL + MAIN WORKSPACE === */
+    .win-body {
+      position: relative; z-index: 4; flex: 1; min-height: 0; display: flex; overflow: hidden;
+    }
+    .win-nav-rail {
+      position: relative; width: 204px; flex-shrink: 0; padding: 12px 10px 14px;
+      background: var(--win-rail); border-right: 1px solid var(--row-sep);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .win-nav-rail.is-collapsed { width: 62px; }
+    .win-nav-group { position: relative; display: flex; flex-direction: column; gap: 4px; }
+
+    /* Signature Windows 11 Vertical Glowing Active Indicator Pill (Spring Stretch!) */
+    .win-nav-pill {
+      position: absolute; left: 2px; top: 0; width: 3.5px; height: 20px; border-radius: 999px;
+      background: var(--accent); box-shadow: 0 0 10px rgba(0, 120, 212, 0.55);
+      pointer-events: none; z-index: 4; will-change: transform;
+    }
+    .win-nav-btn {
+      position: relative; height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--ink-secondary); font-size: 13.5px; font-weight: 500;
+      display: flex; align-items: center; gap: 11px; cursor: pointer; white-space: nowrap; overflow: hidden;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .win-nav-btn:hover { background: var(--surface-hover); color: var(--ink-primary); }
+    .win-nav-btn.is-active {
+      background: var(--droplet-pill-bg); color: var(--ink-primary); font-weight: 600;
+      border-color: var(--slab-border); box-shadow: var(--droplet-pill-shadow);
+    }
+    .win-nav-btn.is-active svg { color: var(--accent); }
+    .win-nav-rail.is-collapsed .win-nav-label { opacity: 0; pointer-events: none; }
+
+    .win-nav-footer { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--row-sep); padding-top: 10px; }
+    .win-primary-btn {
+      height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.46);
+      background: linear-gradient(155deg, rgba(24, 140, 236, 0.86) 0%, rgba(0, 103, 192, 0.92) 100%);
+      backdrop-filter: blur(18px) saturate(195%); -webkit-backdrop-filter: blur(18px) saturate(195%);
+      color: #FFFFFF; font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; white-space: nowrap; overflow: hidden;
+      box-shadow: inset 0 1.6px 0.9px rgba(255, 255, 255, 0.62), inset 0 -1.4px 1px rgba(0, 56, 128, 0.24), 0 10px 22px -8px rgba(0, 103, 192, 0.48);
+    }
+    [data-theme="dark"] .win-primary-btn {
+      background: linear-gradient(155deg, rgba(118, 214, 255, 0.90) 0%, rgba(56, 174, 244, 0.94) 100%);
+      border-color: rgba(255, 255, 255, 0.48); color: #051124;
+      box-shadow: inset 0 1.5px 0.8px rgba(255, 255, 255, 0.72), 0 10px 24px -8px rgba(96, 205, 255, 0.36);
+    }
+    .win-primary-btn:hover { filter: brightness(1.06); }
+
+    /* Main Content Stage */
+    .win-stage {
+      position: relative; flex: 1; min-width: 0; padding: 18px 22px 20px; overflow: hidden; display: flex;
+    }
+    .tab-pane { display: none; width: 100%; height: 100%; gap: 18px; }
+    .tab-pane.is-active { display: flex; }
+
+    /* === TRUE 3D LIQUID GLASS SLABS + WINDOWS 11 REVEAL FRESNEL GLINT === */
+    .prism-slab, .prism-hero {
+      position: relative; border-radius: var(--slab-r);
+      background: var(--slab-bg); border: 1.2px solid var(--slab-border);
+      backdrop-filter: blur(24px) saturate(195%) contrast(1.04);
+      -webkit-backdrop-filter: blur(24px) saturate(195%) contrast(1.04);
+      box-shadow: var(--slab-bevel-top), var(--slab-bevel-ramp), var(--slab-bevel-bot), var(--slab-prism-l), var(--slab-prism-r), var(--slab-shadow);
+      overflow: hidden; isolation: isolate;
+      transition: box-shadow 260ms ease, background 340ms ease;
+    }
+    .prism-slab::before, .prism-hero::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px;
+      background: radial-gradient(240px circle at var(--mx, 25%) var(--my, 18%),
+        rgba(255, 255, 255, 0.96) 0%, rgba(96, 205, 255, 0.42) 32%, rgba(255, 255, 255, 0.18) 65%, transparent 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      pointer-events: none; z-index: 4;
+    }
+    .prism-slab::after, .prism-hero::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(280px circle at var(--mx, 25%) var(--my, 18%),
+        rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.06) 40%, transparent 72%);
+      pointer-events: none; z-index: 3; opacity: 0.78;
+    }
+    [data-theme="dark"] .prism-slab::after, [data-theme="dark"] .prism-hero::after {
+      background: radial-gradient(280px circle at var(--mx, 25%) var(--my, 18%),
+        rgba(176, 224, 255, 0.14) 0%, rgba(96, 205, 255, 0.04) 42%, transparent 72%);
+    }
+    .prism-hero.is-spatial-hero { background: var(--hero-bg); box-shadow: var(--hero-shadow); }
+    .prism-hero.is-rose { background: var(--hero-rose-bg); color: var(--hero-rose-ink); }
+
+    /* === TAB 0: PANORAMIC 2-COLUMN WORKBENCH === */
+    .col-left { flex: 1.24; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+    .col-right { position: relative; flex: 0.96; min-width: 0; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+
+    .win-head-bar { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 2px; }
+    .win-eyebrow { font-size: 12px; font-weight: 500; color: var(--ink-secondary); margin-bottom: 2px; }
+    .win-greet { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+    .win-greet span { font-weight: 300; }
+    .status-chips { display: flex; gap: 8px; align-items: center; }
+    .soft-chip {
+      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .soft-chip.is-green { background: rgba(15, 138, 97, 0.12); color: var(--emerald); }
+
+    /* Unified Optical Telemetry Hero Card */
+    .hero-card { padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 5; }
+    .hero-metrics { display: flex; align-items: flex-end; justify-content: space-between; position: relative; z-index: 5; }
+    .optic-row { display: flex; align-items: baseline; gap: 5px; }
+    .optic-num { display: inline-flex; font-size: 58px; font-weight: 240; letter-spacing: -0.045em; line-height: 1; height: 60px; overflow: hidden; }
+    .optic-num.is-sub { font-size: 34px; font-weight: 300; height: 36px; }
+    .optic-slot { display: inline-block; height: 1em; line-height: 1em; overflow: hidden; }
+    .optic-reel { display: flex; flex-direction: column; transition: transform 480ms cubic-bezier(0.22, 1.15, 0.36, 1), filter 240ms ease; }
+    .optic-reel.is-blur { filter: blur(2.6px); }
+    .optic-reel span { height: 1em; line-height: 1em; display: flex; align-items: center; justify-content: center; }
+    .optic-unit { font-size: 14px; font-weight: 500; color: var(--ink-secondary); }
+
+    /* Concentric Inner Radius: Outer 20px - Padding ~10px -> 12px Chamber */
+    .chamber {
+      position: relative; z-index: 5; height: 52px; border-radius: 12px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.24); border: 1px solid rgba(255, 255, 255, 0.56);
+      box-shadow: inset 0 2px 6px rgba(11, 28, 48, 0.12); cursor: pointer;
+    }
+    [data-theme="dark"] .chamber { background: rgba(0, 0, 0, 0.28); border-color: rgba(255, 255, 255, 0.16); }
+    #meniscusCanvas { width: 100%; height: 100%; display: block; }
+    .vernier-zone { position: relative; z-index: 5; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.32); }
+    [data-theme="dark"] .vernier-zone { border-top-color: rgba(255, 255, 255, 0.10); }
+    #vernierCanvas { width: 100%; height: 54px; display: block; cursor: grab; touch-action: none; }
+
+    /* Control Duo */
+    .control-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; height: 162px; flex-shrink: 0; }
+    .ctrl-card { padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ctrl-head { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .mini-gooey { position: relative; height: 72px; display: flex; align-items: center; justify-content: center; z-index: 5; }
+    .gooey-blobs { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; filter: url(#liquidWaterTension) drop-shadow(0 8px 14px rgba(0, 103, 192, 0.26)); }
+    .g-blob { position: absolute; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #EAF4FF 0%, #7BB8FF 48%, #0078D4 100%); will-change: transform; }
+    .g-blob.c { width: 44px; height: 44px; }
+    .g-blob.s { width: 36px; height: 36px; }
+    .gooey-icons { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .g-btn {
+      position: absolute; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.80);
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.50) 0%, transparent 58%, rgba(255, 255, 255, 0.20) 100%);
+      box-shadow: inset 0 1.4px 1px rgba(255, 255, 255, 0.96); color: #051A3B; display: flex; align-items: center; justify-content: center; pointer-events: auto; cursor: pointer;
+    }
+    .g-btn.s { width: 38px; height: 38px; }
+    .pulse-stage { position: relative; z-index: 5; height: 70px; display: flex; align-items: center; justify-content: center; }
+    .p-ring { position: absolute; border-radius: 50%; border: 1.1px solid rgba(255, 255, 255, 0.48); animation: pBreath 3s ease-out infinite; }
+    .p-ring.r1 { width: 44px; height: 44px; }
+    .p-ring.r2 { width: 68px; height: 68px; animation-delay: 0.9s; }
+    .p-ring.r3 { width: 90px; height: 90px; animation-delay: 1.8s; }
+    @keyframes pBreath { 0% { transform: scale(0.75); opacity: 0.85; } 100% { transform: scale(1.16); opacity: 0.08; } }
+    .p-pearl {
+      position: relative; z-index: 2; width: 32px; height: 32px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, rgba(255, 224, 234, 0.88) 46%, rgba(224, 72, 112, 0.72) 100%);
+      box-shadow: 0 6px 16px rgba(224, 72, 112, 0.42), inset 0 1.6px 1px #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.92); cursor: pointer;
+    }
+    .ctrl-foot { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; opacity: 0.86; }
+    /* Authentic Windows 11 Fluent Toggle Switch */
+    .fluent-switch {
+      width: 42px; height: 22px; border-radius: 999px; padding: 3px;
+      background: rgba(255, 255, 255, 0.28); border: 1.2px solid rgba(255, 255, 255, 0.65);
+      display: flex; align-items: center; cursor: pointer; transition: background 200ms ease;
+    }
+    .fluent-switch.is-on { background: var(--accent); border-color: transparent; }
+    .fluent-switch i { width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; transition: transform 240ms cubic-bezier(0.22, 1.25, 0.36, 1); }
+    [data-theme="dark"] .fluent-switch.is-on i { background: #051124; }
+    .fluent-switch.is-on i { transform: translateX(20px); }
+
+    /* === RIGHT FOCUS QUEUE (ZERO STRIKETHROUGH + HUMAN COMPLETION + SNAPPY ZOOM DETAIL) === */
+    .queue-shell {
+      position: relative; flex: 1; min-height: 0; padding: 16px 16px 14px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .queue-head { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 5; }
+    .queue-head h2 { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .ai-human-tip {
+      position: relative; z-index: 5; padding: 10px 12px; border-radius: 12px;
+      background: var(--accent-soft); border: 1px solid rgba(0, 103, 192, 0.16);
+      font-size: 12px; line-height: 1.5; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tip-adopt {
+      height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.48);
+      background: linear-gradient(155deg, rgba(24, 140, 236, 0.86) 0%, rgba(0, 103, 192, 0.92) 100%);
+      color: #FFFFFF; font-size: 11.5px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+      box-shadow: inset 0 1.3px 0.7px rgba(255, 255, 255, 0.56), 0 5px 14px -5px rgba(0, 103, 192, 0.42);
+    }
+    [data-theme="dark"] .tip-adopt {
+      background: linear-gradient(155deg, rgba(118, 214, 255, 0.90) 0%, rgba(56, 174, 244, 0.94) 100%);
+      color: #051124;
+    }
+
+    .win-task-list {
+      position: relative; z-index: 5; flex: 1; min-height: 0; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 8px; padding-right: 2px;
+      -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 14px), transparent 100%);
+      mask-image: linear-gradient(180deg, #000 calc(100% - 14px), transparent 100%);
+    }
+    .win-task-list::-webkit-scrollbar { width: 4px; }
+    .win-task-list::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 999px; }
+
+    .win-row {
+      position: relative; border-radius: 13px; background: var(--row-surface);
+      border: 1px solid var(--border-subtle); padding: 11px 12px;
+      display: flex; align-items: center; gap: 11px; cursor: pointer; overflow: hidden;
+      transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+    }
+    .win-row:hover { background: var(--row-hover); border-color: rgba(0, 103, 192, 0.28); }
+    .win-row.is-return-echo { animation: returnEcho 620ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes returnEcho { 0% { background: var(--accent-soft); border-color: var(--accent); } 100% { background: var(--row-surface); } }
+    .win-row::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(105deg, transparent 20%, rgba(52, 211, 153, 0.24) 50%, transparent 80%);
+      transform: translateX(-120%); opacity: 0;
+    }
+    .win-row.is-celebrating::after { animation: doneSheen 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes doneSheen { 0% { transform: translateX(-110%); opacity: 1; } 100% { transform: translateX(120%); opacity: 0; } }
+
+    .check-hit {
+      position: relative; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+      border: none; background: transparent; cursor: pointer; flex-shrink: 0;
+    }
+    .check-orb {
+      width: 22px; height: 22px; border-radius: 50%; border: 1.8px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 280ms cubic-bezier(0.22, 1.45, 0.36, 1), background 200ms ease, border-color 200ms ease;
+    }
+    .check-orb svg path { stroke-dasharray: 26; stroke-dashoffset: 26; transition: stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1) 40ms; }
+    .win-row.is-done .check-orb, .detail-ghost.is-done .check-orb {
+      background: linear-gradient(145deg, var(--emerald-bright), var(--emerald)); border-color: transparent;
+      box-shadow: 0 3px 10px rgba(15, 138, 97, 0.34); transform: scale(1.04);
+    }
+    .win-row.is-done .check-orb svg path, .detail-ghost.is-done .check-orb svg path { stroke-dashoffset: 0; }
+    .spark-dot {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--emerald-bright); pointer-events: none;
+      animation: sparkPop 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sparkPop { 0% { transform: translate(0,0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0.2); opacity: 0; } }
+
+    .row-main { flex: 1; min-width: 0; }
+    .row-title-line { display: flex; align-items: center; gap: 6px; }
+    .pin-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber-bright); flex-shrink: 0; }
+    .row-title { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity 240ms ease; }
+    /* ZERO UGLY STRIKETHROUGH — Clean Optical Recession + Emerald Timestamp! */
+    .win-row.is-done .row-title, .detail-ghost.is-done .row-title { opacity: 0.48; }
+    .row-sub { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; }
+    .done-stamp {
+      display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 600; white-space: nowrap;
+      background: rgba(15, 138, 97, 0.12); color: var(--emerald);
+    }
+    /* Desktop Hover Quick-Actions */
+    .row-hover-acts { display: flex; align-items: center; gap: 4px; opacity: 0; transition: opacity 150ms ease; }
+    .win-row:hover .row-hover-acts { opacity: 1; }
+    .row-mini-btn {
+      width: 28px; height: 28px; border-radius: 7px; border: none; background: var(--surface-subtle);
+      color: var(--ink-secondary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .row-mini-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .row-mini-btn.is-del:hover { background: rgba(196, 43, 28, 0.14); color: var(--danger); }
+
+    /* Inline Quick-Add Bar */
+    .quick-add-bar { position: relative; z-index: 5; display: flex; gap: 8px; }
+    .quick-input {
+      flex: 1; height: 38px; padding: 0 15px; border-radius: 999px; font-size: 13.5px;
+      background: var(--glass-track-bg); border: 1px solid var(--slab-border);
+      box-shadow: var(--glass-track-shadow);
+    }
+    .quick-input:focus { border-color: var(--accent); background: var(--row-hover); }
+
+    /* === SNAPPY ~220ms ZERO-OVERLAP GPU CLIP-PATH DETAIL PANEL INSIDE RIGHT PANE === */
+    .win-detail-panel {
+      position: absolute; inset: 0; z-index: 16; border-radius: var(--slab-r);
+      background: var(--detail-solid); border: 1.2px solid var(--slab-border);
+      display: none; flex-direction: column; overflow: hidden; will-change: clip-path;
+      box-shadow: var(--slab-shadow);
+    }
+    .win-detail-panel.is-open { display: flex; }
+    .detail-ghost {
+      position: absolute; z-index: 6; pointer-events: none; display: flex; align-items: center; gap: 11px;
+      padding: 11px 12px; opacity: 0; will-change: transform, opacity;
+    }
+    .detail-inner {
+      position: relative; z-index: 4; flex: 1; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;
+      will-change: transform, opacity; transform-origin: center top;
+    }
+    .det-head { display: flex; align-items: center; justify-content: space-between; }
+    .det-back {
+      height: 32px; padding: 0 13px 0 9px; border-radius: 999px; border: 1px solid var(--slab-border);
+      background: var(--droplet-pill-bg); color: var(--ink-primary); font-size: 12.5px; font-weight: 500;
+      box-shadow: var(--droplet-pill-shadow);
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    }
+    .det-back:hover { filter: brightness(1.04); }
+    .substep-item { display: flex; align-items: center; gap: 9px; padding: 9px 0; font-size: 13px; cursor: pointer; }
+    .substep-item + .substep-item { border-top: 0.5px solid var(--row-sep); }
+    .substep-dot {
+      width: 17px; height: 17px; border-radius: 50%; border: 1.6px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 200ms cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    .substep-item.is-done .substep-dot { background: var(--emerald); border-color: transparent; color: #FFFFFF; }
+    .substep-item.is-done span { opacity: 0.48; }
+
+    /* === TABS 1, 2, 3 PANORAMIC WINDOWS LAYOUTS === */
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; width: 100%; height: 100%; }
+    .lab-panel { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+    #dropletPadCanvas { width: 100%; flex: 1; min-height: 0; border-radius: 14px; background: rgba(11, 19, 32, 0.045); cursor: grab; touch-action: none; position: relative; z-index: 5; }
+    [data-theme="dark"] #dropletPadCanvas { background: rgba(0, 0, 0, 0.30); }
+    #lensSliderCanvas { width: 100%; height: 84px; border-radius: 14px; background: rgba(11, 19, 32, 0.045); cursor: grab; touch-action: none; position: relative; z-index: 5; }
+    [data-theme="dark"] #lensSliderCanvas { background: rgba(0, 0, 0, 0.30); }
+
+    .beam-shell { position: relative; border-radius: var(--slab-r); height: 100%; }
+    .beam-shell::before {
+      content: ""; position: absolute; inset: -1px; border-radius: calc(var(--slab-r) + 1px); padding: 1.6px;
+      background: conic-gradient(from var(--beam-angle), transparent 56deg, var(--accent-bright) 110deg, var(--emerald-bright) 152deg, transparent 208deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; z-index: 8; animation: beamSpin 4s linear infinite;
+    }
+    .voice-text { position: relative; z-index: 6; font-size: 23px; font-weight: 350; line-height: 1.5; min-height: 82px; }
+    .v-word { display: inline-block; margin-right: 2px; opacity: 0; filter: blur(8px); transform: translateY(4px); transition: all 380ms ease; }
+    .v-word.is-focus { opacity: 1; filter: blur(0); transform: translateY(0); }
+    #voiceWaveCanvas { width: 100%; height: 74px; position: relative; z-index: 6; }
+    /* Tab 3: Ultra-Minimal Sculpted Sapphire Dial + 100% Unified 3D Liquid Glass Capsule Controls */
+    .orb-stage-wrap {
+      position: relative; z-index: 5; width: 100%; flex: 1; min-height: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #thinkingOrbCanvas { width: 100%; height: 100%; display: block; cursor: pointer; touch-action: none; }
+    .lg-capsule-stack {
+      position: relative; z-index: 5; width: 100%; display: flex; flex-direction: column; gap: 10px; align-items: center;
+    }
+    .lg-track {
+      position: relative; display: inline-flex; align-items: center; padding: 3.5px; border-radius: 999px;
+      overflow: hidden;
+      background: var(--glass-track-bg); border: 1px solid var(--slab-border);
+      backdrop-filter: blur(22px) saturate(200%); -webkit-backdrop-filter: blur(22px) saturate(200%);
+      box-shadow: var(--glass-track-shadow);
+    }
+    .lg-track.is-full { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+    /* Volume-Conserving Surface-Tension Sliding Water Droplet Thumb + Plateau-Rayleigh Liquid Wake */
+    .lg-water-wake {
+      position: absolute; top: 3.5px; left: 0; height: calc(100% - 7px); border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(186, 226, 255, 0.56) 50%, rgba(255, 255, 255, 0.28) 100%);
+      box-shadow: inset 0 1px 0.8px rgba(255, 255, 255, 0.72), 0 0 14px rgba(0, 120, 212, 0.16);
+      pointer-events: none; z-index: 1; opacity: 0; will-change: transform, width, opacity;
+      transform-origin: center center;
+    }
+    [data-theme="dark"] .lg-water-wake {
+      background: linear-gradient(90deg, rgba(96, 205, 255, 0.14) 0%, rgba(132, 218, 255, 0.34) 50%, rgba(96, 205, 255, 0.14) 100%);
+      box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.28), 0 0 16px rgba(96, 205, 255, 0.22);
+    }
+    .lg-water-thumb {
+      position: absolute; top: 3.5px; left: 0; height: calc(100% - 7px); border-radius: 999px;
+      background: var(--droplet-pill-bg); border: 1px solid var(--slab-border);
+      box-shadow: var(--droplet-pill-shadow);
+      pointer-events: none; z-index: 1; will-change: transform, width;
+      transform-origin: center center;
+    }
+    .lg-seg-btn {
+      position: relative; z-index: 2; height: 32px; padding: 0 14px; border-radius: 999px; border: none;
+      background: transparent; color: var(--ink-secondary); font-size: 12px; font-weight: 500;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+      transition: color 200ms ease, transform 140ms ease;
+    }
+    .lg-seg-btn:hover { color: var(--ink-primary); }
+    .lg-seg-btn.is-on { color: var(--ink-primary); font-weight: 600; }
+    .lg-seg-btn:active { transform: scale(0.96); }
+    .lg-seg-time { font-size: 11px; opacity: 0.62; font-weight: 400; }
+    .lg-footer-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .lg-action-pill {
+      height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--slab-border);
+      background: var(--droplet-pill-bg); color: var(--accent); font-size: 12px; font-weight: 600;
+      backdrop-filter: blur(22px) saturate(205%); -webkit-backdrop-filter: blur(22px) saturate(205%);
+      box-shadow: var(--droplet-pill-shadow);
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      transition: transform 240ms cubic-bezier(0.22, 1.35, 0.36, 1), color 220ms ease, border-color 220ms ease, background 260ms ease;
+    }
+    .lg-action-pill.is-live-btn {
+      color: var(--emerald); border-color: rgba(52, 211, 153, 0.48);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(52, 211, 153, 0.18) 56%, rgba(16, 185, 129, 0.24) 100%);
+    }
+    [data-theme="dark"] .lg-action-pill.is-live-btn {
+      background: linear-gradient(155deg, rgba(52, 211, 153, 0.22) 0%, rgba(16, 120, 86, 0.30) 100%);
+    }
+    .lg-action-pill.is-launching { animation: dropletLaunchPop 420ms cubic-bezier(0.22, 1.4, 0.36, 1); }
+    @keyframes dropletLaunchPop {
+      0% { transform: scale(1); }
+      30% { transform: scale(0.88, 1.12); }
+      65% { transform: scale(1.06, 0.96); }
+      100% { transform: scale(1); }
+    }
+    .lg-action-pill:hover { filter: brightness(1.04); }
+    .lg-action-pill:active { transform: scale(0.955); }
+    #trendCanvas { width: 100%; flex: 1; min-height: 0; cursor: crosshair; touch-action: none; position: relative; z-index: 5; }
+    .trend-kpi-strip {
+      position: relative; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .trend-kpi {
+      padding: 9px 11px; border-radius: 14px;
+      background: var(--glass-track-bg); border: 1px solid var(--slab-border);
+      box-shadow: inset 0 1.4px 0.8px rgba(255, 255, 255, 0.68);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    [data-theme="dark"] .trend-kpi { box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.24); }
+    .trend-kpi span { font-size: 10.5px; color: var(--ink-muted); }
+    .trend-kpi strong { font-size: 16px; font-weight: 600; }
+
+    /* === WINDOWS 11 UNIFIED 3D LIQUID GLASS CONTEXT MENU === */
+    .fluent-ctx-menu {
+      position: absolute; z-index: 70; width: 216px; padding: 6px; border-radius: 18px;
+      background: var(--overlay-glass-bg); border: 1.2px solid var(--slab-border);
+      backdrop-filter: blur(42px) saturate(215%); -webkit-backdrop-filter: blur(42px) saturate(215%);
+      box-shadow: var(--slab-bevel-top), var(--slab-bevel-bot), 0 24px 54px -14px rgba(8, 18, 42, 0.30);
+      opacity: 0; transform: scale(0.94) translateY(-4px); transform-origin: top left; pointer-events: none;
+      transition: opacity 150ms ease, transform 180ms cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+    .fluent-ctx-menu.is-open { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
+    .fctx-item {
+      width: 100%; height: 34px; padding: 0 11px; border-radius: 11px; border: none; background: transparent;
+      color: var(--ink-primary); font-size: 13px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .fctx-item:hover { background: var(--droplet-pill-bg); box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.62); }
+    .fctx-item.is-danger { color: var(--danger); }
+    .fctx-sep { height: 1px; background: var(--row-sep); margin: 4px 8px; }
+
+    /* === UNIFIED 3D LIQUID GLASS FOCUS SESSION POPOVER (Unfurls Directly From Title Bar Pill!) === */
+    .focus-popover {
+      position: absolute; top: 54px; right: 315px; z-index: 65; width: 282px; padding: 16px 18px; border-radius: 22px;
+      background: var(--overlay-glass-bg); border: 1.2px solid var(--slab-border);
+      backdrop-filter: blur(48px) saturate(210%); -webkit-backdrop-filter: blur(48px) saturate(210%);
+      box-shadow:
+        var(--slab-bevel-top), var(--slab-bevel-ramp), var(--slab-bevel-bot),
+        0 26px 56px -14px rgba(8, 22, 52, 0.28), 0 8px 20px -8px rgba(0, 103, 192, 0.14);
+      transform-origin: 50% -12px;
+      opacity: 0; filter: blur(10px); transform: translateY(-14px) scale(0.76, 0.48); pointer-events: none;
+      transition:
+        opacity 220ms ease,
+        filter 260ms ease,
+        transform 380ms cubic-bezier(0.20, 1.28, 0.34, 1);
+    }
+    .focus-popover.is-open { opacity: 1; filter: blur(0); transform: translateY(0) scale(1, 1); pointer-events: auto; }
+    .fp-btn-row { display: flex; gap: 7px; margin-top: 14px; }
+    .fp-glass-btn {
+      flex: 1; height: 34px; border-radius: 999px; border: 1px solid var(--slab-border);
+      background: var(--droplet-pill-bg); color: var(--ink-primary); font-size: 12px; font-weight: 500;
+      box-shadow: var(--droplet-pill-shadow); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 140ms ease, filter 160ms ease;
+    }
+    .fp-glass-btn:hover { filter: brightness(1.04); }
+    .fp-glass-btn:active { transform: scale(0.955); }
+    .fp-glass-btn.is-stop {
+      color: var(--danger); border-color: rgba(224, 68, 86, 0.32);
+      background: linear-gradient(166deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 214, 218, 0.34) 55%, rgba(255, 236, 238, 0.62) 100%);
+    }
+    [data-theme="dark"] .fp-glass-btn.is-stop {
+      background: linear-gradient(166deg, rgba(255, 99, 89, 0.24) 0%, rgba(168, 36, 42, 0.28) 100%);
+    }
+
+    /* === CTRL+K UNIFIED 3D LIQUID GLASS COMMAND PALETTE === */
+    .cmd-backdrop {
+      position: absolute; inset: 0; z-index: 80; background: rgba(8, 14, 28, 0.20);
+      backdrop-filter: blur(10px); display: flex; align-items: flex-start; justify-content: center; padding-top: 86px;
+      opacity: 0; pointer-events: none; transition: opacity 180ms ease;
+    }
+    .cmd-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .cmd-palette {
+      width: 520px; border-radius: 22px; overflow: hidden;
+      background: var(--overlay-glass-bg); border: 1.2px solid var(--slab-border);
+      backdrop-filter: blur(44px) saturate(220%); -webkit-backdrop-filter: blur(44px) saturate(220%);
+      box-shadow: var(--slab-bevel-top), var(--slab-bevel-ramp), var(--slab-bevel-bot), 0 32px 72px -14px rgba(8, 18, 42, 0.38);
+      transform: translateY(-10px) scale(0.97); transition: transform 200ms cubic-bezier(0.22, 1.15, 0.36, 1);
+    }
+    .cmd-backdrop.is-open .cmd-palette { transform: translateY(0) scale(1); }
+    .cmd-search-row { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-bottom: 1px solid var(--row-sep); }
+    .cmd-input { flex: 1; border: none; background: transparent; font-size: 15px; }
+    .cmd-list { max-height: 280px; overflow-y: auto; padding: 7px; display: flex; flex-direction: column; gap: 3px; }
+    .cmd-item {
+      width: 100%; padding: 9px 13px; border-radius: 12px; border: 1px solid transparent; background: transparent;
+      color: var(--ink-primary); font-size: 13px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left;
+    }
+    .cmd-item:hover, .cmd-item.is-hi { background: var(--droplet-pill-bg); border-color: var(--slab-border); color: var(--accent); box-shadow: var(--droplet-pill-shadow); }
+
+    /* Toast Notification (Unified 3D Liquid Glass Capsule Toast) */
+    .win-toast {
+      position: absolute; right: 18px; bottom: 18px; z-index: 75;
+      padding: 10px 15px; border-radius: 999px; background: var(--overlay-glass-bg); border: 1.2px solid var(--slab-border);
+      backdrop-filter: blur(38px) saturate(215%); -webkit-backdrop-filter: blur(38px) saturate(215%);
+      box-shadow: var(--slab-bevel-top), var(--slab-bevel-bot), 0 16px 36px -8px rgba(8, 18, 42, 0.26);
+      display: flex; align-items: center; gap: 12px; font-size: 12.5px;
+      transform: translateY(16px) scale(0.96); opacity: 0; pointer-events: none;
+      transition: all 220ms cubic-bezier(0.22, 1.15, 0.36, 1);
+    }
+    .win-toast.is-visible { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+
+    /* =========================================================================
+     * AUTHENTIC WINDOWS 11 CENTERED ACRYLIC TASKBAR
+     * ========================================================================= */
+    .win-taskbar {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 48px; z-index: 50;
+      background: var(--taskbar-bg); border-top: 1px solid var(--taskbar-rim);
+      backdrop-filter: blur(32px) saturate(210%); -webkit-backdrop-filter: blur(32px) saturate(210%);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+    }
+    .tb-widget {
+      display: flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 6px;
+      font-size: 12px; color: var(--ink-primary); min-width: 170px;
+    }
+    .tb-center { display: flex; align-items: center; gap: 4px; }
+    .tb-icon {
+      position: relative; width: 40px; height: 40px; border-radius: 6px; border: none; background: transparent;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink-primary);
+      transition: background 140ms ease, transform 140ms ease;
+    }
+    .tb-icon:hover { background: var(--surface-hover); }
+    .tb-icon.is-open { background: var(--surface-subtle); }
+    .tb-icon.is-open::after {
+      content: ""; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+      width: 16px; height: 3px; border-radius: 999px; background: var(--accent);
+      transition: width 200ms ease;
+    }
+    .tb-icon.is-open.is-min::after { width: 6px; opacity: 0.65; }
+    .tb-tray { display: flex; align-items: center; gap: 10px; min-width: 170px; justify-content: flex-end; font-size: 11.5px; }
+    .tray-btn {
+      height: 32px; padding: 0 8px; border-radius: 6px; border: none; background: transparent;
+      color: var(--ink-primary); display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    }
+    .tray-btn:hover { background: var(--surface-hover); }
+    .tray-clock { text-align: right; line-height: 1.2; font-size: 11.5px; font-weight: 500; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 100ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="liquidWaterTension" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="win-desktop">
+    <div class="bloom-field" aria-hidden="true">
+      <div class="bloom-petal bp1"></div>
+      <div class="bloom-petal bp2"></div>
+      <div class="bloom-petal bp3"></div>
+    </div>
+
+    <div class="win-scale-slot" id="winScaleSlot">
+      <section class="win11-window is-hydrating" id="win11Window" aria-label="光枢 Prism Windows 11 空间工作台">
+        <div class="win-ambient-silk" aria-hidden="true">
+          <div class="win-silk-pole ws1"></div>
+          <div class="win-silk-pole ws2"></div>
+          <div class="win-silk-pole ws3"></div>
+          <div class="win-silk-pole ws4"></div>
+        </div>
+        <div class="optical-grain" aria-hidden="true"></div>
+        <div class="focus-flight-tail" id="focusFlightTail" aria-hidden="true"></div>
+        <div class="focus-flight-drop" id="focusFlightDrop" aria-hidden="true"></div>
+
+        <!-- Art-Directed 3-Act Spatial Prism Launch -->
+        <div class="launch-splash" id="launchSplash" aria-label="光枢 Prism 启动画面">
+          <canvas id="splashCanvas" aria-hidden="true"></canvas>
+          <div class="splash-core">
+            <div class="splash-emblem-ring">
+              <div class="splash-emblem">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+                  <defs>
+                    <linearGradient id="winPrismA" x1="8" y1="6" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+                      <stop offset="45%" stop-color="#60CDFF" stop-opacity="0.90"/>
+                      <stop offset="100%" stop-color="#0067C0" stop-opacity="0.96"/>
+                    </linearGradient>
+                    <linearGradient id="winPrismB" x1="56" y1="12" x2="14" y2="58" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#34D399" stop-opacity="0.92"/>
+                      <stop offset="55%" stop-color="#0078D4" stop-opacity="0.65"/>
+                      <stop offset="100%" stop-color="#FB923C" stop-opacity="0.86"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M32 5 L55 24 L46 55 L18 55 L9 24 Z" fill="url(#winPrismA)" stroke="rgba(255,255,255,0.92)" stroke-width="1.6"/>
+                  <path d="M32 5 L55 24 L32 36 Z" fill="rgba(255,255,255,0.48)"/>
+                  <path d="M32 36 L55 24 L46 55 L18 55 Z" fill="url(#winPrismB)" opacity="0.74"/>
+                  <circle cx="26" cy="22" r="5" fill="rgba(255,255,255,0.88)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="splash-brand">
+              <div class="splash-title">光枢 · Prism</div>
+              <div class="splash-sub">WINDOWS 11 SPATIAL WORKBENCH</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Windows 11 Native Title Bar -->
+        <header class="win-titlebar win-chrome">
+          <div class="win-tb-left">
+            <button class="win-nav-toggle pressable" id="btnRailToggle" aria-label="折叠侧边导航栏">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </button>
+            <span class="win-app-mark" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 7-3 11H7L4 10z" fill="rgba(255,255,255,0.92)"/></svg>
+            </span>
+            <span class="win-app-name">光枢 · Prism</span>
+            <span class="win-app-badge">Windows 11</span>
+          </div>
+
+          <button class="win-cmd-trigger pressable" id="btnCmdOpen" aria-label="打开命令面板">
+            <span style="display:flex;align-items:center;gap:7px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+              <span>搜索任务、切视角或快速指令…</span>
+            </span>
+            <span class="win-kbd">Ctrl K</span>
+          </button>
+
+          <div class="win-tb-right">
+            <div class="win-tb-tools">
+              <button class="win-focus-pill pressable" id="winFocusPill" aria-label="查看正在进行的专注会话">
+                <i class="win-spin-dot"></i>
+                <span>专注中</span>
+                <span id="winFocusClock">25:00</span>
+              </button>
+              <button class="win-pill-btn is-on pressable" id="btnWinTheme">日光 Mica</button>
+              <button class="win-pill-btn is-on pressable" id="btnWin3D">3D 液态玻璃</button>
+              <button class="win-pill-btn pressable" id="btnWinSplash">重播开屏</button>
+            </div>
+            <div class="win-captions">
+              <button class="win-cap-btn" id="btnCapMin" aria-label="最小化">
+                <svg width="11" height="11" viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1.2"/></svg>
+              </button>
+              <button class="win-cap-btn" id="btnCapMax" aria-label="窗口适配">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="1.5" y="1.5" width="9" height="9" rx="1.2" stroke="currentColor" stroke-width="1.2"/></svg>
+              </button>
+              <button class="win-cap-btn is-close" id="btnCapClose" aria-label="收起至任务栏">
+                <svg width="11" height="11" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Windows 11 Focus Session Popover -->
+        <div class="focus-popover" id="focusPopover" aria-hidden="true">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-size:11px;color:var(--ink-muted);">Windows 专注会话</div>
+              <div style="font-size:13.5px;font-weight:600;margin-top:2px;max-width:154px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="fpTitle">深度空间专注</div>
+            </div>
+            <div style="font-size:24px;font-weight:300;color:var(--emerald);" id="fpTime">25:00</div>
+          </div>
+          <div class="fp-btn-row">
+            <button class="fp-glass-btn" id="fpPause">暂停</button>
+            <button class="fp-glass-btn" id="fpPlus5">+5 分钟</button>
+            <button class="fp-glass-btn is-stop" id="fpStop">结束</button>
+          </div>
+        </div>
+
+        <!-- Windows 11 Body -->
+        <div class="win-body">
+          <!-- Left NavigationView Rail -->
+          <aside class="win-nav-rail win-chrome" id="winNavRail">
+            <nav class="win-nav-group" id="winNavGroup" role="tablist" aria-label="主视图导航">
+              <div class="win-nav-pill" id="winNavPill" aria-hidden="true"></div>
+              <button class="win-nav-btn is-active" role="tab" aria-selected="true" data-tab="0">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="9" rx="2.2" /><rect x="13" y="3" width="8" height="5" rx="2" /><rect x="13" y="10" width="8" height="11" rx="2.2" /><rect x="3" y="14" width="8" height="7" rx="2" /></svg>
+                <span class="win-nav-label">总览工作台</span>
+              </button>
+              <button class="win-nav-btn" role="tab" aria-selected="false" data-tab="1">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" /><circle cx="10" cy="10" r="2.2" /></svg>
+                <span class="win-nav-label">光学液镜</span>
+              </button>
+              <button class="win-nav-btn" role="tab" aria-selected="false" data-tab="2">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+                <span class="win-nav-label">灵感语音舱</span>
+              </button>
+              <button class="win-nav-btn" role="tab" aria-selected="false" data-tab="3">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" /><path d="M3.8 10.5c4.5 2.4 11.9 2.4 16.4 0M12 3.5c2.2 4.6 2.2 12.4 0 17" /></svg>
+                <span class="win-nav-label">节律星轨</span>
+              </button>
+            </nav>
+
+            <div class="win-nav-footer">
+              <button class="win-primary-btn pressable" id="btnRailFocus">
+                <svg style="transform:translateX(1px);flex-shrink:0;" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg>
+                <span class="win-nav-label">开启 25 分钟专注</span>
+              </button>
+              <button class="win-nav-btn pressable" id="btnRailSound">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                <span class="win-nav-label" id="railSoundLbl">水滴微音效：开</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Main Multi-Tab Panoramic Workspace -->
+          <section class="win-stage">
+            <!-- TAB 0: PANORAMIC WINDOWS 11 WORKBENCH -->
+            <div class="tab-pane is-active" data-pane="0">
+              <div class="col-left">
+                <div class="win-head-bar cascade-item cascade-d1">
+                  <div>
+                    <div class="win-eyebrow" id="dateEyebrow">十月 · 充盈心流</div>
+                    <h1 class="win-greet" id="humanGreeting"><span>下午好，</span>James</h1>
+                  </div>
+                  <div class="status-chips">
+                    <span class="soft-chip" id="doneRatioPill">1/3 已收尾</span>
+                    <span class="soft-chip is-green" id="focusTag">心流跃升 +4</span>
+                  </div>
+                </div>
+
+                <!-- Unified 3D Liquid Glass Optical Hero Telemetry Card -->
+                <article class="prism-hero is-spatial-hero hero-card cascade-item cascade-d2" data-glint>
+                  <div class="hero-top">
+                    <span style="font-size:13px;font-weight:600;color:var(--ink-secondary);">深度专注指数</span>
+                    <span style="font-size:12px;color:var(--ink-secondary);" id="flowSub">日均心流 · 峰值</span>
+                  </div>
+                  <div class="hero-metrics">
+                    <div class="optic-row">
+                      <div class="optic-num" id="focusRoller"></div>
+                      <span class="optic-unit">/100</span>
+                    </div>
+                    <div class="optic-row">
+                      <div class="optic-num is-sub" id="flowRoller"></div>
+                      <span class="optic-unit">h</span>
+                    </div>
+                  </div>
+                  <div class="chamber pressable" id="meniscusTap" title="轻点激起弯月液面水波">
+                    <canvas id="meniscusCanvas"></canvas>
+                  </div>
+                  <div class="vernier-zone">
+                    <canvas id="vernierCanvas" aria-label="六个月斯涅尔水滴折射刻度尺"></canvas>
+                  </div>
+                </article>
+
+                <!-- Bottom Control Duo -->
+                <div class="control-duo cascade-item cascade-d3">
+                  <article class="prism-slab ctrl-card" data-glint>
+                    <div class="ctrl-head">
+                      <span>液桥捷径</span>
+                      <span style="font-size:11.5px;color:var(--accent);" id="bridgeLbl">双珠已连</span>
+                    </div>
+                    <div class="mini-gooey">
+                      <div class="gooey-blobs" aria-hidden="true">
+                        <div class="g-blob s" id="mgL"></div><div class="g-blob s" id="mgR"></div><div class="g-blob c"></div>
+                      </div>
+                      <div class="gooey-icons">
+                        <button class="g-btn s pressable" id="mgBtnL" aria-label="打开灵感语音舱">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+                        </button>
+                        <button class="g-btn s pressable" id="mgBtnR" aria-label="开启 25 分钟专注">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7.5" /><path d="M12 9.5v3.5l2.2 1.4M9.5 2.5h5" /></svg>
+                        </button>
+                        <button class="g-btn pressable" id="mgBtnC" aria-label="切换液桥连接">
+                          <svg id="mgPlus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="ctrl-foot"><span>表面张力液珠</span><span>右珠启专注</span></div>
+                  </article>
+
+                  <article class="prism-hero is-rose ctrl-card" data-glint>
+                    <div class="ctrl-head" style="color:inherit;">
+                      <span>AI 协同场</span>
+                      <span style="font-size:11.5px;opacity:0.86;" id="pulseLbl">端侧伴随中</span>
+                    </div>
+                    <div class="pulse-stage">
+                      <div class="p-ring r1"></div><div class="p-ring r2"></div><div class="p-ring r3"></div>
+                      <button class="p-pearl pressable" id="pulsePearl" aria-label="打开命令面板"></button>
+                    </div>
+                    <div class="ctrl-foot">
+                      <span>随时轻提醒</span>
+                      <div class="fluent-switch is-on" id="pulseSw" role="switch" aria-checked="true"><i></i></div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Right Focus Queue + Snappy Zero-Overlap Zoom Detail Panel -->
+              <div class="col-right cascade-item cascade-d2" id="rightPaneHost">
+                <article class="prism-slab queue-shell" data-glint>
+                  <div class="queue-head">
+                    <h2>今日聚焦</h2>
+                    <span style="font-size:11.5px;color:var(--ink-muted);">单击展开详情 · 右键菜单</span>
+                  </div>
+
+                  <div class="ai-human-tip">
+                    <span id="aiTipText">下午容易分神，要不要先切一段 15 分钟轻复盘？</span>
+                    <button class="tip-adopt pressable" id="btnAdoptTip">采纳</button>
+                  </div>
+
+                  <div class="win-task-list" id="winTaskList"></div>
+
+                  <div class="quick-add-bar">
+                    <input class="quick-input" id="quickInput" type="text" placeholder="写一件真正想做完的小事，按回车加入…" />
+                    <button class="win-primary-btn pressable" id="btnQuickAdd" style="padding:0 16px;">加入</button>
+                  </div>
+                </article>
+
+                <!-- Zero-Overlap GPU Clip-Path Detail Panel (~220ms Snappy Open/Close!) -->
+                <div class="win-detail-panel" id="winDetailPanel" aria-hidden="true">
+                  <div class="detail-ghost" id="detailGhost" aria-hidden="true"></div>
+                  <div class="detail-inner" id="detailInner">
+                    <div class="det-head">
+                      <button class="det-back pressable" id="btnDetailBack">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M15 18l-6-6 6-6" /></svg>
+                        <span>返回队列</span>
+                      </button>
+                      <span style="font-size:12px;font-weight:600;color:var(--accent);" id="detTag">空间光学</span>
+                    </div>
+                    <div class="prism-slab" style="padding:18px;border-radius:16px;" data-glint>
+                      <h3 style="font-size:18px;font-weight:600;line-height:1.35;text-wrap:balance;position:relative;z-index:5;" id="detTitle"></h3>
+                      <p style="font-size:13px;line-height:1.65;color:var(--ink-secondary);margin-top:8px;position:relative;z-index:5;" id="detDesc"></p>
+                    </div>
+                    <div class="prism-slab" style="padding:14px 16px;border-radius:16px;flex:1;overflow-y:auto;" data-glint>
+                      <div style="font-size:12px;font-weight:600;color:var(--ink-secondary);margin-bottom:4px;position:relative;z-index:5;">拆解微步骤（点一下直接勾选）</div>
+                      <div id="detSubsteps" style="position:relative;z-index:5;"></div>
+                    </div>
+                    <button class="win-primary-btn pressable" id="btnDetailFocus" style="height:44px;font-size:14px;">
+                      开启 25 分钟 Windows 专注会话
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 1: OPTICAL LENSES LAB -->
+            <div class="tab-pane" data-pane="1">
+              <div class="grid-2">
+                <article class="prism-slab lab-panel" data-glint>
+                  <div class="ctrl-head">
+                    <span>优先级象限 · <strong id="quadLbl" style="color:var(--accent);">立刻执行</strong></span>
+                    <span style="font-size:12px;color:var(--ink-muted);">拖曳 2D 斯涅尔水滴折射放大</span>
+                  </div>
+                  <canvas id="dropletPadCanvas"></canvas>
+                </article>
+                <div style="display:flex;flex-direction:column;gap:16px;">
+                  <article class="prism-slab lab-panel" data-glint>
+                    <div class="ctrl-head">
+                      <span>专注挡位 · <strong id="depthLbl" style="color:var(--accent);">深度架构</strong></span>
+                      <span style="font-size:12px;color:var(--ink-muted);">1D 凸超椭圆透镜</span>
+                    </div>
+                    <canvas id="lensSliderCanvas"></canvas>
+                  </article>
+                  <article class="prism-slab lab-panel" style="flex:1;justify-content:center;gap:14px;" data-glint>
+                    <div style="position:relative;z-index:5;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--row-sep);padding-bottom:10px;">
+                      <span style="font-size:13px;color:var(--ink-secondary);">菲涅尔法向反射 R₀</span>
+                      <strong style="font-size:22px;font-weight:400;">4.26% 清澈芯</strong>
+                    </div>
+                    <div style="position:relative;z-index:5;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--row-sep);padding-bottom:10px;">
+                      <span style="font-size:13px;color:var(--ink-secondary);">恒容拉伸比 sₓ</span>
+                      <strong style="font-size:22px;font-weight:400;" id="labStretch">1.000×</strong>
+                    </div>
+                    <div style="position:relative;z-index:5;font-size:12.5px;line-height:1.6;color:var(--ink-secondary);">
+                      融合 Windows 11 Fluent 2 Mica 景深与空间光学折射：光斑始终来自同一全局光源方向，拖曳水滴实时保持恒定体积（sₓ · sᵧ = 1）。
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: VOICE FOCUS STUDIO -->
+            <div class="tab-pane" data-pane="2">
+              <div style="width:100%;height:100%;display:flex;flex-direction:column;gap:16px;">
+                <div class="beam-shell" style="flex:1;">
+                  <article class="prism-slab lab-panel" style="height:100%;justify-content:space-between;padding:24px 26px;" data-glint>
+                    <div class="ctrl-head">
+                      <span>灵感语音舱 · 端侧实时转写</span>
+                      <button class="win-pill-btn pressable" id="btnReplayVoice">重播光学合焦</button>
+                    </div>
+                    <div class="voice-text" id="voiceText"></div>
+                    <canvas id="voiceWaveCanvas"></canvas>
+                    <div style="position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-size:12.5px;color:var(--ink-secondary);">00:04 · 1.6px 纯镂空光棱</span>
+                      <button class="win-primary-btn pressable" id="btnVoiceToTask" style="padding:0 16px;">写入今日聚焦</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: ULTRA-MINIMAL 24H LIQUID GLASS CHRONOS & BREATHING INSTRUMENT -->
+            <div class="tab-pane" data-pane="3">
+              <div class="grid-2">
+                <article class="prism-slab lab-panel" data-glint>
+                  <div class="ctrl-head" style="width:100%;">
+                    <span id="chronosHeadTitle">节律表镜</span>
+                    <span style="font-size:11.5px;color:var(--ink-muted);" id="orbFlowHud">24h 心流分布</span>
+                  </div>
+                  <div class="orb-stage-wrap">
+                    <canvas id="thinkingOrbCanvas" aria-label="极简 24 小时液态玻璃心流表镜"></canvas>
+                  </div>
+                  <div class="lg-capsule-stack">
+                    <div class="lg-track is-full" id="chronosSessionStrip" role="tablist" aria-label="今日心流时段">
+                      <div class="lg-water-wake" id="sessWaterWake" aria-hidden="true"></div>
+                      <div class="lg-water-thumb" id="sessWaterThumb" aria-hidden="true"></div>
+                      <button class="lg-seg-btn is-on" data-sess="0"><span>早间创作</span><span class="lg-seg-time">2.2h</span></button>
+                      <button class="lg-seg-btn" data-sess="1"><span>午后复盘</span><span class="lg-seg-time">1.7h</span></button>
+                      <button class="lg-seg-btn" data-sess="2"><span>傍晚实拍</span><span class="lg-seg-time">1.5h</span></button>
+                    </div>
+                    <div class="lg-footer-row">
+                      <div class="lg-track" id="orbModeGroup">
+                        <div class="lg-water-wake" id="modeWaterWake" aria-hidden="true"></div>
+                        <div class="lg-water-thumb" id="modeWaterThumb" aria-hidden="true"></div>
+                        <button class="lg-seg-btn is-on" data-orb-mode="dial" style="height:30px;padding:0 13px;">心流表镜</button>
+                        <button class="lg-seg-btn" data-orb-mode="breath" style="height:30px;padding:0 13px;">呼吸复位</button>
+                      </div>
+                      <button class="lg-action-pill" id="btnChronosNow">
+                        <svg style="transform:translateX(1px);" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+                        <span id="btnChronosNowTxt">此刻专注 25m</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+                <article class="prism-slab lab-panel" data-glint>
+                  <div class="ctrl-head">
+                    <span>六个月心流细丝 · <strong id="trendLbl" style="color:var(--accent);">十月 · 86 分</strong></span>
+                    <span style="font-size:12px;color:var(--ink-muted);">Catmull-Rom 焦散曲线</span>
+                  </div>
+                  <canvas id="trendCanvas"></canvas>
+                  <div class="trend-kpi-strip">
+                    <div class="trend-kpi"><span>峰值专注</span><strong style="color:var(--emerald);">86 分</strong></div>
+                    <div class="trend-kpi"><span>累计深潜</span><strong>24.2 h</strong></div>
+                    <div class="trend-kpi"><span>连续心流</span><strong style="color:var(--accent);">6 个月</strong></div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Windows 11 Native Right-Click Fluent Context Menu -->
+        <div class="fluent-ctx-menu" id="fluentCtxMenu" role="menu" aria-hidden="true">
+          <button class="fctx-item" id="fctxFocus">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="7.5" /><path d="M12 9.5v3.5l2.2 1.4M9.5 2.5h5" /></svg>
+            <span>开始 25 分钟专注</span>
+          </button>
+          <button class="fctx-item" id="fctxPin">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l2.6 5.4 6 .8-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.8z" /></svg>
+            <span id="fctxPinTxt">置顶标为优先</span>
+          </button>
+          <button class="fctx-item" id="fctxDone">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 13l4 4L19 7" /></svg>
+            <span id="fctxDoneTxt">标记为已完成</span>
+          </button>
+          <div class="fctx-sep"></div>
+          <button class="fctx-item is-danger" id="fctxArchive">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+            <span>归档这项任务</span>
+          </button>
+        </div>
+
+        <!-- Ctrl+K Floating Liquid Glass Command Palette -->
+        <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+          <div class="cmd-palette" role="dialog" aria-label="快速命令面板">
+            <div class="cmd-search-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+              <input class="cmd-input" id="cmdInput" type="text" placeholder="输入命令、筛选任务，或按 Esc 关闭…" />
+              <span class="win-kbd">ESC</span>
+            </div>
+            <div class="cmd-list" id="cmdList"></div>
+          </div>
+        </div>
+
+        <!-- Windows 11 Undo Toast -->
+        <div class="win-toast" id="winToast" role="status" aria-live="polite">
+          <span id="toastMsg">已更新状态</span>
+          <button class="tip-adopt pressable" id="toastUndo">撤销</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Authentic Windows 11 Bottom Centered Floating Acrylic Taskbar -->
+    <footer class="win-taskbar win-chrome" aria-label="Windows 11 任务栏">
+      <div class="tb-widget">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#FB923C"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3" stroke="#FB923C" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <div>
+          <div style="font-weight:600;line-height:1.15;">22°C 晴朗</div>
+          <div style="font-size:10.5px;color:var(--ink-secondary);line-height:1.15;">适合深度创作</div>
+        </div>
+      </div>
+
+      <div class="tb-center">
+        <button class="tb-icon" id="tbStart" title="开始 (打开命令面板)" aria-label="开始">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="8.5" height="8.5" rx="1.6" fill="#0078D4"/>
+            <rect x="12.5" y="3" width="8.5" height="8.5" rx="1.6" fill="#28A8EA"/>
+            <rect x="3" y="12.5" width="8.5" height="8.5" rx="1.6" fill="#0067C0"/>
+            <rect x="12.5" y="12.5" width="8.5" height="8.5" rx="1.6" fill="#50C8FF"/>
+          </svg>
+        </button>
+        <button class="tb-icon" id="tbSearch" title="全局搜索 (Ctrl+K)" aria-label="搜索">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M19.5 19.5L16 16"/></svg>
+        </button>
+        <button class="tb-icon is-open" id="tbPrism" title="光枢 · Prism（点击最小化/还原）" aria-label="光枢工作台">
+          <span class="win-app-mark" style="width:24px;height:24px;border-radius:7px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 7-3 11H7L4 10z" fill="rgba(255,255,255,0.92)"/></svg>
+          </span>
+        </button>
+        <button class="tb-icon" id="tbLens" title="光学液镜" aria-label="光学液镜">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><circle cx="10" cy="10" r="2.2"/></svg>
+        </button>
+        <button class="tb-icon" id="tbVoice" title="灵感语音舱" aria-label="灵感语音舱">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+      </div>
+
+      <div class="tb-tray">
+        <button class="tray-btn" id="tbSound" title="切换水滴微音效" aria-label="音频">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8.5C7 4 17 4 22 8.5M5.5 12c3.5-3 9.5-3 13 0M9 15.5c1.7-1.4 4.3-1.4 6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+          <svg width="20" height="12" viewBox="0 0 24 12" fill="none"><rect x="1" y="1" width="19" height="10" rx="2.4" stroke="currentColor" stroke-width="1.3"/><rect x="3" y="3" width="13.5" height="6" rx="1" fill="currentColor"/><rect x="21.5" y="4" width="1.8" height="4" rx="0.8" fill="currentColor"/></svg>
+        </button>
+        <div class="tray-clock">
+          <div id="trayTime">16:52</div>
+          <div style="font-size:10.5px;color:var(--ink-secondary);" id="trayDate">2026/12/9</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* === 0. Responsive Uniform Window Scaler + Live Local Clock & Time-Aware Greeting === */
+      const winEl = document.getElementById("win11Window");
+      const slotEl = document.getElementById("winScaleSlot");
+      function fitWin11Window() {
+        const aw = Math.max(480, slotEl.clientWidth - 16);
+        const ah = Math.max(360, slotEl.clientHeight - 8);
+        const sc = Math.min(1, aw / 1220, ah / 744);
+        winEl.style.transform = sc < 0.999 ? `scale(${sc.toFixed(4)})` : "";
+      }
+      fitWin11Window();
+      window.addEventListener("resize", fitWin11Window);
+
+      function formatHHMM() {
+        const d = new Date();
+        return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      }
+      let currentTipTask = "下午 15 分钟轻复盘与整理";
+      function updateHumanClock() {
+        const d = new Date(), h = d.getHours();
+        document.getElementById("trayTime").textContent = formatHHMM();
+        document.getElementById("trayDate").textContent = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+        const greet = h < 11 ? "早安，" : h < 14 ? "午安，" : h < 18 ? "下午好，" : "晚上好，";
+        const allDone = tasks.length > 0 && tasks.every((t) => t.done);
+        document.getElementById("humanGreeting").innerHTML = allDone ? `<span>今日清零，</span>James` : `<span>${greet}</span>James`;
+        const tip = document.getElementById("aiTipText");
+        if (h < 11) { tip.textContent = "早间头脑最清澈，要不要先啃一段 25 分钟核心创作？"; currentTipTask = "早间 25 分钟核心创作冲刺"; }
+        else if (h < 14) { tip.textContent = "午后有点松弛，先切一段 15 分钟轻复盘醒醒神？"; currentTipTask = "午后 15 分钟轻复盘与整理"; }
+        else if (h < 18) { tip.textContent = "下午容易分神，要不要先切一段 15 分钟轻复盘？"; currentTipTask = "下午 15 分钟轻复盘与整理"; }
+        else { tip.textContent = "夜深了，只挑一件 10 分钟能安心收尾的小事就好？"; currentTipTask = "睡前 10 分钟轻量收尾整理"; }
+      }
+
+      /* === 1. Procedural WebAudio Liquid Micro-SFX + Pentatonic Completion Chord === */
+      let soundOn = true, audioCtx = null;
+      function playLiquidSound(kind = "tick", stepIdx = 0) {
+        if (!soundOn || (navigator.userActivation && !navigator.userActivation.hasBeenActive)) return;
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") { try { audioCtx.resume(); } catch {} }
+        const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        if (kind === "doneStep") {
+          const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
+          const f = notes[Math.min(notes.length - 1, Math.max(0, stepIdx))];
+          osc.type = "sine"; osc.frequency.setValueAtTime(f * 0.88, now); osc.frequency.exponentialRampToValueAtTime(f, now + 0.06);
+          gain.gain.setValueAtTime(0.0001, now); gain.gain.linearRampToValueAtTime(0.08, now + 0.012); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+          osc.start(now); osc.stop(now + 0.26);
+        } else if (kind === "drop") {
+          osc.type = "sine"; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(980, now + 0.085);
+          gain.gain.setValueAtTime(0.0001, now); gain.gain.linearRampToValueAtTime(0.072, now + 0.012); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+          osc.start(now); osc.stop(now + 0.15);
+        } else if (kind === "chime") {
+          osc.type = "sine"; osc.frequency.setValueAtTime(740, now); osc.frequency.exponentialRampToValueAtTime(1046.5, now + 0.16);
+          gain.gain.setValueAtTime(0.0001, now); gain.gain.linearRampToValueAtTime(0.06, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.30);
+        } else {
+          osc.type = "triangle"; osc.frequency.setValueAtTime(1180, now); osc.frequency.exponentialRampToValueAtTime(620, now + 0.025);
+          gain.gain.setValueAtTime(0.0001, now); gain.gain.linearRampToValueAtTime(0.04, now + 0.004); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+          osc.start(now); osc.stop(now + 0.038);
+        }
+      }
+
+      /* === 2. Sub-Stepped Unconditionally Stable SpringDriver === */
+      const SPRING_PRESETS = {
+        snappy: { k: 420, c: 30 },
+        tension: { k: 340, c: 15 },
+        zoomOpen: { k: 920, c: 56 },
+        zoomClose: { k: 1200, c: 66 },
+      };
+      class SpringDriver {
+        constructor(init = 0, preset = "snappy", onUp = () => {}, eps = 0.3, vEps = 1.2) {
+          this.x = init; this.v = 0; this.target = init;
+          this.preset = SPRING_PRESETS[preset] || SPRING_PRESETS.snappy;
+          this.onUp = onUp; this.eps = eps; this.vEps = vEps; this.raf = 0; this.last = 0;
+        }
+        setImmediate(val) { this.stop(); this.x = val; this.target = val; this.v = 0; this.onUp(val, 0); }
+        animateTo(target, v0 = this.v, pName = null, onDone = null) {
+          if (pName && SPRING_PRESETS[pName]) this.preset = SPRING_PRESETS[pName];
+          this.target = target; this.v = v0;
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { this.setImmediate(target); if (onDone) onDone(); return; }
+          this.stop(); this.last = performance.now();
+          const step = (now) => {
+            let rem = Math.min((now - this.last) / 1000, 0.05); this.last = now;
+            const { k, c } = this.preset;
+            while (rem > 0) {
+              const h = Math.min(rem, 0.004);
+              this.v += (-k * (this.x - this.target) - c * this.v) * h;
+              this.x += this.v * h;
+              rem -= h;
+            }
+            this.onUp(this.x, this.v);
+            if (Math.abs(this.x - this.target) < this.eps && Math.abs(this.v) < this.vEps) {
+              this.x = this.target; this.v = 0; this.onUp(this.x, 0); this.raf = 0; if (onDone) onDone(); return;
+            }
+            this.raf = requestAnimationFrame(step);
+          };
+          this.raf = requestAnimationFrame(step);
+        }
+        stop() { if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; } }
+      }
+
+      const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+      const labStretch = document.getElementById("labStretch");
+
+      // Unified Windows 11 Reveal Fresnel Glint Across Neighboring Cards
+      document.addEventListener("pointermove", (e) => {
+        document.querySelectorAll("[data-glint]").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width === 0) return;
+          el.style.setProperty("--mx", `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+          el.style.setProperty("--my", `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+        });
+      }, { passive: true });
+
+      /* === 3. Art-Directed 3-Act Spatial Prism Launch Inside Win11 Window === */
+      const splashEl = document.getElementById("launchSplash"), splashCanvas = document.getElementById("splashCanvas");
+      const splashCtx = splashCanvas.getContext("2d");
+      let splashRunning = false, splashStartTs = 0, splashTimers = [];
+      const SPLASH_POLES = [
+        { ang: -2.4, col: [251, 146, 60] },
+        { ang: -0.7, col: [0, 120, 212] },
+        { ang: 0.9, col: [16, 185, 129] },
+        { ang: 2.4, col: [244, 63, 94] },
+      ];
+      const SPLASH_MOTES = Array.from({ length: 18 }, (_, i) => ({
+        ang: (i / 18) * Math.PI * 2 + (i % 2 ? 0.12 : -0.07),
+        dist: 120 + (i % 4) * 48, r: 2 + (i % 3) * 0.9,
+      }));
+
+      function renderSplashFrame(now) {
+        if (!splashRunning) return;
+        const elapsed = (now - splashStartTs) / 1000, dpr = Math.min(window.devicePixelRatio || 1, 2), w = 1220, h = 744;
+        if (splashCanvas.width !== Math.round(w * dpr)) { splashCanvas.width = Math.round(w * dpr); splashCanvas.height = Math.round(h * dpr); }
+        splashCtx.setTransform(dpr, 0, 0, dpr, 0, 0); splashCtx.clearRect(0, 0, w, h);
+        const cx = w * 0.5, cy = h * 0.47, dark = isDark();
+
+        if (elapsed < 0.44) {
+          const p = Math.min(1, elapsed / 0.40), easeIn = p * p * (2.2 - 1.2 * p);
+          SPLASH_POLES.forEach((pole) => {
+            const rad = 220 * (1 - easeIn), theta = pole.ang + easeIn * 2.15;
+            const px = cx + Math.cos(theta) * rad, py = cy + Math.sin(theta) * rad;
+            const [rC, gC, bC] = pole.col;
+            splashCtx.beginPath();
+            for (let s = 0; s <= 12; s++) {
+              const tp = Math.max(0, p - s * 0.02), te = tp * tp * (2.2 - 1.2 * tp);
+              const tr = 220 * (1 - te), ta = pole.ang + te * 2.15;
+              const tx = cx + Math.cos(ta) * tr, ty = cy + Math.sin(ta) * tr;
+              if (s === 0) splashCtx.moveTo(tx, ty); else splashCtx.lineTo(tx, ty);
+            }
+            splashCtx.strokeStyle = `rgba(${rC},${gC},${bC},${(0.46 * (1 - p * 0.45)).toFixed(3)})`;
+            splashCtx.lineWidth = 9 * (1 - p * 0.35); splashCtx.lineCap = "round"; splashCtx.stroke();
+            const g = splashCtx.createRadialGradient(px - 3, py - 3, 1.5, px, py, 12 + 4 * p);
+            g.addColorStop(0, "rgba(255,255,255,0.98)"); g.addColorStop(0.55, `rgba(${rC},${gC},${bC},0.78)`); g.addColorStop(1, `rgba(${rC},${gC},${bC},0)`);
+            splashCtx.beginPath(); splashCtx.arc(px, py, 12 + 4 * p, 0, Math.PI * 2); splashCtx.fillStyle = g; splashCtx.fill();
+          });
+          if (p > 0.72) {
+            const fP = (p - 0.72) / 0.28, fR = 22 + fP * 92;
+            const fg = splashCtx.createRadialGradient(cx, cy, 2, cx, cy, fR);
+            fg.addColorStop(0, `rgba(255,255,255,${(0.95 * fP).toFixed(3)})`);
+            fg.addColorStop(0.5, `rgba(96,205,255,${(0.42 * fP).toFixed(3)})`);
+            fg.addColorStop(1, "rgba(255,255,255,0)");
+            splashCtx.fillStyle = fg; splashCtx.beginPath(); splashCtx.arc(cx, cy, fR, 0, Math.PI * 2); splashCtx.fill();
+          }
+        }
+        if (elapsed >= 0.37) {
+          const rt = elapsed - 0.37;
+          if (rt < 0.96) {
+            const rayA = Math.sin(Math.min(1, rt / 0.96) * Math.PI) * (dark ? 0.22 : 0.16);
+            splashCtx.save(); splashCtx.translate(cx, cy); splashCtx.rotate(rt * 0.42);
+            for (let i = 0; i < 6; i++) {
+              splashCtx.rotate(Math.PI / 3);
+              const rg = splashCtx.createLinearGradient(0, 0, 0, -240);
+              rg.addColorStop(0, dark ? `rgba(120,206,255,${rayA})` : `rgba(255,255,255,${rayA * 1.4})`);
+              rg.addColorStop(1, "rgba(255,255,255,0)");
+              splashCtx.fillStyle = rg;
+              splashCtx.beginPath(); splashCtx.moveTo(-14, 0); splashCtx.lineTo(14, 0); splashCtx.lineTo(48, -240); splashCtx.lineTo(-48, -240); splashCtx.closePath(); splashCtx.fill();
+            }
+            splashCtx.restore();
+          }
+          if (rt < 0.94) {
+            const prog = rt / 0.94, eO = 1 - Math.pow(1 - prog, 3), baseR = 36 + eO * 280, al = (1 - prog) * (1 - prog) * (dark ? 0.70 : 0.54);
+            [{ dr: 3.8, col: `rgba(244,90,126,${al})` }, { dr: 0, col: `rgba(52,211,153,${al})` }, { dr: -3.8, col: `rgba(56,162,255,${al})` }].forEach((b) => {
+              splashCtx.beginPath(); splashCtx.arc(cx, cy, Math.max(1, baseR + b.dr), 0, Math.PI * 2);
+              splashCtx.strokeStyle = b.col; splashCtx.lineWidth = 2.6 * (1 - prog * 0.65); splashCtx.stroke();
+            });
+          }
+          if (rt < 0.96) {
+            const mp = rt / 0.96, me = 1 - Math.pow(1 - mp, 3), ma = (1 - mp) * 0.80;
+            SPLASH_MOTES.forEach((m) => {
+              const mx = cx + Math.cos(m.ang) * (44 + m.dist * me), my = cy + Math.sin(m.ang) * (44 + m.dist * me);
+              splashCtx.beginPath(); splashCtx.arc(mx, my, m.r * (1 - mp * 0.4), 0, Math.PI * 2);
+              splashCtx.fillStyle = dark ? `rgba(210,236,255,${ma})` : `rgba(255,255,255,${ma})`; splashCtx.fill();
+            });
+          }
+        }
+      }
+
+      function playLaunchSplash() {
+        splashTimers.forEach(clearTimeout); splashTimers = [];
+        splashEl.classList.remove("is-gone", "is-exit", "is-emblem");
+        winEl.classList.add("is-hydrating");
+        meniscus.level = 0.14; meniscus.target = 0.14; focusRoller.set("00", true); flowRoller.set("0.0", true); bridgeSpring.setImmediate(0);
+        splashRunning = true; splashStartTs = performance.now();
+
+        splashTimers.push(setTimeout(() => { splashEl.classList.add("is-emblem"); playLiquidSound("chime"); }, 380));
+        splashTimers.push(setTimeout(() => {
+          splashEl.classList.add("is-exit");
+          winEl.classList.remove("is-hydrating");
+          const m = MONTHS[activeMonth];
+          focusRoller.set(String(m.focus), false); flowRoller.set(m.flow.toFixed(1), false);
+          meniscus.target = m.focus / 100; exciteMeniscus(6.2);
+          bridgeOpen = true; bridgeSpring.animateTo(1, 0, "tension");
+          document.getElementById("bridgeLbl").textContent = "双珠已连";
+        }, 1120));
+        splashTimers.push(setTimeout(() => { splashRunning = false; splashEl.classList.add("is-gone"); }, 1540));
+      }
+
+      /* === 4. Six-Month Telemetry + Optical Rolling Numerals === */
+      const MONTHS = [
+        { short: "五月", eye: "五月 · 沉稳启动", tag: "起步 +2", focus: 68, flow: 3.4, fSub: "早间 2.1h 连续" },
+        { short: "六月", eye: "六月 · 高效爬升", tag: "爬升 +6", focus: 74, flow: 3.9, fSub: "连续深潜块增加" },
+        { short: "七月", eye: "七月 · 轻度微调", tag: "回落 -3", focus: 71, flow: 3.6, fSub: "休整恢复创意储备" },
+        { short: "八月", eye: "八月 · 强势突破", tag: "跃升 +9", focus: 80, flow: 4.3, fSub: "核心作品密集交付" },
+        { short: "九月", eye: "九月 · 稳态高位", tag: "稳态 +2", focus: 82, flow: 4.4, fSub: "每日双段深度心流" },
+        { short: "十月", eye: "十月 · 充盈心流", tag: "心流跃升 +4", focus: 86, flow: 4.6, fSub: "日均心流 · 峰值" },
+      ];
+      let activeMonth = 5;
+
+      class OpticalRoller {
+        constructor(el, str) { this.el = el; this.slots = []; this.set(str, true); }
+        set(str, imm = false) {
+          const chars = String(str).split("");
+          if (this.slots.length !== chars.length) {
+            this.el.innerHTML = "";
+            this.slots = chars.map((ch) => {
+              const slot = document.createElement("span"); slot.className = "optic-slot";
+              if (/\d/.test(ch)) {
+                const reel = document.createElement("span"); reel.className = "optic-reel";
+                for (let d = 0; d <= 9; d++) { const s = document.createElement("span"); s.textContent = String(d); reel.appendChild(s); }
+                slot.appendChild(reel); this.el.appendChild(slot); return { digit: true, reel, val: -1 };
+              }
+              const s = document.createElement("span"); s.textContent = ch; slot.appendChild(s); this.el.appendChild(slot); return { digit: false };
+            });
+          }
+          chars.forEach((ch, i) => {
+            const s = this.slots[i];
+            if (s.digit) {
+              const n = parseInt(ch, 10);
+              if (s.val !== n) {
+                if (!imm) { s.reel.classList.add("is-blur"); setTimeout(() => s.reel.classList.remove("is-blur"), 200); }
+                s.reel.style.transform = `translate3d(0, -${n}em, 0)`; s.val = n;
+              }
+            }
+          });
+        }
+      }
+      const focusRoller = new OpticalRoller(document.getElementById("focusRoller"), "86");
+      const flowRoller = new OpticalRoller(document.getElementById("flowRoller"), "4.6");
+
+      /* === 5. Windows Focus Sessions (Airborne Liquid Droplet Launch -> Elastic Pill Bloom -> Unfurling Glass Popover!) === */
+      const winFocusPill = document.getElementById("winFocusPill"), focusPopover = document.getElementById("focusPopover");
+      const winFocusClock = document.getElementById("winFocusClock"), fpTime = document.getElementById("fpTime"), fpTitle = document.getElementById("fpTitle"), fpPause = document.getElementById("fpPause");
+      const flightDrop = document.getElementById("focusFlightDrop"), flightTail = document.getElementById("focusFlightTail");
+      const btnChronosNowEl = document.getElementById("btnChronosNow"), btnChronosNowTxt = document.getElementById("btnChronosNowTxt");
+      let fActive = false, fPaused = false, fSec = 25 * 60, fTimer = 0, flightRaf = 0;
+
+      function fmtTimer(s) { return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+      function syncFocusClock() {
+        const t = fmtTimer(fSec); winFocusClock.textContent = t; fpTime.textContent = t;
+        if (fActive && btnChronosNowTxt) btnChronosNowTxt.textContent = `专注中 · ${t}`;
+      }
+
+      function captureWinPt(el) {
+        if (!el || !el.getBoundingClientRect) return null;
+        const wr = winEl.getBoundingClientRect(), sc = Math.max(0.2, wr.width / 1220);
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return null;
+        return { x: (r.left + r.width * 0.5 - wr.left) / sc, y: (r.top + r.height * 0.5 - wr.top) / sc };
+      }
+
+      function launchDropletFlight(origin, onLand) {
+        const pt = origin && typeof origin.x === "number" ? origin : captureWinPt(origin);
+        if (!pt || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { onLand(); return; }
+        cancelAnimationFrame(flightRaf);
+        const wr = winEl.getBoundingClientRect(), sc = Math.max(0.2, wr.width / 1220);
+        const tr = document.getElementById("btnWinTheme").getBoundingClientRect();
+        const sx = pt.x, sy = pt.y;
+        const ex = (tr.left - 58 - wr.left) / sc, ey = 24;
+        const cx = (sx + ex) * 0.5 + (sx < ex ? -48 : 48), cy = Math.min(sy, ey) - 68;
+        const dur = 340, t0 = performance.now();
+        let landed = false;
+
+        function evalPt(pVal) {
+          const e = pVal < 0.5 ? 2 * pVal * pVal : 1 - Math.pow(-2 * pVal + 2, 2) / 2;
+          const inv = 1 - e;
+          const x = inv * inv * sx + 2 * inv * e * cx + e * e * ex;
+          const y = inv * inv * sy + 2 * inv * e * cy + e * e * ey;
+          const dx = 2 * inv * (cx - sx) + 2 * e * (ex - cx);
+          const dy = 2 * inv * (cy - sy) + 2 * e * (ey - cy);
+          return { x, y, ang: Math.atan2(dy, dx) };
+        }
+
+        function tick(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const cur = evalPt(p);
+          // Volume-conserving airborne water-droplet stretch along flight velocity!
+          const stretch = 1 + Math.sin(p * Math.PI) * 0.82, squash = 1 / Math.sqrt(stretch);
+          const op = p < 0.84 ? 1 : (1 - (p - 0.84) / 0.16);
+          flightDrop.style.opacity = op.toFixed(3);
+          flightDrop.style.transform = `translate3d(${(cur.x - 10).toFixed(1)}px, ${(cur.y - 10).toFixed(1)}px, 0) rotate(${cur.ang.toFixed(3)}rad) scale(${stretch.toFixed(3)}, ${squash.toFixed(3)})`;
+          if (flightTail) {
+            const ptTail = evalPt(Math.max(0, p - 0.085));
+            const tOp = p < 0.08 ? (p / 0.08) * 0.72 : (p < 0.82 ? 0.72 : (1 - (p - 0.82) / 0.18) * 0.72);
+            flightTail.style.opacity = tOp.toFixed(3);
+            flightTail.style.transform = `translate3d(${(ptTail.x - 7).toFixed(1)}px, ${(ptTail.y - 7).toFixed(1)}px, 0) rotate(${ptTail.ang.toFixed(3)}rad) scale(${(stretch * 1.15).toFixed(3)}, ${(squash * 0.78).toFixed(3)})`;
+          }
+          if (p >= 0.78 && !landed) { landed = true; onLand(); }
+          if (p < 1) flightRaf = requestAnimationFrame(tick);
+          else { flightDrop.style.opacity = "0"; if (flightTail) flightTail.style.opacity = "0"; if (!landed) onLand(); }
+        }
+        flightRaf = requestAnimationFrame(tick);
+      }
+
+      function startFocusSession(title = "沉浸空间专注", origin = null) {
+        fActive = true; fPaused = false; fSec = 25 * 60; fpTitle.textContent = title; fpPause.textContent = "暂停";
+        syncFocusClock();
+        if (btnChronosNowEl) {
+          btnChronosNowEl.classList.add("is-live-btn");
+          btnChronosNowEl.classList.remove("is-launching"); void btnChronosNowEl.offsetWidth; btnChronosNowEl.classList.add("is-launching");
+        }
+        orbState.liveArcOn = true;
+        orbState.ripple = 0.001;
+        orbState.rippleTint = "emerald";
+        clearInterval(fTimer);
+        fTimer = setInterval(() => { if (!fPaused && fSec > 0) { fSec--; syncFocusClock(); } }, 1000);
+        playLiquidSound("drop");
+
+        const bloomPillAndPopover = () => {
+          winFocusPill.classList.add("is-live");
+          playLiquidSound("chime");
+          setTimeout(() => {
+            if (!fActive) return;
+            focusPopover.classList.add("is-open");
+            focusPopover.setAttribute("aria-hidden", "false");
+          }, 115);
+        };
+        launchDropletFlight(origin, bloomPillAndPopover);
+      }
+
+      function stopFocusSession() {
+        fActive = false; clearInterval(fTimer);
+        orbState.liveArcOn = false;
+        if (btnChronosNowEl) { btnChronosNowEl.classList.remove("is-live-btn"); btnChronosNowTxt.textContent = "此刻专注 25m"; }
+        focusPopover.classList.remove("is-open"); focusPopover.setAttribute("aria-hidden", "true");
+        setTimeout(() => { if (!fActive) winFocusPill.classList.remove("is-live"); }, 110);
+        playLiquidSound("tick");
+      }
+      winFocusPill.addEventListener("click", (e) => { e.stopPropagation(); const o = focusPopover.classList.toggle("is-open"); focusPopover.setAttribute("aria-hidden", String(!o)); playLiquidSound("tick"); });
+      fpPause.addEventListener("click", () => { fPaused = !fPaused; fpPause.textContent = fPaused ? "继续" : "暂停"; playLiquidSound("tick"); });
+      document.getElementById("fpPlus5").addEventListener("click", () => { fSec += 300; syncFocusClock(); playLiquidSound("drop"); });
+      document.getElementById("fpStop").addEventListener("click", stopFocusSession);
+      document.getElementById("btnRailFocus").addEventListener("click", (e) => {
+        if (fActive) { focusPopover.classList.toggle("is-open"); } else startFocusSession(tasks.find((x) => !x.done)?.title || "深度专注会话", e.currentTarget);
+      });
+
+      /* === 6. Human-Crafted Focus Queue + Zero-Strikethrough + Right-Click Fluent Context Menu === */
+      const INITIAL_TASKS = [
+        {
+          id: "t1", title: "打磨空间液态光学规范 V3.0", sub: "空间光学 · 09:30", tag: "空间光学",
+          done: true, doneAt: "09:41", pinned: true,
+          desc: "融合 Windows 11 Fluent 2 Mica 景深、斯涅尔折射位移、菲涅尔边界光晕与透射焦散底影，还原纯净通透的桌面级液态玻璃。",
+          steps: [{ t: "校准 12px 窗口与 20px/12px 同心圆角", d: true }, { t: "调校 4ms 子步长临界阻尼弹簧", d: true }, { t: "核验日光/暗夜 Mica 对比度", d: false }]
+        },
+        {
+          id: "t2", title: "录制《AI 实战 · LAB 02》对比镜头", sub: "视频制作 · 11:00", tag: "视频制作",
+          done: false, doneAt: "", pinned: false,
+          desc: "以原生 60fps 实录三幕色散开屏、无重叠 GPU 裁剪缩放详情、右键 Fluent 菜单与 Ctrl+K 玻璃命令面板。",
+          steps: [{ t: "录制 iPhone 16 Pro 与 Windows 11 双端联演", d: false }, { t: "实拍 2D/3D 液态玻璃一键切换对比", d: false }]
+        },
+        {
+          id: "t3", title: "校验开源仓库零隐私与字体门禁", sub: "开源打磨 · 14:30", tag: "开源打磨",
+          done: false, doneAt: "", pinned: false,
+          desc: "核验 100% 开源思源字体、零闭源字库回退与零控制台报错。",
+          steps: [{ t: "核对 Noto Sans SC 全量生效", d: true }, { t: "检查零本地路径/私人邮箱泄漏", d: false }]
+        },
+      ];
+      let tasks = INITIAL_TASKS.map((t) => ({ ...t, steps: t.steps.map((s) => ({ ...s })) }));
+
+      const toastEl = document.getElementById("winToast"), toastMsg = document.getElementById("toastMsg"), toastUndo = document.getElementById("toastUndo");
+      let undoFnRef = null, toastTimer = 0;
+      function showToast(msg, undoFn = null) {
+        toastMsg.textContent = msg; undoFnRef = undoFn;
+        toastUndo.style.display = undoFn ? "inline-flex" : "none";
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 3800);
+      }
+      toastUndo.addEventListener("click", () => { if (undoFnRef) undoFnRef(); toastEl.classList.remove("is-visible"); playLiquidSound("tick"); });
+
+      function spawnSparkles(btn) {
+        for (let i = 0; i < 6; i++) {
+          const ang = (i / 6) * Math.PI * 2 + 0.3, dist = 15 + Math.random() * 8;
+          const dot = document.createElement("span"); dot.className = "spark-dot";
+          dot.style.setProperty("--tx", `${(Math.cos(ang) * dist).toFixed(1)}px`);
+          dot.style.setProperty("--ty", `${(Math.sin(ang) * dist).toFixed(1)}px`);
+          btn.appendChild(dot); setTimeout(() => dot.remove(), 460);
+        }
+      }
+
+      function syncMood() {
+        const doneCount = tasks.filter((t) => t.done).length;
+        document.getElementById("doneRatioPill").textContent = `${doneCount}/${tasks.length} 已收尾`;
+        const allDone = tasks.length > 0 && doneCount === tasks.length;
+        if (allDone) {
+          document.getElementById("dateEyebrow").textContent = "今天的事都收尾啦 · 留点空白给自己";
+          focusRoller.set("99", false); meniscus.target = 0.96; exciteMeniscus(7.2); playLiquidSound("chime");
+        } else {
+          const m = MONTHS[activeMonth], bonus = Math.min(98, m.focus + (doneCount - 1) * 2);
+          document.getElementById("dateEyebrow").textContent = m.eye;
+          focusRoller.set(String(bonus), false); meniscus.target = bonus / 100;
+        }
+        updateHumanClock();
+      }
+
+      function toggleDone(task, rowEl = null, btnEl = null) {
+        task.done = !task.done; task.doneAt = task.done ? formatHHMM() : "";
+        if (rowEl && btnEl) {
+          rowEl.classList.toggle("is-done", task.done);
+          if (task.done) { rowEl.classList.remove("is-celebrating"); void rowEl.offsetWidth; rowEl.classList.add("is-celebrating"); spawnSparkles(btnEl); }
+        }
+        const doneCount = tasks.filter((x) => x.done).length;
+        playLiquidSound(task.done ? "doneStep" : "tick", Math.max(0, doneCount - 1));
+        exciteMeniscus(task.done ? 5.2 : 2.6);
+        setTimeout(() => { renderTasks(); syncMood(); }, rowEl ? 260 : 0);
+      }
+
+      function archiveTask(task) {
+        const idx = tasks.findIndex((x) => x.id === task.id);
+        if (idx < 0) return;
+        tasks = tasks.filter((x) => x.id !== task.id);
+        renderTasks(); syncMood(); playLiquidSound("tick");
+        showToast(`已归档「${task.title.slice(0, 10)}…」`, () => { tasks.splice(idx, 0, task); renderTasks(); syncMood(); });
+      }
+
+      /* Right-Click Native Fluent Context Menu */
+      const fctx = document.getElementById("fluentCtxMenu");
+      let ctxTask = null;
+      function openFluentCtx(e, task) {
+        e.preventDefault(); ctxTask = task;
+        document.getElementById("fctxPinTxt").textContent = task.pinned ? "取消优先标记" : "置顶标为优先";
+        document.getElementById("fctxDoneTxt").textContent = task.done ? "重新开启任务" : "标记为已完成";
+        const wr = winEl.getBoundingClientRect(), sc = Math.max(0.2, wr.width / 1220);
+        let lx = (e.clientX - wr.left) / sc, ly = (e.clientY - wr.top) / sc;
+        lx = Math.max(10, Math.min(1220 - 224, lx));
+        ly = Math.max(54, Math.min(744 - 168, ly));
+        fctx.style.left = `${lx}px`; fctx.style.top = `${ly}px`;
+        fctx.classList.add("is-open"); fctx.setAttribute("aria-hidden", "false");
+        playLiquidSound("tick");
+      }
+      function closeFluentCtx() { fctx.classList.remove("is-open"); fctx.setAttribute("aria-hidden", "true"); ctxTask = null; }
+      document.addEventListener("pointerdown", (e) => {
+        if (!e.target.closest("#fluentCtxMenu")) closeFluentCtx();
+        if (!e.target.closest("#focusPopover") && !e.target.closest("#winFocusPill")) {
+          focusPopover.classList.remove("is-open"); focusPopover.setAttribute("aria-hidden", "true");
+        }
+      });
+      document.getElementById("fctxFocus").addEventListener("click", (e) => { const t = ctxTask, pt = captureWinPt(e.currentTarget); closeFluentCtx(); if (t) startFocusSession(t.title, pt); });
+      document.getElementById("fctxPin").addEventListener("click", () => {
+        if (!ctxTask) return;
+        ctxTask.pinned = !ctxTask.pinned;
+        if (ctxTask.pinned) tasks = [ctxTask, ...tasks.filter((x) => x.id !== ctxTask.id)];
+        closeFluentCtx(); renderTasks(); playLiquidSound("tick");
+      });
+      document.getElementById("fctxDone").addEventListener("click", () => { const t = ctxTask; closeFluentCtx(); if (t) toggleDone(t); });
+      document.getElementById("fctxArchive").addEventListener("click", () => { const t = ctxTask; closeFluentCtx(); if (t) archiveTask(t); });
+
+      function renderTasks() {
+        const list = document.getElementById("winTaskList");
+        list.innerHTML = "";
+        if (tasks.length === 0) {
+          list.innerHTML = `<div style="padding:36px 16px;text-align:center;font-size:13px;color:var(--ink-secondary);line-height:1.7;">今日聚焦已全部收尾，留一点慢呼吸给自己。<br><button class="tip-adopt pressable" id="btnRestoreTasks" style="margin-top:10px;height:32px;padding:0 14px;">恢复示例队列</button></div>`;
+          document.getElementById("btnRestoreTasks").addEventListener("click", () => { tasks = INITIAL_TASKS.map((t) => ({ ...t, steps: t.steps.map((s) => ({ ...s })) })); renderTasks(); syncMood(); });
+          return;
+        }
+        tasks.forEach((t) => {
+          const row = document.createElement("div"); row.className = `win-row${t.done ? " is-done" : ""}`; row.dataset.taskId = t.id;
+          row.innerHTML = `
+            <button class="check-hit" aria-label="切换完成"><span class="check-orb">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+            </span></button>
+            <div class="row-main">
+              <div class="row-title-line">
+                ${t.pinned && !t.done ? '<span class="pin-dot" title="优先聚焦"></span>' : ''}
+                <div class="row-title">${t.title}</div>
+              </div>
+              <div class="row-sub">
+                <span>${t.sub}</span>
+                ${t.done ? `<span class="done-stamp">完成于 ${t.doneAt || "09:41"}</span>` : ''}
+              </div>
+            </div>
+            <div class="row-hover-acts">
+              <button class="row-mini-btn act-play" title="开始 25 分钟专注" aria-label="专注">
+                <svg style="transform:translateX(1px);" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              </button>
+              <button class="row-mini-btn is-del act-del" title="归档" aria-label="归档">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+              </button>
+            </div>`;
+          const hit = row.querySelector(".check-hit");
+          hit.addEventListener("click", (e) => { e.stopPropagation(); toggleDone(t, row, hit); });
+          row.querySelector(".act-play").addEventListener("click", (e) => { e.stopPropagation(); startFocusSession(t.title, e.currentTarget); });
+          row.querySelector(".act-del").addEventListener("click", (e) => { e.stopPropagation(); archiveTask(t); });
+          row.addEventListener("contextmenu", (e) => openFluentCtx(e, t));
+          row.addEventListener("click", (e) => { if (e.target.closest("button")) return; openDetail(row, t); });
+          list.appendChild(row);
+        });
+      }
+
+      /* === 7. SNAPPY ~220ms ZERO-OVERLAP GPU CLIP-PATH DETAIL PANEL === */
+      const rightHost = document.getElementById("rightPaneHost");
+      const detailPanel = document.getElementById("winDetailPanel");
+      const detailGhost = document.getElementById("detailGhost");
+      const detailInner = document.getElementById("detailInner");
+      let activeDetTask = null, activeOriginId = null, originRowEl = null;
+      let originSlot = { top: 120, right: 16, bottom: 200, left: 16, w: 360, h: 64 };
+
+      function measureSlot(rowEl) {
+        const hr = rightHost.getBoundingClientRect(), rr = rowEl.getBoundingClientRect();
+        const sc = Math.max(0.2, hr.width / Math.max(1, rightHost.offsetWidth));
+        const hw = rightHost.offsetWidth, hh = rightHost.offsetHeight;
+        const left = (rr.left - hr.left) / sc, top = (rr.top - hr.top) / sc, w = rr.width / sc, h = rr.height / sc;
+        return { left, top, w, h, right: Math.max(0, hw - (left + w)), bottom: Math.max(0, hh - (top + h)) };
+      }
+
+      function applyWinZoom(val) {
+        const p = Math.max(0, Math.min(1, val / 1000)), o = originSlot;
+        if (originRowEl) originRowEl.style.opacity = p > 0.005 ? "0" : "";
+        const curT = o.top * (1 - p), curR = o.right * (1 - p), curB = o.bottom * (1 - p), curL = o.left * (1 - p);
+        const curRad = 13 + (20 - 13) * p;
+        detailPanel.style.clipPath = p >= 0.999 ? "" : `inset(${curT.toFixed(2)}px ${curR.toFixed(2)}px ${curB.toFixed(2)}px ${curL.toFixed(2)}px round ${curRad.toFixed(2)}px)`;
+
+        // Mutually exclusive zero-overlap handoff ([0, 0.22] ghost vs [0.25, 1.0] detail!)
+        const gOp = Math.max(0, Math.min(1, 1 - p / 0.22));
+        detailGhost.style.opacity = gOp.toFixed(4);
+        detailGhost.style.transform = `translate3d(0, ${(curT - o.top).toFixed(2)}px, 0)`;
+
+        const iOp = Math.max(0, Math.min(1, (p - 0.25) / 0.34));
+        detailInner.style.opacity = iOp.toFixed(4);
+        detailInner.style.transform = p >= 0.999 ? "" : `translate3d(0, ${curT.toFixed(2)}px, 0) scale(${(0.96 + 0.04 * p).toFixed(4)})`;
+      }
+      const winZoomSpring = new SpringDriver(0, "zoomOpen", applyWinZoom, 10, 65);
+
+      function renderSubsteps(t) {
+        const box = document.getElementById("detSubsteps"); box.innerHTML = "";
+        (t.steps || []).forEach((s) => {
+          const el = document.createElement("div"); el.className = `substep-item${s.d ? " is-done" : ""}`;
+          el.innerHTML = `<i class="substep-dot">${s.d ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>' : ''}</i><span>${s.t}</span>`;
+          el.addEventListener("click", () => { s.d = !s.d; renderSubsteps(t); playLiquidSound(s.d ? "drop" : "tick"); });
+          box.appendChild(el);
+        });
+      }
+
+      function openDetail(rowEl, t) {
+        activeDetTask = t; activeOriginId = t.id; originRowEl = rowEl;
+        originSlot = measureSlot(rowEl);
+        detailGhost.className = `detail-ghost${rowEl.classList.contains("is-done") ? " is-done" : ""}`;
+        detailGhost.style.left = `${originSlot.left}px`; detailGhost.style.top = `${originSlot.top}px`;
+        detailGhost.style.width = `${originSlot.w}px`; detailGhost.style.height = `${originSlot.h}px`;
+        detailGhost.innerHTML = rowEl.innerHTML;
+        const ghostActs = detailGhost.querySelector(".row-hover-acts"); if (ghostActs) ghostActs.remove();
+
+        document.getElementById("detTag").textContent = t.done ? `${t.sub} · 完成于 ${t.doneAt || "09:41"}` : t.sub;
+        document.getElementById("detTitle").textContent = t.title;
+        document.getElementById("detDesc").textContent = t.desc;
+        renderSubsteps(t);
+
+        detailPanel.classList.add("is-open"); detailPanel.setAttribute("aria-hidden", "false");
+        playLiquidSound("tick");
+        if (winZoomSpring.x < 10) winZoomSpring.setImmediate(0);
+        winZoomSpring.animateTo(1000, winZoomSpring.v, "zoomOpen");
+      }
+
+      function closeDetail() {
+        if (!detailPanel.classList.contains("is-open")) return;
+        playLiquidSound("tick");
+        const row = activeOriginId ? document.querySelector(`.win-row[data-task-id="${activeOriginId}"]`) : null;
+        if (row) { originRowEl = row; originSlot = measureSlot(row); }
+        winZoomSpring.animateTo(0, winZoomSpring.v, "zoomClose", () => {
+          detailPanel.classList.remove("is-open"); detailPanel.setAttribute("aria-hidden", "true");
+          detailPanel.style.clipPath = "";
+          if (originRowEl) {
+            originRowEl.style.opacity = "";
+            originRowEl.classList.remove("is-return-echo"); void originRowEl.offsetWidth; originRowEl.classList.add("is-return-echo");
+            originRowEl = null;
+          }
+        });
+      }
+      document.getElementById("btnDetailBack").addEventListener("click", closeDetail);
+      document.getElementById("btnDetailFocus").addEventListener("click", (e) => {
+        const title = activeDetTask?.title || "深度专注", pt = captureWinPt(e.currentTarget);
+        closeDetail(); setTimeout(() => startFocusSession(title, pt), 60);
+      });
+
+      function addTask(val) {
+        const txt = (val || "").trim(); if (!txt) return;
+        tasks.unshift({
+          id: "t" + Date.now(), title: txt, sub: `即时聚焦 · ${formatHHMM()}`, tag: "即时聚焦",
+          done: false, doneAt: "", pinned: false, desc: `${txt}（由 Windows 11 空间工作台写入）`,
+          steps: [{ t: "进入 25 分钟深度心流", d: false }, { t: "完成后勾选盖下翡翠时间戳", d: false }]
+        });
+        renderTasks(); syncMood(); exciteMeniscus(4.5); playLiquidSound("drop");
+      }
+      const qInp = document.getElementById("quickInput");
+      document.getElementById("btnQuickAdd").addEventListener("click", () => { addTask(qInp.value || "完善 Windows 11 液态光学体验"); qInp.value = ""; });
+      qInp.addEventListener("keydown", (e) => { if (e.key === "Enter") { addTask(qInp.value); qInp.value = ""; } });
+      document.getElementById("btnAdoptTip").addEventListener("click", () => addTask(currentTipTask));
+
+      /* === 8. Windows 11 Left Rail Active Pill Spring + Window Controls + Ctrl+K Command Palette === */
+      const navBtns = Array.from(document.querySelectorAll("#winNavGroup .win-nav-btn"));
+      const panes = Array.from(document.querySelectorAll("[data-pane]"));
+      const navPill = document.getElementById("winNavPill");
+      let activeTab = 0;
+      const pillSpring = new SpringDriver(10, "tension", (y, v) => {
+        const stretch = 1 + Math.min(0.85, Math.abs(v) * 0.0014);
+        navPill.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) scaleY(${stretch.toFixed(3)})`;
+      });
+      function switchTab(idx) {
+        if (idx === activeTab) return; activeTab = idx;
+        navBtns.forEach((b, i) => { b.classList.toggle("is-active", i === idx); b.setAttribute("aria-selected", String(i === idx)); });
+        panes.forEach((p, i) => p.classList.toggle("is-active", i === idx));
+        pillSpring.animateTo(idx * 44 + 10, pillSpring.v, "tension");
+        playLiquidSound("tick");
+        if (idx === 2) replayVoice();
+        if (idx === 3) syncAllWaterThumbs(true);
+      }
+      navBtns.forEach((b) => b.addEventListener("click", () => switchTab(Number(b.dataset.tab))));
+      document.getElementById("btnRailToggle").addEventListener("click", () => { document.getElementById("winNavRail").classList.toggle("is-collapsed"); playLiquidSound("tick"); });
+      document.getElementById("tbLens").addEventListener("click", () => { restoreWindow(); switchTab(1); });
+      document.getElementById("tbVoice").addEventListener("click", () => { restoreWindow(); switchTab(2); });
+
+      const tbPrism = document.getElementById("tbPrism");
+      function toggleMinimize() {
+        const m = winEl.classList.toggle("is-minimized");
+        tbPrism.classList.toggle("is-min", m); playLiquidSound("tick");
+      }
+      function restoreWindow() { winEl.classList.remove("is-minimized"); tbPrism.classList.remove("is-min"); }
+      document.getElementById("btnCapMin").addEventListener("click", toggleMinimize);
+      document.getElementById("btnCapClose").addEventListener("click", toggleMinimize);
+      document.getElementById("btnCapMax").addEventListener("click", () => { playLiquidSound("tick"); showToast("窗口已锁定最佳光学比例"); });
+      tbPrism.addEventListener("click", toggleMinimize);
+
+      /* Ctrl+K Command Palette */
+      const cmdBack = document.getElementById("cmdBackdrop"), cmdInput = document.getElementById("cmdInput"), cmdList = document.getElementById("cmdList");
+      function buildCmdItems(q = "") {
+        const base = [
+          { lbl: "开启 25 分钟 Windows 专注会话", hint: "Focus", run: () => startFocusSession(tasks.find((x) => !x.done)?.title || "深度专注会话") },
+          { lbl: "切换 日光 Mica / 暗夜 Mica 主题", hint: "Theme", run: toggleTheme },
+          { lbl: "切换 3D 液态玻璃 / 2D 扁平对比", hint: "Optics", run: toggle3D },
+          { lbl: "重播 3 幕色散开屏动画", hint: "Splash", run: playLaunchSplash },
+          { lbl: "前往：光学液镜实验室", hint: "Tab 2", run: () => switchTab(1) },
+          { lbl: "前往：灵感语音舱", hint: "Tab 3", run: () => switchTab(2) },
+          { lbl: "前往：节律星轨与曲线", hint: "Tab 4", run: () => switchTab(3) },
+          ...tasks.map((t) => ({ lbl: `查看任务：${t.title}`, hint: t.tag, run: () => { switchTab(0); const r = document.querySelector(`.win-row[data-task-id="${t.id}"]`); if (r) openDetail(r, t); } })),
+        ];
+        const kw = q.trim().toLowerCase();
+        const filtered = kw ? base.filter((x) => x.lbl.toLowerCase().includes(kw) || x.hint.toLowerCase().includes(kw)) : base;
+        cmdList.innerHTML = "";
+        if (filtered.length === 0 && kw) {
+          const btn = document.createElement("button"); btn.className = "cmd-item is-hi";
+          btn.innerHTML = `<span>新建聚焦任务：「${q.trim()}」</span><span class="win-kbd">Enter</span>`;
+          btn.addEventListener("click", () => { closeCmd(); switchTab(0); addTask(q.trim()); });
+          cmdList.appendChild(btn); return;
+        }
+        filtered.forEach((item, idx) => {
+          const btn = document.createElement("button"); btn.className = `cmd-item${idx === 0 ? " is-hi" : ""}`;
+          btn.innerHTML = `<span>${item.lbl}</span><span class="win-kbd">${item.hint}</span>`;
+          btn.addEventListener("click", () => { closeCmd(); item.run(); });
+          cmdList.appendChild(btn);
+        });
+      }
+      function openCmd() {
+        restoreWindow(); cmdInput.value = ""; buildCmdItems("");
+        cmdBack.classList.add("is-open"); cmdBack.setAttribute("aria-hidden", "false");
+        setTimeout(() => cmdInput.focus(), 40); playLiquidSound("tick");
+      }
+      function closeCmd() { cmdBack.classList.remove("is-open"); cmdBack.setAttribute("aria-hidden", "true"); }
+      document.getElementById("btnCmdOpen").addEventListener("click", openCmd);
+      document.getElementById("tbStart").addEventListener("click", openCmd);
+      document.getElementById("tbSearch").addEventListener("click", openCmd);
+      document.getElementById("pulsePearl").addEventListener("click", openCmd);
+      cmdBack.addEventListener("click", (e) => { if (e.target === cmdBack) closeCmd(); });
+      cmdInput.addEventListener("input", () => buildCmdItems(cmdInput.value));
+      cmdInput.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeCmd();
+        if (e.key === "Enter") { const first = cmdList.querySelector(".cmd-item"); if (first) first.click(); }
+      });
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); cmdBack.classList.contains("is-open") ? closeCmd() : openCmd(); }
+        if (e.key === "Escape") { closeCmd(); closeFluentCtx(); closeDetail(); }
+      });
+
+      /* === 9. Vernier Droplet Scale + Meniscus + Liquid Bridge + Lenses + Voice + Orb + Trend === */
+      const vCanvas = document.getElementById("vernierCanvas"), vCtx = vCanvas.getContext("2d");
+      const vDrop = { x: 1, tx: 1, v: 0, wobble: 0, wobbleV: 0, dragging: false };
+      function selectMonth(idx, silent = false) {
+        const cl = Math.max(0, Math.min(MONTHS.length - 1, idx)), ch = cl !== activeMonth;
+        activeMonth = cl; vDrop.tx = cl / (MONTHS.length - 1);
+        const m = MONTHS[cl];
+        document.getElementById("dateEyebrow").textContent = m.eye;
+        document.getElementById("focusTag").textContent = m.tag;
+        document.getElementById("flowSub").textContent = m.fSub;
+        focusRoller.set(String(m.focus)); flowRoller.set(m.flow.toFixed(1));
+        meniscus.target = m.focus / 100; trendHover = cl;
+        document.getElementById("trendLbl").textContent = `${m.short} · ${m.focus} 分`;
+        if (ch) { exciteMeniscus(5.2); vDrop.wobbleV += 7.5; if (!silent) playLiquidSound("tick"); }
+      }
+      function renderVernier(dt) {
+        if (activeTab !== 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = vCanvas.clientWidth || 500, h = vCanvas.clientHeight || 54;
+        if (vCanvas.width !== Math.round(w * dpr)) { vCanvas.width = Math.round(w * dpr); vCanvas.height = Math.round(h * dpr); }
+        vCtx.setTransform(dpr, 0, 0, dpr, 0, 0); vCtx.clearRect(0, 0, w, h);
+        if (!vDrop.dragging) { vDrop.v += (-340 * (vDrop.x - vDrop.tx) - 18 * vDrop.v) * dt; vDrop.x += vDrop.v * dt; }
+        vDrop.wobbleV += (-320 * vDrop.wobble - 12 * vDrop.wobbleV) * dt; vDrop.wobble += vDrop.wobbleV * dt;
+        const padX = 24, span = w - padX * 2, cx = padX + Math.max(0, Math.min(1, vDrop.x)) * span, cy = 20;
+        const spx = Math.abs(vDrop.v * span), stretch = Math.max(0.86, Math.min(1.24, 1 + spx * 0.00038 + vDrop.wobble * 0.07));
+        const squash = 1 / stretch, rx = 22 * stretch, ry = 15 * squash, dark = isDark();
+
+        const cG = vCtx.createRadialGradient(cx, cy + 5, 1, cx, cy + 5, rx * 1.18);
+        cG.addColorStop(0, dark ? "rgba(96,205,255,0.36)" : "rgba(0,103,192,0.28)"); cG.addColorStop(1, "transparent");
+        vCtx.fillStyle = cG; vCtx.beginPath(); vCtx.ellipse(cx, cy + 5, rx * 1.18, ry * 0.72, 0, 0, Math.PI * 2); vCtx.fill();
+
+        for (let i = 0; i <= 40; i++) {
+          const gx = padX + (i / 40) * span, major = i % 8 === 0, dx = gx - cx, normD = Math.abs(dx) / rx;
+          let drawX = gx, th = major ? 15 : 7.5, lw = major ? 1.2 : 0.8, al = major ? 0.56 : 0.24;
+          if (normD < 1) {
+            drawX = cx + dx * (1 + 0.42 * (1 - normD * normD)); th *= 1 + 0.36 * Math.cos(normD * Math.PI * 0.5); lw += 0.6 * (1 - normD); al = 0.96;
+            if (normD > 0.54) { vCtx.beginPath(); vCtx.moveTo(drawX + 1.1, cy - th * 0.5); vCtx.lineTo(drawX + 1.1, cy + th * 0.5); vCtx.strokeStyle = "rgba(64,158,255,0.48)"; vCtx.lineWidth = lw; vCtx.stroke(); }
+          }
+          vCtx.beginPath(); vCtx.moveTo(drawX, cy - th * 0.5); vCtx.lineTo(drawX, cy + th * 0.5);
+          vCtx.strokeStyle = normD < 1 ? (dark ? `rgba(234,245,255,${al})` : `rgba(0,92,192,${al})`) : (dark ? `rgba(226,236,250,${al})` : `rgba(11,19,32,${al})`);
+          vCtx.lineWidth = lw; vCtx.lineCap = "round"; vCtx.stroke();
+        }
+        vCtx.font = '500 11px "Noto Sans SC", "Source Han Sans SC", sans-serif'; vCtx.textAlign = "center";
+        MONTHS.forEach((m, i) => { vCtx.fillStyle = i === activeMonth ? (dark ? "#60CDFF" : "#0067C0") : (dark ? "rgba(220,230,245,0.46)" : "rgba(11,19,32,0.48)"); vCtx.fillText(m.short, padX + (i / 5) * span, 47); });
+
+        vCtx.save(); vCtx.translate(cx, cy); vCtx.scale(stretch, squash);
+        const dG = vCtx.createRadialGradient(-5, -5, 1.5, 0, 0, 22);
+        if (dark) { dG.addColorStop(0, "rgba(255,255,255,0.14)"); dG.addColorStop(0.66, "rgba(96,205,255,0.08)"); dG.addColorStop(1, "rgba(255,255,255,0.68)"); }
+        else { dG.addColorStop(0, "rgba(255,255,255,0.22)"); dG.addColorStop(0.62, "rgba(176,214,255,0.12)"); dG.addColorStop(1, "rgba(255,255,255,0.96)"); }
+        vCtx.beginPath(); vCtx.ellipse(0, 0, 22, 15, 0, 0, Math.PI * 2); vCtx.fillStyle = dG; vCtx.fill();
+        vCtx.lineWidth = 1.4; vCtx.strokeStyle = dark ? "rgba(230,242,255,0.84)" : "rgba(0,103,192,0.34)"; vCtx.stroke();
+        vCtx.beginPath(); vCtx.ellipse(-7, -6, 6.2, 2.3, -0.32, 0, Math.PI * 2); vCtx.fillStyle = "rgba(255,255,255,0.92)"; vCtx.fill();
+        vCtx.restore();
+      }
+      function setVPtr(e) {
+        const r = vCanvas.getBoundingClientRect(), u = Math.max(0, Math.min(1, (e.clientX - r.left - 24) / Math.max(1, r.width - 48)));
+        vDrop.x = u; selectMonth(Math.round(u * 5));
+      }
+      vCanvas.addEventListener("pointerdown", (e) => { vDrop.dragging = true; vCanvas.setPointerCapture(e.pointerId); setVPtr(e); });
+      vCanvas.addEventListener("pointermove", (e) => { if (vDrop.dragging) setVPtr(e); });
+      vCanvas.addEventListener("pointerup", () => { vDrop.dragging = false; }); vCanvas.addEventListener("pointercancel", () => { vDrop.dragging = false; });
+
+      const mCanvas = document.getElementById("meniscusCanvas"), mCtx = mCanvas.getContext("2d");
+      const meniscus = { level: 0.86, target: 0.86, phase: 0, amp: 1.8 };
+      function exciteMeniscus(b = 5.0) { meniscus.amp = Math.min(11, meniscus.amp + b); }
+      document.getElementById("meniscusTap").addEventListener("click", () => { exciteMeniscus(6.0); playLiquidSound("drop"); });
+      function renderMeniscus(dt) {
+        if (activeTab !== 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = mCanvas.clientWidth || 500, h = mCanvas.clientHeight || 52;
+        if (mCanvas.width !== Math.round(w * dpr)) { mCanvas.width = Math.round(w * dpr); mCanvas.height = Math.round(h * dpr); }
+        mCtx.setTransform(dpr, 0, 0, dpr, 0, 0); mCtx.clearRect(0, 0, w, h);
+        meniscus.level += (meniscus.target - meniscus.level) * Math.min(1, dt * 6);
+        meniscus.phase += dt * 4.4; meniscus.amp += (1.3 - meniscus.amp) * Math.min(1, dt * 2.5);
+        const fillY = h * (1 - meniscus.level * 0.72 - 0.14), dark = isDark();
+        const fG = mCtx.createLinearGradient(0, fillY, 0, h);
+        fG.addColorStop(0, dark ? "rgba(52,211,153,0.74)" : "rgba(18,162,116,0.68)");
+        fG.addColorStop(1, dark ? "rgba(16,138,98,0.92)" : "rgba(15,138,97,0.88)");
+        mCtx.beginPath(); mCtx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 5) {
+          const u = x / w, edge = -Math.pow(Math.abs(u - 0.5) * 2, 4) * 3.5;
+          mCtx.lineTo(x, fillY + edge + Math.sin(u * Math.PI * 3.2 + meniscus.phase) * meniscus.amp);
+        }
+        mCtx.lineTo(w, h); mCtx.closePath(); mCtx.fillStyle = fG; mCtx.fill();
+        mCtx.beginPath();
+        for (let x = 0; x <= w; x += 5) {
+          const u = x / w, y = fillY - Math.pow(Math.abs(u - 0.5) * 2, 4) * 3.5 + Math.sin(u * Math.PI * 3.2 + meniscus.phase) * meniscus.amp;
+          if (x === 0) mCtx.moveTo(x, y); else mCtx.lineTo(x, y);
+        }
+        mCtx.strokeStyle = "rgba(255,255,255,0.88)"; mCtx.lineWidth = 1.6; mCtx.stroke();
+      }
+
+      let bridgeOpen = true;
+      const mgL = document.getElementById("mgL"), mgR = document.getElementById("mgR"), mgBtnL = document.getElementById("mgBtnL"), mgBtnR = document.getElementById("mgBtnR"), mgPlus = document.getElementById("mgPlus");
+      const bridgeSpring = new SpringDriver(1, "tension", (v) => {
+        const off = v * 52;
+        mgL.style.transform = `translate3d(${-off}px,0,0)`; mgR.style.transform = `translate3d(${off}px,0,0)`;
+        mgBtnL.style.transform = `translate3d(${-off}px,0,0) scale(${0.5 + 0.5 * Math.min(1, v)})`;
+        mgBtnR.style.transform = `translate3d(${off}px,0,0) scale(${0.5 + 0.5 * Math.min(1, v)})`;
+        mgBtnL.style.opacity = String(Math.min(1, v * 1.4)); mgBtnR.style.opacity = String(Math.min(1, v * 1.4));
+        mgPlus.style.transform = `rotate(${v * 45}deg)`;
+      });
+      document.getElementById("mgBtnC").addEventListener("click", () => {
+        bridgeOpen = !bridgeOpen; bridgeSpring.animateTo(bridgeOpen ? 1 : 0, 0, "tension");
+        document.getElementById("bridgeLbl").textContent = bridgeOpen ? "双珠已连" : "已融合";
+        playLiquidSound("drop");
+      });
+      mgBtnL.addEventListener("click", () => switchTab(2));
+      mgBtnR.addEventListener("click", (e) => startFocusSession(tasks.find((x) => !x.done)?.title || "深度专注会话", e.currentTarget));
+
+      const pulseSw = document.getElementById("pulseSw");
+      pulseSw.addEventListener("click", () => {
+        const on = pulseSw.classList.toggle("is-on"); pulseSw.setAttribute("aria-checked", String(on));
+        document.getElementById("pulseLbl").textContent = on ? "端侧伴随中" : "已静默"; playLiquidSound("tick");
+      });
+
+      /* Tab 1: 2D Droplet Pad & 1D Convex Slider */
+      const padCanvas = document.getElementById("dropletPadCanvas"), padCtx = padCanvas.getContext("2d");
+      const padDrop = { x: 0.72, y: 0.30, tx: 0.72, ty: 0.30, vx: 0, vy: 0, wobble: 0, wobbleV: 0, dragging: false };
+      function renderPad(dt) {
+        if (activeTab !== 1) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = padCanvas.clientWidth || 460, h = padCanvas.clientHeight || 420;
+        if (padCanvas.width !== Math.round(w * dpr)) { padCanvas.width = Math.round(w * dpr); padCanvas.height = Math.round(h * dpr); }
+        padCtx.setTransform(dpr, 0, 0, dpr, 0, 0); padCtx.clearRect(0, 0, w, h);
+        padDrop.vx += (280 * (padDrop.tx - padDrop.x) - 18 * padDrop.vx) * dt;
+        padDrop.vy += (280 * (padDrop.ty - padDrop.y) - 18 * padDrop.vy) * dt;
+        padDrop.x += padDrop.vx * dt; padDrop.y += padDrop.vy * dt;
+        padDrop.wobbleV += (-320 * padDrop.wobble - 12 * padDrop.wobbleV) * dt; padDrop.wobble += padDrop.wobbleV * dt;
+        const cx = padDrop.x * w, cy = padDrop.y * h, spd = Math.hypot(padDrop.vx * w, padDrop.vy * h), ang = spd > 6 ? Math.atan2(padDrop.vy * h, padDrop.vx * w) : 0, baseR = 46;
+        const stretch = Math.max(0.85, Math.min(1.24, 1 + spd * 0.00038 + padDrop.wobble * 0.12)), squash = 1 / stretch, dark = isDark();
+        if (labStretch) labStretch.textContent = `${stretch.toFixed(3)}×`;
+        const cA = Math.cos(-ang), sA = Math.sin(-ang);
+        const cols = 19, rows = 13, px = 28, py = 28, sx = (w - px * 2) / (cols - 1), sy = (h - py * 2) / (rows - 1);
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const gx = px + c * sx, gy = py + r * sy, dx = gx - cx, dy = gy - cy;
+          const lx = (dx * cA - dy * sA) / (baseR * stretch), ly = (dx * sA + dy * cA) / (baseR * squash), nD = Math.hypot(lx, ly);
+          if (nD < 1) {
+            const bend = 1 + 0.54 * (1 - nD * nD), rLx = lx * bend * (baseR * stretch), rLy = ly * bend * (baseR * squash);
+            const fx = cx + rLx * Math.cos(ang) - rLy * Math.sin(ang), fy = cy + rLx * Math.sin(ang) + rLy * Math.cos(ang);
+            padCtx.beginPath(); padCtx.arc(fx, fy, 2.2 + 2.4 * Math.cos(nD * Math.PI * 0.48), 0, Math.PI * 2);
+            padCtx.fillStyle = dark ? "rgba(255,255,255,0.96)" : "rgba(0,92,192,0.92)"; padCtx.fill();
+          } else {
+            const g = Math.exp(-(dx * dx + dy * dy) / (2 * 76 * 76));
+            padCtx.beginPath(); padCtx.arc(gx, gy, 1.3 + g * 2.1, 0, Math.PI * 2);
+            padCtx.fillStyle = dark ? `rgba(140,206,255,${0.16 + g * 0.72})` : `rgba(0,103,192,${0.14 + g * 0.65})`; padCtx.fill();
+          }
+        }
+        padCtx.save(); padCtx.translate(cx, cy); padCtx.rotate(ang); padCtx.scale(stretch, squash);
+        const gr = padCtx.createRadialGradient(-12, -12, 4, 0, 0, baseR);
+        gr.addColorStop(0, dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.22)");
+        gr.addColorStop(0.86, dark ? "rgba(186,226,255,0.34)" : "rgba(255,255,255,0.68)");
+        gr.addColorStop(1, dark ? "rgba(255,255,255,0.70)" : "rgba(255,255,255,0.98)");
+        padCtx.beginPath(); padCtx.arc(0, 0, baseR, 0, Math.PI * 2); padCtx.fillStyle = gr; padCtx.fill();
+        padCtx.lineWidth = 1.6; padCtx.strokeStyle = dark ? "rgba(232,244,255,0.88)" : "rgba(0,103,192,0.36)"; padCtx.stroke();
+        padCtx.beginPath(); padCtx.ellipse(-14, -15, 13, 4.8, -0.58, 0, Math.PI * 2); padCtx.fillStyle = "rgba(255,255,255,0.90)"; padCtx.fill();
+        padCtx.restore();
+      }
+      function updPad(e) {
+        const r = padCanvas.getBoundingClientRect();
+        padDrop.tx = Math.max(0.10, Math.min(0.90, (e.clientX - r.left) / Math.max(1, r.width)));
+        padDrop.ty = Math.max(0.12, Math.min(0.88, (e.clientY - r.top) / Math.max(1, r.height)));
+        document.getElementById("quadLbl").textContent = padDrop.ty < 0.5 ? (padDrop.tx > 0.5 ? "立刻执行" : "深度规划") : (padDrop.tx > 0.5 ? "快速批处理" : "稍后回顾");
+      }
+      padCanvas.addEventListener("pointerdown", (e) => { padDrop.dragging = true; padCanvas.setPointerCapture(e.pointerId); updPad(e); playLiquidSound("tick"); });
+      padCanvas.addEventListener("pointermove", (e) => { if (padDrop.dragging) updPad(e); });
+      padCanvas.addEventListener("pointerup", () => { padDrop.dragging = false; padDrop.wobbleV += 9; playLiquidSound("drop"); });
+
+      const lCanvas = document.getElementById("lensSliderCanvas"), lCtx = lCanvas.getContext("2d");
+      const lensState = { val: 0.72, tv: 0.72, v: 0, dragging: false };
+      function renderLens(dt) {
+        if (activeTab !== 1) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = lCanvas.clientWidth || 340, h = lCanvas.clientHeight || 84;
+        if (lCanvas.width !== Math.round(w * dpr)) { lCanvas.width = Math.round(w * dpr); lCanvas.height = Math.round(h * dpr); }
+        lCtx.setTransform(dpr, 0, 0, dpr, 0, 0); lCtx.clearRect(0, 0, w, h);
+        lensState.v += (320 * (lensState.tv - lensState.val) - 20 * lensState.v) * dt; lensState.val += lensState.v * dt;
+        const pad = 24, span = w - pad * 2, cy = h * 0.5, cx = pad + lensState.val * span, rx = 34, dark = isDark();
+        for (let i = 0; i <= 32; i++) {
+          const gx = pad + (i / 32) * span, dx = gx - cx, nD = Math.abs(dx) / rx;
+          let drawX = gx, th = i % 8 === 0 ? 22 : 11;
+          if (nD < 1) { drawX = cx + dx * (1 + 0.40 * (1 - nD * nD)); th *= 1 + 0.35 * Math.cos(nD * Math.PI * 0.5); }
+          lCtx.beginPath(); lCtx.moveTo(drawX, cy - th * 0.5); lCtx.lineTo(drawX, cy + th * 0.5);
+          lCtx.strokeStyle = nD < 1 ? (dark ? "#93DFFF" : "#0067C0") : (dark ? "rgba(220,234,255,0.28)" : "rgba(11,19,32,0.28)");
+          lCtx.lineWidth = nD < 1 ? 1.8 : 1.0; lCtx.lineCap = "round"; lCtx.stroke();
+        }
+        lCtx.beginPath(); lCtx.roundRect(cx - rx, cy - 22, rx * 2, 44, 22);
+        lCtx.fillStyle = dark ? "rgba(96,205,255,0.16)" : "rgba(255,255,255,0.58)"; lCtx.fill();
+        lCtx.strokeStyle = dark ? "rgba(216,240,255,0.82)" : "rgba(0,103,192,0.42)"; lCtx.lineWidth = 1.5; lCtx.stroke();
+      }
+      function updLens(e) {
+        const r = lCanvas.getBoundingClientRect(); lensState.tv = Math.max(0.05, Math.min(0.95, (e.clientX - r.left - 24) / Math.max(1, r.width - 48)));
+        document.getElementById("depthLbl").textContent = lensState.tv < 0.35 ? "轻量整理" : lensState.tv < 0.7 ? "常规创作" : "深度架构";
+      }
+      lCanvas.addEventListener("pointerdown", (e) => { lensState.dragging = true; lCanvas.setPointerCapture(e.pointerId); updLens(e); playLiquidSound("tick"); });
+      lCanvas.addEventListener("pointermove", (e) => { if (lensState.dragging) updLens(e); });
+      lCanvas.addEventListener("pointerup", () => { lensState.dragging = false; });
+
+      /* Tab 2: Voice Focus Studio */
+      const VOICE_PHRASE = "把 Windows 11 的 Mica 通透层次，与空间液态玻璃的真实光学折射和毫秒级微动效融合，丢掉所有 AI 味。";
+      const voiceTextEl = document.getElementById("voiceText"), vwCanvas = document.getElementById("voiceWaveCanvas"), vwCtx = vwCanvas.getContext("2d");
+      let voiceTimers = [], voicePhase = 0;
+      function replayVoice() {
+        voiceTimers.forEach(clearTimeout); voiceTimers = [];
+        voiceTextEl.innerHTML = "";
+        VOICE_PHRASE.split("").forEach((ch, idx) => {
+          const s = document.createElement("span"); s.className = "v-word"; s.textContent = ch; voiceTextEl.appendChild(s);
+          voiceTimers.push(setTimeout(() => s.classList.add("is-focus"), idx * 36));
+        });
+      }
+      document.getElementById("btnReplayVoice").addEventListener("click", () => { replayVoice(); playLiquidSound("chime"); });
+      document.getElementById("btnVoiceToTask").addEventListener("click", () => { switchTab(0); addTask("整理语音灵感：Win11 Mica × 液态光学融合"); });
+      function renderVoiceWave(dt) {
+        if (activeTab !== 2) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = vwCanvas.clientWidth || 720, h = vwCanvas.clientHeight || 74;
+        if (vwCanvas.width !== Math.round(w * dpr)) { vwCanvas.width = Math.round(w * dpr); vwCanvas.height = Math.round(h * dpr); }
+        vwCtx.setTransform(dpr, 0, 0, dpr, 0, 0); vwCtx.clearRect(0, 0, w, h);
+        voicePhase += dt * 4.2; const dark = isDark();
+        for (let l = 0; l < 3; l++) {
+          vwCtx.beginPath();
+          for (let x = 0; x <= w; x += 6) {
+            const u = x / w, env = Math.sin(u * Math.PI);
+            const y = h * 0.5 + Math.sin(u * 12 + voicePhase + l * 1.4) * (18 - l * 4) * env;
+            if (x === 0) vwCtx.moveTo(x, y); else vwCtx.lineTo(x, y);
+          }
+          vwCtx.strokeStyle = l === 0 ? (dark ? "#60CDFF" : "#0067C0") : l === 1 ? "rgba(52,211,153,0.78)" : "rgba(244,114,182,0.52)";
+          vwCtx.lineWidth = 2.4 - l * 0.5; vwCtx.stroke();
+        }
+      }
+
+      /* Tab 3: ULTRA-MINIMAL SCULPTED LIQUID GLASS 24H CHRONOS DIAL & BREATHING INSTRUMENT
+       * Dieter Rams x Apple VisionOS Restraint + Volume-Conserving Surface-Tension Segmented Droplets:
+       *  - ZERO bubbles, ZERO rainbow traffic-light arcs, ZERO hard-cut button jumps!
+       *  - Hydrodynamic sliding water-droplet thumbs with Plateau-Rayleigh liquid wake & elastic meniscus landing wobble
+       *  - Smooth per-arc sapphire luminance crossfade, dial <-> breath optical morph, and growing live 25m emerald arc */
+      const orbCanvas = document.getElementById("thinkingOrbCanvas"), orbCtx = orbCanvas.getContext("2d");
+      const CHRONOS_SESSIONS = [
+        { startH: 9.0, endH: 11.25, label: "早间创作", range: "09:00 – 11:15", dur: "2.2 h" },
+        { startH: 14.0, endH: 15.67, label: "午后复盘", range: "14:00 – 15:40", dur: "1.7 h" },
+        { startH: 16.5, endH: 18.0, label: "傍晚实拍", range: "16:30 – 18:00", dur: "1.5 h" },
+      ];
+      const orbState = {
+        mode: "dial", selIdx: 0, t: 0, breathT: 0,
+        liveArcOn: false, ripple: 0, rippleTint: "blue",
+        arcW: [1, 0, 0], modeBlend: 0, liveArcGrow: 0,
+        textPop: 1, textDir: 1
+      };
+
+      /* Surface-Tension Water-Droplet Segmented Control Physics Engine (Volume-Conserving s_x * s_y = 1 + Plateau-Rayleigh Liquid Bridge Wake!) */
+      function createWaterTrack(trackId, thumbId, wakeId) {
+        const track = document.getElementById(trackId);
+        const thumb = document.getElementById(thumbId);
+        const wake = document.getElementById(wakeId);
+        const st = { x: 3.5, tx: 3.5, vx: 0, w: 96, tw: 96, vw: 0, lagX: 3.5, lagV: 0, lagW: 96, wob: 0, wobV: 0, ready: false };
+
+        function measureActive() {
+          const btn = track ? track.querySelector(".lg-seg-btn.is-on") : null;
+          if (!btn || btn.offsetWidth === 0) return null;
+          return { x: btn.offsetLeft, w: btn.offsetWidth };
+        }
+        function targetBtn(btn, imm = false) {
+          if (!btn || btn.offsetWidth === 0) return;
+          const nx = btn.offsetLeft, nw = btn.offsetWidth;
+          const prevX = st.tx;
+          st.tx = nx; st.tw = nw;
+          if (imm || !st.ready) {
+            st.x = nx; st.vx = 0; st.w = nw; st.vw = 0;
+            st.lagX = nx; st.lagV = 0; st.lagW = nw; st.wob = 0; st.wobV = 0;
+            st.ready = true;
+            apply(0);
+          } else if (Math.abs(nx - prevX) > 1) {
+            // Surface-tension detachment impulse along motion direction
+            st.wobV += 9.5;
+          }
+        }
+        function sync(imm = false) {
+          const btn = track ? track.querySelector(".lg-seg-btn.is-on") : null;
+          if (btn) targetBtn(btn, imm);
+        }
+        function apply(dt) {
+          if (!st.ready || !thumb) return;
+          if (dt > 0) {
+            const sub = Math.max(1, Math.ceil(dt / 0.004)), h = dt / sub;
+            for (let i = 0; i < sub; i++) {
+              // Fast lightly-underdamped surface-tension spring (crisp water-drop glide & soft wall compression!)
+              st.vx += (360 * (st.tx - st.x) - 22.5 * st.vx) * h; st.x += st.vx * h;
+              st.vw += (380 * (st.tw - st.w) - 26 * st.vw) * h; st.w += st.vw * h;
+              // Trailing Plateau-Rayleigh liquid bridge spring
+              st.lagV += (160 * (st.x - st.lagX) - 18.5 * st.lagV) * h; st.lagX += st.lagV * h;
+              st.lagW += (st.w - st.lagW) * Math.min(1, h * 14);
+              // Meniscus micro-jiggle oscillator
+              st.wobV += (-360 * st.wob - 16 * st.wobV) * h; st.wob += st.wobV * h;
+            }
+          }
+          const innerMax = track ? Math.max(4, track.clientWidth - st.w - 3.5) : st.x;
+          const drawX = Math.max(3.5, Math.min(innerMax, st.x));
+          const wallBump = Math.abs(st.x - drawX);
+          const spd = Math.abs(st.vx);
+          const rawStretch = 1 + spd * 0.00046 + st.wob * 0.055 - wallBump * 0.018;
+          const stretchX = Math.max(0.90, Math.min(1.24, rawStretch));
+          const squashY = 1 / Math.sqrt(stretchX);
+          thumb.style.width = `${Math.max(24, st.w).toFixed(2)}px`;
+          thumb.style.transform = `translate3d(${drawX.toFixed(2)}px, 0, 0) scale(${stretchX.toFixed(4)}, ${squashY.toFixed(4)})`;
+          thumb.style.filter = spd > 35 ? `brightness(${(1 + Math.min(0.08, spd * 0.00009)).toFixed(3)})` : "";
+
+          if (wake) {
+            const gap = Math.abs(st.x - st.lagX);
+            if (gap > 1.6) {
+              const left = Math.min(st.x, st.lagX);
+              const right = Math.max(st.x + st.w, st.lagX + st.lagW);
+              const neckY = Math.max(0.54, 1 - gap * 0.0032);
+              const wakeOp = Math.min(0.78, (gap - 1.6) / 42);
+              wake.style.opacity = wakeOp.toFixed(3);
+              wake.style.width = `${Math.max(20, right - left).toFixed(2)}px`;
+              wake.style.transform = `translate3d(${left.toFixed(2)}px, 0, 0) scaleY(${neckY.toFixed(3)})`;
+            } else {
+              wake.style.opacity = "0";
+            }
+          }
+        }
+        return { targetBtn, sync, step: apply, measureActive };
+      }
+
+      const sessWater = createWaterTrack("chronosSessionStrip", "sessWaterThumb", "sessWaterWake");
+      const modeWater = createWaterTrack("orbModeGroup", "modeWaterThumb", "modeWaterWake");
+      function syncAllWaterThumbs(imm = false) { sessWater.sync(imm); modeWater.sync(imm); }
+      window.addEventListener("resize", () => { if (activeTab === 3) syncAllWaterThumbs(true); });
+
+      function pickSession(idx) {
+        const prev = orbState.selIdx;
+        orbState.selIdx = idx;
+        orbState.textDir = idx >= prev ? 1 : -1;
+        if (idx !== prev) {
+          orbState.textPop = 0;
+          orbState.ripple = 0.001;
+          orbState.rippleTint = "blue";
+        }
+        const btns = document.querySelectorAll("#chronosSessionStrip .lg-seg-btn");
+        btns.forEach((el, i) => el.classList.toggle("is-on", i === idx));
+        if (btns[idx]) sessWater.targetBtn(btns[idx], false);
+        playLiquidSound("tick");
+      }
+      document.querySelectorAll("#chronosSessionStrip .lg-seg-btn").forEach((el) => {
+        el.addEventListener("click", () => {
+          if (orbState.mode !== "dial") setChronosMode("dial");
+          pickSession(Number(el.dataset.sess));
+        });
+      });
+
+      function setChronosMode(m) {
+        orbState.mode = m;
+        orbState.breathT = 0;
+        orbState.ripple = 0.001;
+        orbState.rippleTint = "blue";
+        const btns = document.querySelectorAll("#orbModeGroup .lg-seg-btn");
+        let activeBtn = null;
+        btns.forEach((b) => {
+          const on = b.dataset.orbMode === m;
+          b.classList.toggle("is-on", on);
+          if (on) activeBtn = b;
+        });
+        if (activeBtn) modeWater.targetBtn(activeBtn, false);
+        document.getElementById("chronosHeadTitle").textContent = m === "dial" ? "节律表镜" : "呼吸复位";
+        document.getElementById("orbFlowHud").textContent = m === "dial" ? "24h 心流分布" : "4-4-6 节律";
+        document.getElementById("chronosSessionStrip").style.opacity = m === "dial" ? "1" : "0.35";
+        playLiquidSound("drop");
+      }
+      document.querySelectorAll("#orbModeGroup .lg-seg-btn").forEach((b) => {
+        b.addEventListener("click", () => setChronosMode(b.dataset.orbMode));
+      });
+      document.getElementById("btnChronosNow").addEventListener("click", (e) => {
+        if (fActive) {
+          const o = focusPopover.classList.toggle("is-open");
+          focusPopover.setAttribute("aria-hidden", String(!o));
+          playLiquidSound("tick");
+          return;
+        }
+        orbState.liveArcOn = true;
+        orbState.ripple = 0.001;
+        orbState.rippleTint = "emerald";
+        startFocusSession(CHRONOS_SESSIONS[orbState.selIdx]?.label || "此刻 25 分钟心流", e.currentTarget);
+      });
+
+      function hourToAngle(h) { return ((h % 24) / 24) * Math.PI * 2 - Math.PI * 0.5; }
+
+      function renderOrb(dt) {
+        if (activeTab !== 3) return;
+        sessWater.step(dt);
+        modeWater.step(dt);
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = orbCanvas.clientWidth || 500, h = orbCanvas.clientHeight || 340;
+        if (orbCanvas.width !== Math.round(w * dpr) || orbCanvas.height !== Math.round(h * dpr)) {
+          orbCanvas.width = Math.round(w * dpr); orbCanvas.height = Math.round(h * dpr);
+        }
+        orbCtx.setTransform(dpr, 0, 0, dpr, 0, 0); orbCtx.clearRect(0, 0, w, h);
+
+        orbState.t += dt;
+        if (orbState.ripple > 0) { orbState.ripple += dt * 1.15; if (orbState.ripple > 1) orbState.ripple = 0; }
+        // Smooth optical interpolations (ZERO hard cuts inside dial!)
+        const targetBlend = orbState.mode === "breath" ? 1 : 0;
+        orbState.modeBlend += (targetBlend - orbState.modeBlend) * Math.min(1, dt * 7.5);
+        const targetLive = (orbState.liveArcOn || fActive) ? 1 : 0;
+        orbState.liveArcGrow += (targetLive - orbState.liveArcGrow) * Math.min(1, dt * 5.2);
+        orbState.textPop += (1 - orbState.textPop) * Math.min(1, dt * 11);
+        for (let i = 0; i < CHRONOS_SESSIONS.length; i++) {
+          const tgt = i === orbState.selIdx ? 1 : 0;
+          orbState.arcW[i] += (tgt - orbState.arcW[i]) * Math.min(1, dt * 11);
+        }
+
+        const dark = isDark();
+        const cx = w * 0.5, cy = h * 0.49;
+        const baseR = Math.min(w, h) * 0.39;
+
+        // 4-4-6 Optical Breathing Scale smoothly blended with dial scale
+        let breathTargetScale = 1.0, breathCue = "吸气", breathSec = "4s";
+        if (orbState.modeBlend > 0.01) {
+          orbState.breathT = (orbState.breathT + dt) % 14;
+          const bt = orbState.breathT;
+          if (bt < 4) {
+            const ease = 0.5 - 0.5 * Math.cos((bt / 4) * Math.PI);
+            breathTargetScale = 0.80 + 0.22 * ease; breathCue = "吸气"; breathSec = `${Math.ceil(4 - bt)}s`;
+          } else if (bt < 8) {
+            breathTargetScale = 1.02; breathCue = "屏息"; breathSec = `${Math.ceil(8 - bt)}s`;
+          } else {
+            const ease = 0.5 - 0.5 * Math.cos(((bt - 8) / 6) * Math.PI);
+            breathTargetScale = 1.02 - 0.22 * ease; breathCue = "呼气"; breathSec = `${Math.ceil(14 - bt)}s`;
+          }
+        }
+        const R = baseR * (1 + (breathTargetScale - 1) * orbState.modeBlend);
+        // Mutually exclusive text windows ([0, 0.42] dial text vs [0.55, 1.0] breath text -> ZERO text overlap!)
+        const dialAlpha = Math.max(0, 1 - orbState.modeBlend * 1.45);
+        const dialTextAlpha = Math.max(0, 1 - orbState.modeBlend / 0.42);
+        const breathAlpha = Math.max(0, (orbState.modeBlend - 0.55) / 0.45);
+
+        // 1. Whisper-Soft Transmitted Contact Shadow
+        const sh = orbCtx.createRadialGradient(cx, cy + baseR * 1.08, 4, cx, cy + baseR * 1.08, baseR * 0.78);
+        sh.addColorStop(0, dark ? "rgba(96, 205, 255, 0.16)" : "rgba(0, 103, 192, 0.13)");
+        sh.addColorStop(1, "transparent");
+        orbCtx.fillStyle = sh; orbCtx.beginPath(); orbCtx.ellipse(cx, cy + baseR * 1.08, baseR * 0.78, baseR * 0.10, 0, 0, Math.PI * 2); orbCtx.fill();
+
+        // 2. Ultra-Pure Sculpted Liquid-Glass Lens Dome (Crystal Clear, Zero Speckle Noise!)
+        const domeG = orbCtx.createRadialGradient(cx - R * 0.30, cy - R * 0.32, R * 0.05, cx, cy, R);
+        if (dark) {
+          domeG.addColorStop(0, "rgba(216, 238, 255, 0.16)");
+          domeG.addColorStop(0.55, "rgba(22, 64, 128, 0.14)");
+          domeG.addColorStop(0.88, "rgba(18, 48, 96, 0.18)");
+          domeG.addColorStop(1, "rgba(210, 236, 255, 0.34)");
+        } else {
+          domeG.addColorStop(0, "rgba(255, 255, 255, 0.84)");
+          domeG.addColorStop(0.56, "rgba(222, 240, 255, 0.22)");
+          domeG.addColorStop(0.88, "rgba(182, 222, 255, 0.16)");
+          domeG.addColorStop(1, "rgba(255, 255, 255, 0.94)");
+        }
+        orbCtx.beginPath(); orbCtx.arc(cx, cy, R, 0, Math.PI * 2); orbCtx.fillStyle = domeG; orbCtx.fill();
+        orbCtx.lineWidth = 1.4; orbCtx.strokeStyle = dark ? "rgba(216, 240, 255, 0.38)" : "rgba(255, 255, 255, 0.96)"; orbCtx.stroke();
+
+        // 3A. Dial Mode Layer (Smoothly Cross-Fades Out When Entering Breathing Mode!)
+        if (dialAlpha > 0.01) {
+          orbCtx.save();
+          orbCtx.globalAlpha = dialAlpha;
+          const tickOuter = R * 0.92, trackR = R * 0.82;
+          for (let hr = 0; hr < 24; hr += 3) {
+            const ang = hourToAngle(hr), major = hr % 6 === 0;
+            const tIn = major ? tickOuter - 7 : tickOuter - 3.5;
+            orbCtx.beginPath();
+            orbCtx.moveTo(cx + Math.cos(ang) * tIn, cy + Math.sin(ang) * tIn);
+            orbCtx.lineTo(cx + Math.cos(ang) * tickOuter, cy + Math.sin(ang) * tickOuter);
+            orbCtx.strokeStyle = major
+              ? (dark ? "rgba(232, 244, 255, 0.48)" : "rgba(9, 19, 34, 0.32)")
+              : (dark ? "rgba(210, 232, 255, 0.16)" : "rgba(9, 19, 34, 0.12)");
+            orbCtx.lineWidth = major ? 1.3 : 1; orbCtx.lineCap = "round"; orbCtx.stroke();
+          }
+          orbCtx.font = '500 10px "Noto Sans SC", "Source Han Sans SC", sans-serif';
+          orbCtx.textAlign = "center"; orbCtx.textBaseline = "middle";
+          orbCtx.fillStyle = dark ? "rgba(218, 234, 252, 0.42)" : "rgba(9, 19, 34, 0.36)";
+          [[0, "00"], [6, "06"], [12, "12"], [18, "18"]].forEach(([hr, txt]) => {
+            const ang = hourToAngle(hr), lr = R + 15;
+            orbCtx.fillText(txt, cx + Math.cos(ang) * lr, cy + Math.sin(ang) * lr);
+          });
+
+          // Whisper-quiet circular groove track
+          orbCtx.beginPath(); orbCtx.arc(cx, cy, trackR, 0, Math.PI * 2);
+          orbCtx.strokeStyle = dark ? "rgba(255, 255, 255, 0.06)" : "rgba(9, 19, 34, 0.05)";
+          orbCtx.lineWidth = 6; orbCtx.stroke();
+
+          // 3B. Smoothly Interpolated Monochrome Sapphire Tonal Arcs (Zero Hard Cut!)
+          CHRONOS_SESSIONS.forEach((s, idx) => {
+            const a0 = hourToAngle(s.startH), a1 = hourToAngle(s.endH), wt = orbState.arcW[idx];
+            if (wt > 0.02) {
+              orbCtx.beginPath(); orbCtx.arc(cx, cy, trackR, a0, a1);
+              orbCtx.strokeStyle = dark ? `rgba(96, 205, 255, ${(0.26 * wt).toFixed(3)})` : `rgba(0, 103, 192, ${(0.20 * wt).toFixed(3)})`;
+              orbCtx.lineWidth = 10 + 6 * wt; orbCtx.lineCap = "round"; orbCtx.stroke();
+            }
+            orbCtx.beginPath(); orbCtx.arc(cx, cy, trackR, a0, a1);
+            const alphaStroke = 0.22 + 0.78 * wt;
+            orbCtx.strokeStyle = dark
+              ? `rgba(${Math.round(186 - 90 * wt)}, ${Math.round(224 - 19 * wt)}, 255, ${alphaStroke.toFixed(3)})`
+              : `rgba(0, 103, 192, ${alphaStroke.toFixed(3)})`;
+            orbCtx.lineWidth = 5.5 + 2.2 * wt; orbCtx.lineCap = "round"; orbCtx.stroke();
+            if (wt > 0.05) {
+              orbCtx.beginPath(); orbCtx.arc(cx, cy, trackR - 1.2, a0 + 0.03, a1 - 0.03);
+              orbCtx.strokeStyle = `rgba(255, 255, 255, ${(0.68 * wt).toFixed(3)})`; orbCtx.lineWidth = 1.4; orbCtx.stroke();
+            }
+          });
+
+          // Live local time crystal bead + Clockwise Growing Emerald Focus Arc!
+          const nowD = new Date(), nowAng = hourToAngle(nowD.getHours() + nowD.getMinutes() / 60);
+          if (orbState.liveArcGrow > 0.01) {
+            const g = orbState.liveArcGrow;
+            const span = 0.22 * g;
+            orbCtx.beginPath(); orbCtx.arc(cx, cy, trackR, nowAng, nowAng + span);
+            orbCtx.strokeStyle = dark ? `rgba(52, 211, 153, ${(0.28 * g).toFixed(3)})` : `rgba(13, 134, 94, ${(0.20 * g).toFixed(3)})`;
+            orbCtx.lineWidth = 15; orbCtx.lineCap = "round"; orbCtx.stroke();
+
+            orbCtx.beginPath(); orbCtx.arc(cx, cy, trackR, nowAng, nowAng + span);
+            orbCtx.strokeStyle = dark ? "#34D399" : "#0D865E"; orbCtx.lineWidth = 7.5; orbCtx.lineCap = "round"; orbCtx.stroke();
+
+            orbCtx.beginPath(); orbCtx.arc(cx, cy, trackR - 1.2, nowAng + 0.02, nowAng + Math.max(0.025, span - 0.02));
+            orbCtx.strokeStyle = `rgba(255, 255, 255, ${(0.68 * g).toFixed(3)})`; orbCtx.lineWidth = 1.3; orbCtx.stroke();
+          }
+          const nx = cx + Math.cos(nowAng) * trackR, ny = cy + Math.sin(nowAng) * trackR;
+          if (orbState.liveArcGrow > 0.05) {
+            const pulse = (Math.sin(orbState.t * 3.4) * 0.5 + 0.5);
+            orbCtx.beginPath(); orbCtx.arc(nx, ny, 7 + pulse * 5, 0, Math.PI * 2);
+            orbCtx.fillStyle = `rgba(52, 211, 153, ${((0.28 - pulse * 0.16) * orbState.liveArcGrow).toFixed(3)})`; orbCtx.fill();
+          }
+          orbCtx.beginPath(); orbCtx.arc(nx, ny, 4.2, 0, Math.PI * 2);
+          orbCtx.fillStyle = "#FFFFFF"; orbCtx.fill();
+          orbCtx.strokeStyle = orbState.liveArcGrow > 0.35 ? (dark ? "#34D399" : "#0D865E") : (dark ? "#60CDFF" : "#0067C0");
+          orbCtx.lineWidth = 1.8; orbCtx.stroke();
+
+          // 3C. Pure 2-Line Swiss Minimal Center Typography with Fluid Micro-Arrival (Zero Overlap!)
+          if (dialTextAlpha > 0.01) {
+            const selS = CHRONOS_SESSIONS[orbState.selIdx];
+            const tp = orbState.textPop, tOffX = (1 - tp) * 10 * orbState.textDir;
+            orbCtx.globalAlpha = dialTextAlpha * (0.25 + 0.75 * tp);
+            orbCtx.textAlign = "center"; orbCtx.textBaseline = "middle";
+            orbCtx.fillStyle = dark ? "#F5F8FD" : "#091322";
+            orbCtx.font = '240 42px "Noto Sans SC", "Source Han Sans SC", sans-serif';
+            orbCtx.fillText(selS.dur, cx + tOffX, cy - 8);
+            orbCtx.font = '500 12px "Noto Sans SC", "Source Han Sans SC", sans-serif';
+            orbCtx.fillStyle = dark ? "rgba(220, 234, 252, 0.60)" : "rgba(9, 19, 34, 0.54)";
+            orbCtx.fillText(`${selS.range} · ${selS.label}`, cx + tOffX * 0.6, cy + 22);
+          }
+          orbCtx.restore();
+        }
+
+        // 3D. Ultra-Minimal Breathing Lens Layer (Smoothly Cross-Fades In!)
+        if (breathAlpha > 0.01) {
+          orbCtx.save();
+          orbCtx.globalAlpha = breathAlpha;
+          orbCtx.textAlign = "center"; orbCtx.textBaseline = "middle";
+          orbCtx.fillStyle = dark ? "#F5F8FD" : "#091322";
+          orbCtx.font = '300 28px "Noto Sans SC", "Source Han Sans SC", sans-serif';
+          orbCtx.fillText(breathCue, cx, cy - 6);
+          orbCtx.font = '400 12px "Noto Sans SC", "Source Han Sans SC", sans-serif';
+          orbCtx.fillStyle = dark ? "rgba(220, 234, 252, 0.54)" : "rgba(9, 19, 34, 0.46)";
+          orbCtx.fillText(breathSec, cx, cy + 20);
+          orbCtx.restore();
+        }
+
+        // 4. Feathered Studio Specular Catchlight + Crisp Upper-Left Glass Rim Arc
+        const specG = orbCtx.createRadialGradient(cx - R * 0.34, cy - R * 0.36, 2, cx - R * 0.34, cy - R * 0.36, R * 0.44);
+        specG.addColorStop(0, dark ? "rgba(255, 255, 255, 0.24)" : "rgba(255, 255, 255, 0.72)");
+        specG.addColorStop(0.5, dark ? "rgba(180, 226, 255, 0.06)" : "rgba(255, 255, 255, 0.16)");
+        specG.addColorStop(1, "rgba(255, 255, 255, 0)");
+        orbCtx.fillStyle = specG; orbCtx.beginPath(); orbCtx.arc(cx - R * 0.34, cy - R * 0.36, R * 0.44, 0, Math.PI * 2); orbCtx.fill();
+
+        orbCtx.beginPath(); orbCtx.arc(cx, cy, R - 3, -2.46, -1.64);
+        orbCtx.strokeStyle = dark ? "rgba(255, 255, 255, 0.46)" : "rgba(255, 255, 255, 0.94)";
+        orbCtx.lineWidth = 2; orbCtx.lineCap = "round"; orbCtx.stroke();
+
+        if (orbState.ripple > 0) {
+          const p = orbState.ripple, eO = 1 - Math.pow(1 - p, 2.5), al = (1 - p) * (1 - p) * (dark ? 0.50 : 0.40);
+          orbCtx.beginPath(); orbCtx.arc(cx, cy, R * (0.98 + eO * 0.22), 0, Math.PI * 2);
+          orbCtx.strokeStyle = orbState.rippleTint === "emerald"
+            ? (dark ? `rgba(52, 211, 153, ${al})` : `rgba(13, 134, 94, ${al})`)
+            : (dark ? `rgba(148, 224, 255, ${al})` : `rgba(0, 103, 192, ${al})`);
+          orbCtx.lineWidth = 1.6 * (1 - p * 0.45); orbCtx.stroke();
+        }
+      }
+
+      orbCanvas.addEventListener("click", (e) => {
+        if (orbState.mode !== "dial") { orbState.ripple = 0.001; playLiquidSound("drop"); return; }
+        const r = orbCanvas.getBoundingClientRect();
+        const dx = (e.clientX - r.left) - r.width * 0.5, dy = (e.clientY - r.top) - r.height * 0.5;
+        let hr = ((Math.atan2(dy, dx) + Math.PI * 0.5) / (Math.PI * 2)) * 24;
+        if (hr < 0) hr += 24;
+        let best = orbState.selIdx, bestD = 99;
+        CHRONOS_SESSIONS.forEach((s, idx) => {
+          const d = Math.abs(hr - (s.startH + s.endH) * 0.5);
+          if (d < bestD) { bestD = d; best = idx; }
+        });
+        if (bestD < 4.2) pickSession(best);
+        else { orbState.ripple = 0.001; playLiquidSound("drop"); }
+      });
+
+      const tCanvas = document.getElementById("trendCanvas"), tCtx = tCanvas.getContext("2d");
+      let trendHover = 5;
+      function traceCR(ctx, pts) {
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+          ctx.bezierCurveTo(p1.x + (p2.x - p0.x) / 6, p1.y + (p2.y - p0.y) / 6, p2.x - (p3.x - p1.x) / 6, p2.y - (p3.y - p1.y) / 6, p2.x, p2.y);
+        }
+      }
+      function renderTrend() {
+        if (activeTab !== 3) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = tCanvas.clientWidth || 440, h = tCanvas.clientHeight || 310;
+        if (tCanvas.width !== Math.round(w * dpr) || tCanvas.height !== Math.round(h * dpr)) { tCanvas.width = Math.round(w * dpr); tCanvas.height = Math.round(h * dpr); }
+        tCtx.setTransform(dpr, 0, 0, dpr, 0, 0); tCtx.clearRect(0, 0, w, h);
+        const padL = 38, padR = 24, padT = 36, padB = 34, dark = isDark();
+
+        // Quiet Swiss Optical Guide Hairlines (65 / 75 / 85)
+        tCtx.font = '500 10px "Noto Sans SC", "Source Han Sans SC", sans-serif'; tCtx.textAlign = "right";
+        [65, 75, 85].forEach((val) => {
+          const gy = padT + (1 - (val - 60) / 34) * (h - padT - padB);
+          tCtx.beginPath(); tCtx.setLineDash([3, 4]); tCtx.moveTo(padL, gy); tCtx.lineTo(w - padR, gy);
+          tCtx.strokeStyle = dark ? "rgba(255,255,255,0.10)" : "rgba(11,19,32,0.10)"; tCtx.lineWidth = 1; tCtx.stroke();
+          tCtx.setLineDash([]);
+          tCtx.fillStyle = dark ? "rgba(218,232,250,0.38)" : "rgba(11,19,32,0.38)"; tCtx.fillText(String(val), padL - 8, gy + 3.5);
+        });
+
+        const pts = MONTHS.map((m, i) => ({ x: padL + (i / 5) * (w - padL - padR), y: padT + (1 - (m.focus - 60) / 34) * (h - padT - padB), m }));
+        const actPt = pts[trendHover] || pts[5];
+
+        // Vertical optical laser reticle on active month
+        const lg = tCtx.createLinearGradient(0, padT, 0, h - padB);
+        lg.addColorStop(0, "transparent"); lg.addColorStop(0.5, dark ? "rgba(52,211,153,0.45)" : "rgba(13,134,94,0.34)"); lg.addColorStop(1, "transparent");
+        tCtx.beginPath(); tCtx.moveTo(actPt.x, padT); tCtx.lineTo(actPt.x, h - padB);
+        tCtx.strokeStyle = lg; tCtx.lineWidth = 1.4; tCtx.stroke();
+
+        // Multi-stop translucent caustic under-fill
+        const areaG = tCtx.createLinearGradient(0, padT, 0, h - padB);
+        areaG.addColorStop(0, dark ? "rgba(52,211,153,0.34)" : "rgba(0,120,212,0.26)");
+        areaG.addColorStop(0.55, dark ? "rgba(96,205,255,0.16)" : "rgba(52,211,153,0.12)");
+        areaG.addColorStop(1, "transparent");
+        tCtx.beginPath(); traceCR(tCtx, pts); tCtx.lineTo(pts[pts.length - 1].x, h - padB); tCtx.lineTo(pts[0].x, h - padB); tCtx.closePath();
+        tCtx.fillStyle = areaG; tCtx.fill();
+
+        // Luminous optical aura stroke + sharp caustic filament core
+        tCtx.beginPath(); traceCR(tCtx, pts);
+        tCtx.strokeStyle = dark ? "rgba(96,205,255,0.32)" : "rgba(0,120,212,0.24)"; tCtx.lineWidth = 8; tCtx.lineCap = "round"; tCtx.stroke();
+        const lineG = tCtx.createLinearGradient(padL, 0, w - padR, 0);
+        lineG.addColorStop(0, dark ? "#60CDFF" : "#0067C0"); lineG.addColorStop(1, dark ? "#34D399" : "#0D865E");
+        tCtx.beginPath(); traceCR(tCtx, pts); tCtx.strokeStyle = lineG; tCtx.lineWidth = 2.6; tCtx.stroke();
+
+        tCtx.font = '500 11.5px "Noto Sans SC", "Source Han Sans SC", sans-serif'; tCtx.textAlign = "center";
+        pts.forEach((p, i) => {
+          const act = i === trendHover;
+          if (act) {
+            tCtx.beginPath(); tCtx.arc(p.x, p.y, 13, 0, Math.PI * 2);
+            tCtx.fillStyle = dark ? "rgba(52,211,153,0.22)" : "rgba(13,134,94,0.16)"; tCtx.fill();
+          }
+          tCtx.beginPath(); tCtx.arc(p.x, p.y, act ? 6.5 : 4, 0, Math.PI * 2);
+          tCtx.fillStyle = act ? (dark ? "#34D399" : "#0D865E") : (dark ? "#60CDFF" : "#0067C0"); tCtx.fill();
+          tCtx.strokeStyle = "#FFFFFF"; tCtx.lineWidth = 1.8; tCtx.stroke();
+          tCtx.fillStyle = act ? (dark ? "#F5F8FD" : "#091322") : (dark ? "rgba(220,234,255,0.52)" : "rgba(11,19,32,0.52)");
+          tCtx.fillText(p.m.short, p.x, h - 10);
+        });
+
+        // Floating glass readout pill near active node
+        const lbl = `${actPt.m.short} · ${actPt.m.focus}分 · ${actPt.m.flow.toFixed(1)}h`;
+        const bw = 128, bh = 24, bx = Math.max(padL, Math.min(w - padR - bw, actPt.x - bw / 2)), by = Math.max(6, actPt.y - 34);
+        tCtx.beginPath(); tCtx.roundRect(bx, by, bw, bh, 999);
+        tCtx.fillStyle = dark ? "rgba(18,26,44,0.88)" : "rgba(255,255,255,0.88)"; tCtx.fill();
+        tCtx.strokeStyle = dark ? "rgba(130,220,255,0.36)" : "rgba(0,103,192,0.24)"; tCtx.lineWidth = 1; tCtx.stroke();
+        tCtx.fillStyle = dark ? "#F5F8FD" : "#091322"; tCtx.font = '600 10.5px "Noto Sans SC", "Source Han Sans SC", sans-serif';
+        tCtx.fillText(lbl, bx + bw / 2, by + 15.5);
+        if (orbState.mode === "dial") document.getElementById("orbFlowHud").textContent = `${actPt.m.short} · 日均 ${actPt.m.flow.toFixed(1)}h`;
+      }
+      tCanvas.addEventListener("pointermove", (e) => {
+        const r = tCanvas.getBoundingClientRect(), idx = Math.max(0, Math.min(5, Math.round(((e.clientX - r.left - 38) / Math.max(1, r.width - 62)) * 5)));
+        if (idx !== trendHover) { trendHover = idx; selectMonth(idx, true); }
+      });
+
+      /* === 10. Theme / 3D / Sound / Splash Controls === */
+      function toggleTheme() {
+        const next = isDark() ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        const btn = document.getElementById("btnWinTheme");
+        btn.textContent = next === "dark" ? "暗夜 Mica" : "日光 Mica";
+        playLiquidSound("tick");
+      }
+      function toggle3D() {
+        const flat = document.documentElement.classList.toggle("flat-2d-compare");
+        const btn = document.getElementById("btnWin3D");
+        btn.classList.toggle("is-on", !flat);
+        btn.textContent = flat ? "2D 扁平对比" : "3D 液态玻璃";
+        playLiquidSound("tick");
+      }
+      function toggleSound() {
+        soundOn = !soundOn;
+        document.getElementById("railSoundLbl").textContent = soundOn ? "水滴微音效：开" : "水滴微音效：关";
+        showToast(soundOn ? "已开启程序化水滴微音效" : "已静音水滴微音效");
+      }
+      document.getElementById("btnWinTheme").addEventListener("click", toggleTheme);
+      document.getElementById("btnWin3D").addEventListener("click", toggle3D);
+      document.getElementById("btnWinSplash").addEventListener("click", playLaunchSplash);
+      document.getElementById("btnRailSound").addEventListener("click", toggleSound);
+      document.getElementById("tbSound").addEventListener("click", toggleSound);
+
+      /* === 11. Unified 60fps Animation Loop + Boot === */
+      let lastTs = performance.now();
+      function frame(now) {
+        const dt = Math.min((now - lastTs) / 1000, 0.032); lastTs = now;
+        renderSplashFrame(now); renderVernier(dt); renderMeniscus(dt); renderPad(dt); renderLens(dt); renderVoiceWave(dt); renderOrb(dt); renderTrend();
+        requestAnimationFrame(frame);
+      }
+      renderTasks(); syncMood(); setInterval(updateHumanClock, 30000);
+      pillSpring.setImmediate(10);
+      playLaunchSplash();
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#E6EEF8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#070B13" media="(prefers-color-scheme: dark)" />
+  <title>光枢 · Prism — iPhone 16 Pro × iOS 26 空间液态玻璃工作台</title>
+  <style>
+    :root {
+      --font-sans: "Noto Sans SC", "Source Han Sans SC", sans-serif;
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+
+      /* === iOS 26 Crystal Daylight Air === */
+      --page-bg: #DCE6F2;
+      --studio-bg:
+        radial-gradient(58% 54% at 20% 18%, rgba(255, 214, 178, 0.56) 0%, transparent 64%),
+        radial-gradient(54% 52% at 82% 20%, rgba(196, 224, 255, 0.62) 0%, transparent 64%),
+        radial-gradient(58% 58% at 68% 86%, rgba(176, 232, 210, 0.52) 0%, transparent 66%),
+        #DFE8F3;
+      --app-canvas: #E9F0F8;
+
+      --ink-primary: #0B1320;
+      --ink-secondary: rgba(11, 19, 32, 0.64);
+      --ink-muted: rgba(11, 19, 32, 0.44);
+
+      --optic-blue: #007AFF;
+      --optic-blue-bright: #4CA3FF;
+      --optic-blue-soft: rgba(0, 122, 255, 0.13);
+      --emerald: #138F66;
+      --emerald-bright: #34D399;
+      --amber: #DF6B20;
+      --amber-bright: #FB923C;
+      --rose: #E04870;
+      --danger: #FF3B30;
+
+      /* Authentic iPhone 16 Pro Natural Titanium Hardware */
+      --hw-frame: linear-gradient(155deg,
+        #EAE6E0 0%, #C6C1B8 20%, #E1DDD6 46%, #B4AFA6 72%, #D9D5CE 90%, #A9A49B 100%);
+      --hw-inner-lip: rgba(255, 255, 255, 0.72);
+      --hw-antenna: rgba(110, 105, 98, 0.46);
+      --hw-btn: linear-gradient(180deg, #DBD7D0 0%, #ADA89F 52%, #CAC6BE 100%);
+      --hw-bezel: #040507;
+      --hw-shadow:
+        0 48px 108px -26px rgba(10, 24, 50, 0.36),
+        0 18px 40px -14px rgba(10, 24, 50, 0.20),
+        0 2px 6px rgba(10, 24, 50, 0.12),
+        inset 0 1.5px 1.2px rgba(255, 255, 255, 0.90),
+        inset 0 -1.5px 2px rgba(84, 80, 74, 0.42);
+
+      /* === iOS 26 True Translucent 3D Liquid Glass === */
+      --slab-r: 30px;
+      --slab-bg: linear-gradient(156deg,
+        rgba(255, 255, 255, 0.60) 0%,
+        rgba(255, 255, 255, 0.24) 28%,
+        rgba(244, 250, 255, 0.18) 58%,
+        rgba(255, 255, 255, 0.46) 100%);
+      --slab-border: rgba(255, 255, 255, 0.86);
+      --slab-bevel-top: inset 0 2px 1px rgba(255, 255, 255, 0.98);
+      --slab-bevel-ramp: inset 0 16px 26px -12px rgba(255, 255, 255, 0.78);
+      --slab-bevel-bot: inset 0 -2px 1.8px rgba(120, 168, 232, 0.28);
+      --slab-bevel-depth: inset 0 -14px 24px -14px rgba(86, 138, 212, 0.22);
+      --slab-prism-l: inset 1.5px 0 1.2px rgba(255, 255, 255, 0.92);
+      --slab-prism-r: inset -1.5px 0 1.5px rgba(90, 168, 255, 0.36);
+      --slab-shadow:
+        0 2px 4px rgba(12, 28, 56, 0.06),
+        0 14px 30px -14px rgba(16, 36, 72, 0.16),
+        0 26px 46px -22px rgba(0, 122, 255, 0.12);
+
+      --hero-bg:
+        radial-gradient(120% 108% at 24% 88%, rgba(22, 174, 122, 0.48) 0%, rgba(56, 198, 152, 0.22) 48%, transparent 82%),
+        radial-gradient(110% 100% at 86% 24%, rgba(250, 146, 68, 0.36) 0%, rgba(255, 196, 132, 0.16) 50%, transparent 84%),
+        linear-gradient(156deg, rgba(255, 255, 255, 0.62) 0%, rgba(242, 250, 255, 0.22) 45%, rgba(255, 255, 255, 0.48) 100%);
+      --hero-shadow:
+        var(--slab-bevel-top), var(--slab-bevel-ramp),
+        inset 0 -2px 1.8px rgba(255, 255, 255, 0.72),
+        inset 0 -20px 32px -14px rgba(20, 168, 120, 0.30),
+        var(--slab-prism-l), var(--slab-prism-r),
+        0 24px 48px -18px rgba(18, 132, 98, 0.26),
+        0 8px 20px -10px rgba(16, 36, 72, 0.14);
+
+      --hero-rose-bg:
+        radial-gradient(96% 96% at 50% 56%, rgba(238, 72, 118, 0.50) 0%, rgba(248, 134, 166, 0.26) 50%, rgba(255, 242, 246, 0.26) 100%),
+        linear-gradient(158deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 232, 240, 0.20) 46%, rgba(224, 68, 112, 0.28) 100%);
+      --hero-rose-shadow:
+        var(--slab-bevel-top), var(--slab-bevel-ramp),
+        inset 0 -2px 1.8px rgba(255, 255, 255, 0.68),
+        var(--slab-prism-l), var(--slab-prism-r),
+        0 20px 38px -16px rgba(224, 72, 112, 0.28);
+      --hero-rose-ink: #3B0918;
+
+      --dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(242, 248, 255, 0.38) 50%, rgba(255, 255, 255, 0.66) 100%);
+      --dock-rim: rgba(255, 255, 255, 0.94);
+      --dock-shadow:
+        0 14px 34px -10px rgba(14, 30, 62, 0.22),
+        0 3px 10px -4px rgba(14, 30, 62, 0.08),
+        inset 0 2px 1px rgba(255, 255, 255, 1),
+        inset 0 -1.5px 1.2px rgba(96, 158, 240, 0.30);
+
+      --droplet-bg: linear-gradient(166deg, rgba(255, 255, 255, 0.92) 0%, rgba(222, 240, 255, 0.42) 48%, rgba(255, 255, 255, 0.80) 100%);
+      --droplet-shadow:
+        0 6px 18px -6px rgba(0, 122, 255, 0.26),
+        inset 0 2px 1.2px rgba(255, 255, 255, 1),
+        inset 0 -1.8px 1.6px rgba(64, 148, 255, 0.34);
+
+      --row-surface: rgba(255, 255, 255, 0.92);
+      --row-sep: rgba(11, 19, 32, 0.08);
+      --surface-sheet: rgba(245, 249, 254, 0.96);
+      --surface-input: rgba(255, 255, 255, 0.90);
+      --surface-subtle: rgba(11, 19, 32, 0.055);
+      --border-subtle: rgba(11, 19, 32, 0.09);
+      --scrim-bg: rgba(11, 19, 32, 0.30);
+      --skel-a: rgba(11, 19, 32, 0.07);
+      --skel-b: rgba(255, 255, 255, 0.85);
+      --ctx-bg: rgba(248, 251, 255, 0.84);
+    }
+
+    [data-theme="dark"] {
+      --page-bg: #04070D;
+      --studio-bg:
+        radial-gradient(54% 52% at 22% 18%, rgba(18, 148, 108, 0.24) 0%, transparent 62%),
+        radial-gradient(50% 48% at 80% 22%, rgba(232, 114, 46, 0.20) 0%, transparent 60%),
+        radial-gradient(56% 56% at 72% 84%, rgba(44, 118, 246, 0.26) 0%, transparent 64%),
+        #04070D;
+      --app-canvas: #070B13;
+
+      --ink-primary: #F5F8FD;
+      --ink-secondary: rgba(235, 242, 252, 0.66);
+      --ink-muted: rgba(218, 228, 244, 0.44);
+
+      --optic-blue: #64A8FF;
+      --optic-blue-bright: #B8D8FF;
+      --optic-blue-soft: rgba(100, 168, 255, 0.16);
+      --emerald: #34D399;
+      --emerald-bright: #6EE7B7;
+      --amber: #FB923C;
+      --amber-bright: #FDBA74;
+      --rose: #FB7185;
+      --danger: #FF453A;
+
+      --hw-frame: linear-gradient(155deg,
+        #454954 0%, #1C1F26 22%, #333842 48%, #13161C 76%, #2D313C 94%, #111319 100%);
+      --hw-inner-lip: rgba(255, 255, 255, 0.22);
+      --hw-antenna: rgba(6, 8, 12, 0.88);
+      --hw-btn: linear-gradient(180deg, #3C404A 0%, #171A21 50%, #2D313B 100%);
+      --hw-bezel: #020305;
+      --hw-shadow:
+        0 52px 116px -22px rgba(0, 0, 0, 0.90),
+        0 18px 38px -12px rgba(0, 0, 0, 0.72),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1.5px 2px rgba(0, 0, 0, 0.80);
+
+      --slab-bg: linear-gradient(156deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(24, 32, 48, 0.44) 26%,
+        rgba(12, 16, 26, 0.60) 58%,
+        rgba(255, 255, 255, 0.09) 100%);
+      --slab-border: rgba(255, 255, 255, 0.24);
+      --slab-bevel-top: inset 0 1.6px 0.9px rgba(255, 255, 255, 0.58);
+      --slab-bevel-ramp: inset 0 16px 26px -14px rgba(220, 236, 255, 0.24);
+      --slab-bevel-bot: inset 0 -1.5px 1.2px rgba(154, 198, 255, 0.30);
+      --slab-bevel-depth: inset 0 -14px 22px -16px rgba(100, 168, 255, 0.22);
+      --slab-prism-l: inset 1.2px 0 1px rgba(255, 255, 255, 0.30);
+      --slab-prism-r: inset -1.2px 0 1.2px rgba(126, 186, 255, 0.32);
+      --slab-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.48),
+        0 18px 38px -16px rgba(0, 0, 0, 0.84),
+        0 24px 44px -24px rgba(84, 154, 255, 0.20);
+
+      --hero-bg:
+        radial-gradient(120% 108% at 24% 88%, rgba(24, 196, 134, 0.44) 0%, rgba(16, 128, 86, 0.22) 48%, transparent 82%),
+        radial-gradient(110% 100% at 86% 24%, rgba(242, 122, 46, 0.38) 0%, rgba(182, 82, 32, 0.18) 50%, transparent 84%),
+        linear-gradient(156deg, rgba(255, 255, 255, 0.13) 0%, rgba(16, 24, 38, 0.52) 48%, rgba(255, 255, 255, 0.08) 100%);
+      --hero-shadow:
+        var(--slab-bevel-top), var(--slab-bevel-ramp), var(--slab-bevel-bot),
+        inset 0 -20px 30px -14px rgba(24, 196, 134, 0.30),
+        var(--slab-prism-l), var(--slab-prism-r),
+        0 24px 48px -16px rgba(16, 185, 129, 0.30),
+        0 8px 20px -10px rgba(0, 0, 0, 0.74);
+
+      --hero-rose-bg:
+        radial-gradient(96% 96% at 50% 56%, rgba(238, 72, 120, 0.50) 0%, rgba(172, 46, 86, 0.28) 50%, rgba(18, 16, 28, 0.64) 100%),
+        linear-gradient(156deg, rgba(255, 255, 255, 0.12) 0%, rgba(38, 16, 26, 0.46) 50%, rgba(251, 113, 133, 0.20) 100%);
+      --hero-rose-shadow:
+        var(--slab-bevel-top), var(--slab-bevel-ramp), var(--slab-bevel-bot),
+        var(--slab-prism-l), var(--slab-prism-r),
+        0 20px 40px -16px rgba(236, 72, 120, 0.34);
+      --hero-rose-ink: #FFF1F5;
+
+      --dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(20, 26, 38, 0.62) 52%, rgba(255, 255, 255, 0.09) 100%);
+      --dock-rim: rgba(255, 255, 255, 0.26);
+      --dock-shadow:
+        0 20px 42px -14px rgba(0, 0, 0, 0.84),
+        inset 0 1.6px 0.8px rgba(255, 255, 255, 0.50),
+        inset 0 -1.2px 1px rgba(138, 180, 255, 0.30);
+
+      --droplet-bg: linear-gradient(166deg, rgba(255, 255, 255, 0.26) 0%, rgba(120, 178, 255, 0.16) 50%, rgba(255, 255, 255, 0.16) 100%);
+      --droplet-shadow:
+        0 8px 22px -6px rgba(96, 158, 255, 0.42),
+        inset 0 1.6px 0.9px rgba(255, 255, 255, 0.78),
+        inset 0 -1.5px 1.2px rgba(138, 180, 255, 0.48);
+
+      --row-surface: #111724;
+      --row-sep: rgba(255, 255, 255, 0.09);
+      --surface-sheet: rgba(14, 19, 30, 0.96);
+      --surface-input: rgba(255, 255, 255, 0.08);
+      --surface-subtle: rgba(255, 255, 255, 0.075);
+      --border-subtle: rgba(255, 255, 255, 0.13);
+      --scrim-bg: rgba(0, 0, 0, 0.70);
+      --skel-a: rgba(255, 255, 255, 0.06);
+      --skel-b: rgba(154, 198, 255, 0.26);
+      --ctx-bg: rgba(20, 26, 40, 0.86);
+    }
+
+    .flat-2d-compare .prism-slab,
+    .flat-2d-compare .prism-hero,
+    .flat-2d-compare .liquid-dock,
+    .flat-2d-compare .dock-fab {
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+    }
+    .flat-2d-compare .prism-slab::before,
+    .flat-2d-compare .prism-hero::before,
+    .flat-2d-compare .prism-slab::after,
+    .flat-2d-compare .prism-hero::after { opacity: 0 !important; }
+
+    /* === L0 Web-Wrapper Detox Base === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { height: 100%; background: var(--page-bg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow: hidden; }
+    body {
+      height: 100dvh; width: 100%; background: var(--studio-bg); color: var(--ink-primary);
+      font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+      overscroll-behavior: none; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: background 440ms ease, color 320ms ease;
+    }
+    button, a, nav, header, [role="button"], [role="tab"], .app-chrome {
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; font-family: var(--font-sans);
+    }
+    .selectable-body { -webkit-user-select: text; user-select: text; }
+    input, textarea {
+      font-family: var(--font-sans); font-size: 16px; line-height: 1.5; color: var(--ink-primary);
+      background: var(--surface-input); border: 1px solid var(--border-subtle); outline: none; -webkit-appearance: none; appearance: none;
+    }
+    .tap-target { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .pressable { cursor: pointer; transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease; }
+    .pressable:active { transform: scale(0.955); opacity: 0.9; }
+
+    /* =========================================================================
+     * AUTHENTIC iPHONE 16 PRO CHASSIS (True Smooth Concentric 55 / 64 / 68.5px!)
+     * ========================================================================= */
+    .stage-shell { width: 100%; height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px 14px; }
+    .iphone-scale-slot { position: relative; display: flex; align-items: center; justify-content: center; flex: 1; min-height: 0; width: 100%; }
+    .iphone-chassis {
+      position: relative; width: 420px; height: 879px; border-radius: 68.5px; padding: 4.5px;
+      background: var(--hw-frame); box-shadow: var(--hw-shadow); transform-origin: center center; will-change: transform; flex-shrink: 0;
+      transition: background 420ms ease;
+    }
+    .hw-antenna { position: absolute; background: var(--hw-antenna); pointer-events: none; z-index: 1; }
+    .hw-ant-tl { left: 0; top: 96px; width: 4.5px; height: 4px; }
+    .hw-ant-tr { right: 0; top: 96px; width: 4.5px; height: 4px; }
+    .hw-ant-bl { left: 0; bottom: 96px; width: 4.5px; height: 4px; }
+    .hw-ant-br { right: 0; bottom: 96px; width: 4.5px; height: 4px; }
+    .hw-ant-top { top: 0; right: 98px; width: 4px; height: 4.5px; }
+    .hw-ant-bot { bottom: 0; left: 98px; width: 4px; height: 4.5px; }
+    .hw-key { position: absolute; background: var(--hw-btn); pointer-events: none; box-shadow: inset 0 1px 0.5px rgba(255,255,255,0.55); }
+    .hw-action { left: -3.5px; top: 158px; width: 3.5px; height: 32px; border-radius: 3px 0 0 3px; }
+    .hw-vol-up { left: -3.5px; top: 214px; width: 3.5px; height: 58px; border-radius: 3px 0 0 3px; }
+    .hw-vol-dn { left: -3.5px; top: 284px; width: 3.5px; height: 58px; border-radius: 3px 0 0 3px; }
+    .hw-power { right: -3.5px; top: 234px; width: 3.5px; height: 88px; border-radius: 0 3px 3px 0; }
+    .hw-camctrl { right: -2.5px; top: 544px; width: 2.5px; height: 64px; border-radius: 0 2px 2px 0; opacity: 0.78; }
+
+    .iphone-bezel {
+      position: relative; z-index: 2; width: 100%; height: 100%; border-radius: 64px; padding: 9px;
+      background: var(--hw-bezel); box-shadow: inset 0 0 0 1px var(--hw-inner-lip);
+    }
+    .iphone-screen {
+      position: relative; width: 393px; height: 852px; border-radius: 55px; overflow: hidden;
+      background: var(--app-canvas); isolation: isolate; transition: background 380ms ease;
+    }
+
+    /* Subtle Ceramic Shield Diagonal Hardware Glint + Organic Optical Micro-Grain (Kills Digital Plastic Banding!) */
+    .optical-grain {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.022;
+      background-image: radial-gradient(rgba(11, 19, 32, 0.65) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+    [data-theme="dark"] .optical-grain { opacity: 0.032; background-image: radial-gradient(rgba(255, 255, 255, 0.55) 0.5px, transparent 0.5px); }
+
+    .ambient-field { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .pole { position: absolute; border-radius: 50%; filter: blur(52px); will-change: transform; transition: background 600ms ease; }
+    .p1 { width: 320px; height: 300px; top: -48px; left: -60px; background: radial-gradient(circle, rgba(255, 192, 134, 0.76) 0%, transparent 70%); animation: dA 20s ease-in-out infinite alternate; }
+    .p2 { width: 300px; height: 300px; top: 34px; right: -70px; background: radial-gradient(circle, rgba(132, 192, 255, 0.74) 0%, transparent 70%); animation: dB 24s ease-in-out infinite alternate; }
+    .p3 { width: 340px; height: 320px; top: 280px; left: -70px; background: radial-gradient(circle, rgba(126, 224, 184, 0.72) 0%, transparent 70%); animation: dC 22s ease-in-out infinite alternate; }
+    .p4 { width: 340px; height: 320px; bottom: -54px; right: -56px; background: radial-gradient(circle, rgba(246, 174, 204, 0.68) 0%, transparent 70%); animation: dD 26s ease-in-out infinite alternate; }
+    [data-theme="dark"] .p1 { background: radial-gradient(circle, rgba(22, 166, 118, 0.44) 0%, transparent 70%); }
+    [data-theme="dark"] .p2 { background: radial-gradient(circle, rgba(46, 126, 255, 0.42) 0%, transparent 70%); }
+    [data-theme="dark"] .p3 { background: radial-gradient(circle, rgba(236, 118, 46, 0.36) 0%, transparent 70%); }
+    [data-theme="dark"] .p4 { background: radial-gradient(circle, rgba(224, 68, 120, 0.34) 0%, transparent 70%); }
+    @keyframes dA { from { transform: translate3d(0,0,0); } to { transform: translate3d(24px,20px,0); } }
+    @keyframes dB { from { transform: translate3d(0,0,0); } to { transform: translate3d(-22px,26px,0); } }
+    @keyframes dC { from { transform: translate3d(0,0,0); } to { transform: translate3d(24px,-22px,0); } }
+    @keyframes dD { from { transform: translate3d(0,0,0); } to { transform: translate3d(-20px,-24px,0); } }
+
+    #rippleCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 25; pointer-events: none; }
+
+    /* === Persistent Authentic iPhone 16 Pro Status Bar + ActivityKit Live Focus Pill === */
+    .ios-status-bar {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 75;
+      height: calc(54px + var(--sat)); padding: calc(14px + var(--sat)) 20px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 15px; font-weight: 600; letter-spacing: -0.015em; pointer-events: none;
+    }
+    .ios-time { width: 68px; text-align: left; padding-left: 6px; transition: opacity 220ms ease; }
+    .ios-status-icons { width: 72px; display: flex; align-items: center; justify-content: flex-end; gap: 5px; transition: opacity 220ms ease; }
+    .ios-status-bar.is-expanded .ios-time,
+    .ios-status-bar.is-expanded .ios-status-icons { opacity: 0; }
+
+    /* Hardware Sensor Pill that Elastic-Morphs into a REAL ActivityKit Focus Timer! */
+    .hw-sensor-pill {
+      position: absolute; left: 50%; top: calc(11px + var(--sat)); transform: translateX(-50%);
+      width: 122px; height: 35px; border-radius: 26px; background: #000000; color: #F8FAFC;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.28);
+      display: flex; align-items: center; justify-content: flex-end; padding: 0 11px;
+      pointer-events: auto; cursor: default; overflow: hidden;
+      transition: width 460ms cubic-bezier(0.22, 1.24, 0.36, 1), height 460ms cubic-bezier(0.22, 1.24, 0.36, 1), border-radius 420ms ease, padding 360ms ease;
+    }
+    [data-theme="dark"] .hw-sensor-pill.is-live,
+    [data-theme="dark"] .hw-sensor-pill.is-expanded {
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .hw-sensor-pill.is-live {
+      width: 174px; height: 35px; padding: 0 11px; justify-content: space-between; cursor: pointer;
+    }
+    .hw-sensor-pill.is-expanded {
+      width: 356px; height: 112px; border-radius: 36px; padding: 14px 18px;
+      flex-direction: column; align-items: stretch; justify-content: space-between; cursor: pointer;
+    }
+    .hw-lens-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: radial-gradient(circle at 34% 34%, #2D55A4 0%, #0A1326 60%, #000000 100%);
+      box-shadow: inset 0 0 2px rgba(148, 194, 255, 0.45);
+      transition: opacity 200ms ease;
+    }
+    .hw-sensor-pill.is-live .hw-lens-dot,
+    .hw-sensor-pill.is-expanded .hw-lens-dot { display: none; }
+
+    .la-compact { display: none; width: 100%; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .hw-sensor-pill.is-live:not(.is-expanded) .la-compact { display: flex; }
+    .la-dot-ring {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.28); border-top-color: #34D399;
+      animation: laSpin 1.4s linear infinite;
+    }
+    @keyframes laSpin { to { transform: rotate(360deg); } }
+
+    .la-expanded-ui { display: none; flex-direction: column; gap: 10px; }
+    .hw-sensor-pill.is-expanded .la-expanded-ui { display: flex; }
+    .la-exp-top { display: flex; align-items: center; justify-content: space-between; }
+    .la-exp-title { font-size: 13px; font-weight: 600; color: #F8FAFC; max-width: 196px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .la-exp-time { font-size: 22px; font-weight: 300; color: #34D399; letter-spacing: -0.02em; }
+    .la-exp-actions { display: flex; align-items: center; gap: 8px; }
+    .la-act-btn {
+      flex: 1; height: 34px; border-radius: 999px; border: none; font-size: 12px; font-weight: 600; cursor: pointer;
+      background: rgba(255, 255, 255, 0.14); color: #F8FAFC;
+    }
+    .la-act-btn.is-stop { background: rgba(255, 69, 58, 0.24); color: #FF6961; }
+
+    /* === Sticky Compact Top Title Bar (Scroll-Driven Collapse!) === */
+    .sticky-glass-bar {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 16;
+      height: calc(96px + var(--sat)); padding: calc(54px + var(--sat)) 20px 8px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, var(--app-canvas) 0%, rgba(233, 240, 248, 0.72) 72%, transparent 100%);
+      backdrop-filter: blur(22px) saturate(185%); -webkit-backdrop-filter: blur(22px) saturate(185%);
+      opacity: 0; pointer-events: none; transform: translateY(-6px);
+      transition: opacity 240ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-theme="dark"] .sticky-glass-bar {
+      background: linear-gradient(180deg, var(--app-canvas) 0%, rgba(7, 11, 19, 0.78) 72%, transparent 100%);
+    }
+    .sticky-glass-bar.is-shown { opacity: 1; transform: translateY(0); }
+    .sticky-glass-bar span { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+
+    /* === ART-DIRECTED 3-ACT SPATIAL PRISM LAUNCH (Zero Fake Loading Bar! Pure Optical Cinema!) === */
+    .launch-splash {
+      position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--app-canvas);
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1), filter 380ms ease;
+    }
+    .launch-splash.is-exit { opacity: 0; transform: scale(1.12); filter: blur(14px); pointer-events: none; }
+    .launch-splash.is-gone { display: none; }
+    #splashCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .splash-core { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: -12px; }
+    .splash-emblem-ring {
+      position: relative; width: 106px; height: 106px; border-radius: 30px; padding: 2px;
+      transform: scale(0.46) rotate(-14deg); opacity: 0; filter: blur(10px);
+      transition: transform 540ms cubic-bezier(0.18, 1.28, 0.34, 1), opacity 280ms ease, filter 380ms ease;
+    }
+    .splash-emblem-ring::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px;
+      background: conic-gradient(from var(--beam-angle), #FFFFFF 0deg, #60A5FA 85deg, #34D399 170deg, #FB923C 255deg, #F472B6 315deg, #FFFFFF 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      animation: beamSpin 2.2s linear infinite;
+    }
+    .launch-splash.is-emblem .splash-emblem-ring { transform: scale(1) rotate(0deg); opacity: 1; filter: blur(0); }
+    .splash-emblem {
+      position: relative; width: 100%; height: 100%; border-radius: 28px;
+      background:
+        radial-gradient(90% 90% at 24% 18%, rgba(255, 255, 255, 0.88) 0%, rgba(210, 236, 255, 0.36) 44%, rgba(16, 185, 129, 0.16) 78%, rgba(255, 255, 255, 0.56) 100%);
+      backdrop-filter: blur(30px) saturate(220%); -webkit-backdrop-filter: blur(30px) saturate(220%);
+      box-shadow:
+        inset 0 2.5px 1.4px rgba(255, 255, 255, 0.98),
+        inset 0 -3px 6px rgba(0, 122, 255, 0.24),
+        0 26px 64px -14px rgba(0, 122, 255, 0.42),
+        0 10px 26px -8px rgba(16, 185, 129, 0.28);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    [data-theme="dark"] .splash-emblem {
+      background:
+        radial-gradient(90% 90% at 24% 18%, rgba(255, 255, 255, 0.28) 0%, rgba(36, 76, 146, 0.42) 48%, rgba(16, 120, 88, 0.34) 82%, rgba(255, 255, 255, 0.14) 100%);
+      box-shadow:
+        inset 0 2px 1.2px rgba(255, 255, 255, 0.68),
+        inset 0 -3px 6px rgba(96, 165, 250, 0.35),
+        0 28px 68px -12px rgba(0, 122, 255, 0.54);
+    }
+    .splash-emblem::after {
+      content: ""; position: absolute; inset: -45%;
+      background: linear-gradient(118deg, transparent 38%, rgba(255, 255, 255, 0.92) 50%, transparent 62%);
+      transform: translateX(-115%);
+    }
+    .launch-splash.is-emblem .splash-emblem::after {
+      animation: emblemSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.10s forwards;
+    }
+    @keyframes emblemSweep { to { transform: translateX(115%); } }
+    .splash-prism-jewel {
+      position: relative; width: 52px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 8px 18px rgba(0, 122, 255, 0.44));
+    }
+    .splash-brand {
+      text-align: center; opacity: 0; transform: translateY(12px); filter: blur(12px); letter-spacing: 0.22em;
+      transition: opacity 420ms ease 80ms, transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms, filter 440ms ease 80ms, letter-spacing 500ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+    }
+    .launch-splash.is-emblem .splash-brand { opacity: 1; transform: translateY(0); filter: blur(0); letter-spacing: -0.02em; }
+    .splash-title { font-size: 26px; font-weight: 500; }
+    .splash-sub { font-size: 12px; color: var(--ink-secondary); margin-top: 5px; letter-spacing: 0.16em; opacity: 0.78; }
+
+    /* Staggered Spatial Entrance Cascade on Match-Cut */
+    .cascade-item { transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease; }
+    .is-hydrating .cascade-item { opacity: 0; transform: translateY(14px) scale(0.975); }
+    .cascade-d1 { transition-delay: 20ms; }
+    .cascade-d2 { transition-delay: 65ms; }
+    .cascade-d3 { transition-delay: 110ms; }
+    .cascade-d4 { transition-delay: 155ms; }
+
+    /* === STAGE 2: 1:1 ZERO-CLS SKELETON HYDRATION === */
+    .hyd-blur { transition: filter 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease; }
+    .is-hydrating .hyd-blur { filter: blur(8px); opacity: 0.28; }
+    .is-hydrating .skel-slot { position: relative; color: transparent !important; pointer-events: none; }
+    .is-hydrating .skel-slot::after {
+      content: ""; position: absolute; inset: 0; border-radius: 10px;
+      background: linear-gradient(105deg, var(--skel-a) 22%, var(--skel-b) 50%, var(--skel-a) 78%);
+      background-size: 240% 100%; animation: opticalShimmer 1.05s ease-in-out infinite;
+    }
+    @keyframes opticalShimmer { 0% { background-position: 190% 0; } 100% { background-position: -50% 0; } }
+
+    /* === Main Recession Layer === */
+    .app-main-layer {
+      position: relative; z-index: 2; width: 100%; height: 100%;
+      padding-top: calc(54px + var(--sat));
+      display: flex; flex-direction: column; transform-origin: center top; will-change: transform, border-radius, filter; overflow: hidden;
+      transition: filter 260ms ease;
+    }
+
+    .ptr-ring {
+      position: absolute; top: 62px; left: 50%; transform: translate(-50%, -22px) scale(0.72);
+      width: 36px; height: 36px; border-radius: 50%; background: var(--dock-bg); border: 1px solid var(--dock-rim);
+      box-shadow: var(--dock-shadow); display: flex; align-items: center; justify-content: center; z-index: 14; opacity: 0; pointer-events: none;
+    }
+
+    .screen-host {
+      position: relative; flex: 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+      padding: 6px 18px calc(108px + var(--sab)); scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0px, #000 10px, #000 calc(100% - 26px), transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0px, #000 10px, #000 calc(100% - 26px), transparent 100%);
+    }
+    .screen-host::-webkit-scrollbar { display: none; }
+    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+    .tab-pane.is-active { display: flex; }
+
+    /* Authentic iOS 26 Large Title Header */
+    .ios-nav-header { display: flex; align-items: flex-end; justify-content: space-between; padding: 4px 2px 2px; }
+    .ios-eyebrow { font-size: 12px; font-weight: 500; color: var(--ink-secondary); margin-bottom: 2px; transition: color 300ms ease; }
+    .ios-large-title { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+    .ios-large-title span { font-weight: 300; }
+
+    .glass-orb {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1.2px solid var(--dock-rim); background: var(--dock-bg); color: var(--ink-primary);
+      backdrop-filter: blur(22px) saturate(200%); -webkit-backdrop-filter: blur(22px) saturate(200%);
+      box-shadow: var(--dock-shadow); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    /* === TRUE iOS 26 3D LIQUID GLASS SLAB === */
+    .prism-slab, .prism-hero {
+      position: relative; border-radius: var(--slab-r);
+      background: var(--slab-bg); border: 1.2px solid var(--slab-border);
+      backdrop-filter: blur(26px) saturate(200%) contrast(1.05);
+      -webkit-backdrop-filter: blur(26px) saturate(200%) contrast(1.05);
+      box-shadow:
+        var(--slab-bevel-top), var(--slab-bevel-ramp), var(--slab-bevel-bot),
+        var(--slab-bevel-depth), var(--slab-prism-l), var(--slab-prism-r), var(--slab-shadow);
+      overflow: hidden; isolation: isolate;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease, background 360ms ease;
+    }
+    .prism-slab::before, .prism-hero::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+      background: linear-gradient(142deg,
+        rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.22) 26%,
+        rgba(100, 178, 255, 0.16) 54%, rgba(255, 255, 255, 0.56) 86%, rgba(255, 214, 178, 0.40) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      pointer-events: none; z-index: 4;
+    }
+    [data-theme="dark"] .prism-slab::before,
+    [data-theme="dark"] .prism-hero::before {
+      background: linear-gradient(142deg,
+        rgba(255, 255, 255, 0.60) 0%, rgba(166, 206, 255, 0.16) 28%,
+        rgba(98, 154, 255, 0.06) 56%, rgba(182, 218, 255, 0.34) 88%, rgba(255, 255, 255, 0.44) 100%);
+    }
+    .prism-slab::after, .prism-hero::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(240px circle at var(--mx, 28%) var(--my, 16%),
+        rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 40%, transparent 74%);
+      pointer-events: none; z-index: 3; opacity: 0.72;
+    }
+    [data-theme="dark"] .prism-slab::after,
+    [data-theme="dark"] .prism-hero::after {
+      background: radial-gradient(240px circle at var(--mx, 28%) var(--my, 16%),
+        rgba(218, 236, 255, 0.18) 0%, rgba(138, 180, 255, 0.05) 40%, transparent 74%);
+    }
+
+    .prism-hero.is-spatial-hero { background: var(--hero-bg); box-shadow: var(--hero-shadow); }
+    .prism-hero.is-rose { background: var(--hero-rose-bg); color: var(--hero-rose-ink); box-shadow: var(--hero-rose-shadow); }
+
+    /* Hero Unified Card */
+    .hero-unified { padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 5; }
+    .hero-head-row { display: flex; align-items: center; justify-content: space-between; }
+    .hero-kicker { font-size: 13px; font-weight: 600; color: var(--ink-secondary); }
+    .hero-pill {
+      font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.50); border: 1px solid rgba(255, 255, 255, 0.72); color: var(--emerald);
+    }
+    [data-theme="dark"] .hero-pill { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.22); }
+    .hero-metrics-split { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .optic-row { display: flex; align-items: baseline; gap: 4px; }
+    .optic-num { display: inline-flex; font-size: 56px; font-weight: 240; letter-spacing: -0.045em; line-height: 1; height: 58px; overflow: hidden; }
+    .optic-num.is-sub { font-size: 32px; font-weight: 300; height: 34px; }
+    .optic-slot { display: inline-block; height: 1em; line-height: 1em; overflow: hidden; }
+    .optic-reel { display: flex; flex-direction: column; transition: transform 520ms cubic-bezier(0.22, 1.15, 0.36, 1), filter 260ms ease; }
+    .optic-reel.is-blur { filter: blur(2.8px); }
+    .optic-reel span { height: 1em; line-height: 1em; display: flex; align-items: center; justify-content: center; }
+    .optic-unit { font-size: 14px; font-weight: 500; color: var(--ink-secondary); }
+    .hero-side-stat { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+    .hero-side-lbl { font-size: 11px; color: var(--ink-secondary); }
+
+    .chamber { height: 44px; border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, 0.24); border: 1px solid rgba(255, 255, 255, 0.56); box-shadow: inset 0 2px 6px rgba(11, 28, 48, 0.12); }
+    [data-theme="dark"] .chamber { background: rgba(0, 0, 0, 0.28); border-color: rgba(255, 255, 255, 0.18); }
+    #meniscusCanvas { width: 100%; height: 100%; display: block; }
+    .vernier-integrated { padding-top: 2px; border-top: 1px solid rgba(255, 255, 255, 0.32); }
+    [data-theme="dark"] .vernier-integrated { border-top-color: rgba(255, 255, 255, 0.10); }
+    #vernierCanvas { width: 100%; height: 50px; display: block; touch-action: none; cursor: grab; }
+
+    /* Control Duo */
+    .control-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ctrl-card { padding: 14px; height: 138px; border-radius: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ctrl-head { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+    .mini-gooey { position: relative; height: 64px; display: flex; align-items: center; justify-content: center; z-index: 5; }
+    .gooey-blobs { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; filter: url(#liquidWaterTension) drop-shadow(0 8px 14px rgba(0, 122, 255, 0.26)); }
+    .g-blob { position: absolute; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #EAF4FF 0%, #7BB8FF 48%, #007AFF 100%); will-change: transform; }
+    .g-blob.c { width: 42px; height: 42px; }
+    .g-blob.s { width: 34px; height: 34px; }
+    .gooey-icons { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .g-btn {
+      position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.78);
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.48) 0%, transparent 58%, rgba(255, 255, 255, 0.18) 100%);
+      box-shadow: inset 0 1.4px 1px rgba(255, 255, 255, 0.96); color: #051A3B; display: flex; align-items: center; justify-content: center; pointer-events: auto; cursor: pointer;
+    }
+    .g-btn.s { width: 36px; height: 36px; }
+
+    .pulse-stage { position: relative; z-index: 5; height: 62px; display: flex; align-items: center; justify-content: center; }
+    .p-ring { position: absolute; border-radius: 50%; border: 1.1px solid rgba(255, 255, 255, 0.48); animation: pBreath 3s ease-out infinite; }
+    .p-ring.r1 { width: 40px; height: 40px; }
+    .p-ring.r2 { width: 62px; height: 62px; animation-delay: 0.9s; }
+    .p-ring.r3 { width: 82px; height: 82px; animation-delay: 1.8s; }
+    @keyframes pBreath { 0% { transform: scale(0.75); opacity: 0.85; } 100% { transform: scale(1.16); opacity: 0.08; } }
+    .p-pearl {
+      position: relative; z-index: 2; width: 30px; height: 30px; border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, rgba(255, 224, 234, 0.88) 46%, rgba(224, 72, 112, 0.72) 100%);
+      box-shadow: 0 6px 16px rgba(224, 72, 112, 0.42), inset 0 1.6px 1px #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.92); cursor: pointer;
+    }
+    .ctrl-foot { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; font-size: 11px; opacity: 0.84; }
+    .ios-switch {
+      width: 44px; height: 26px; border-radius: 999px; padding: 2px;
+      background: rgba(255, 255, 255, 0.32); border: 1px solid rgba(255, 255, 255, 0.65);
+      display: flex; align-items: center; cursor: pointer; transition: background 240ms ease;
+    }
+    .ios-switch.is-on { background: #34C759; border-color: rgba(255, 255, 255, 0.35); }
+    .ios-switch i { width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22); transition: transform 280ms cubic-bezier(0.22, 1.25, 0.36, 1); }
+    .ios-switch.is-on i { transform: translateX(18px); }
+
+    /* =========================================================================
+     * HUMAN-CRAFTED APPLE GROUPED FOCUS LIST (ZERO UGLY STRIKETHROUGH!)
+     * Checkmark SVG Draw-In + Droplet Sparkle Burst + Soft Light Sheen + Done Timestamp
+     * ========================================================================= */
+    .ios-sec-head { display: flex; align-items: baseline; justify-content: space-between; padding: 2px 4px 0; }
+    .ios-sec-head h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .sec-progress-pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--optic-blue-soft); color: var(--optic-blue); }
+    .ios-sec-head .sec-tip { font-size: 11.5px; color: var(--ink-muted); }
+
+    .ios-grouped-list {
+      border-radius: 26px; overflow: hidden; background: var(--row-surface);
+      border: 1px solid var(--slab-border); box-shadow: 0 10px 26px -14px rgba(12, 28, 56, 0.16);
+    }
+    .swipe-row { position: relative; overflow: hidden; transition: max-height 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease; max-height: 82px; }
+    .swipe-row + .swipe-row { border-top: 0.5px solid var(--row-sep); }
+    .swipe-row.is-removing { max-height: 0; opacity: 0; border-top: none; }
+    .swipe-actions {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end;
+      background: var(--danger); opacity: 0; pointer-events: none; transition: opacity 100ms ease;
+    }
+    .swipe-row.is-revealing .swipe-actions { opacity: 1; pointer-events: auto; }
+    .swipe-del-btn { height: 100%; padding: 0 22px; border: none; background: transparent; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+    .ios-row-face {
+      position: relative; z-index: 2; background: var(--row-surface);
+      padding: 13px 15px; display: flex; align-items: center; gap: 12px;
+      touch-action: pan-y; will-change: transform; cursor: pointer; overflow: hidden;
+      transition: background 240ms ease, box-shadow 360ms ease;
+    }
+    /* Return Landing Echo Glow after Reverse FLIP! */
+    .ios-row-face.is-return-echo {
+      animation: returnEcho 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes returnEcho {
+      0% { background: var(--optic-blue-soft); }
+      100% { background: var(--row-surface); }
+    }
+    /* Sunlight Completion Sheen Sweep (Replaces Ugly Strikethrough!) */
+    .ios-row-face::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(105deg, transparent 20%, rgba(52, 211, 153, 0.22) 50%, transparent 80%);
+      transform: translateX(-120%); opacity: 0;
+    }
+    .ios-row-face.is-celebrating::after { animation: doneSheen 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes doneSheen {
+      0% { transform: translateX(-110%); opacity: 1; }
+      100% { transform: translateX(120%); opacity: 0; }
+    }
+
+    .ios-check-hit {
+      position: relative; min-width: 44px; min-height: 44px; margin: -10px -8px -10px -10px;
+      display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; cursor: pointer;
+    }
+    .ios-check-circle {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1.8px solid var(--border-subtle); display: flex; align-items: center; justify-content: center;
+      transition: transform 320ms cubic-bezier(0.22, 1.45, 0.36, 1), background 240ms ease, border-color 240ms ease, box-shadow 260ms ease;
+    }
+    .ios-check-circle svg path {
+      stroke-dasharray: 26; stroke-dashoffset: 26;
+      transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1) 50ms;
+    }
+    .ios-row-face.is-done .ios-check-circle,
+    .detail-morph-ghost.is-done .ios-check-circle {
+      background: linear-gradient(145deg, var(--emerald-bright), var(--emerald));
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(19, 143, 102, 0.38);
+      transform: scale(1.04);
+    }
+    .ios-row-face.is-done .ios-check-circle svg path,
+    .detail-morph-ghost.is-done .ios-check-circle svg path { stroke-dashoffset: 0; }
+
+    /* Micro Droplet Sparkles Bursting on Completion */
+    .spark-dot {
+      position: absolute; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--emerald-bright); pointer-events: none;
+      animation: sparkPop 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sparkPop {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.2); opacity: 0; }
+    }
+
+    .ios-row-main { flex: 1; min-width: 0; }
+    .ios-row-title-line { display: flex; align-items: center; gap: 6px; }
+    .ios-row-title {
+      font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: opacity 280ms ease, color 280ms ease;
+    }
+    /* CLEAN HUMAN COMPLETION: Soft Optical Recession + Emerald Timestamp Pill — ZERO Ugly Line-Through! */
+    .ios-row-face.is-done .ios-row-title,
+    .detail-morph-ghost.is-done .ios-row-title { opacity: 0.48; }
+    .pin-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber-bright); flex-shrink: 0; }
+    .ios-row-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; }
+    .done-stamp {
+      display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; flex-shrink: 0;
+      padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+      background: rgba(19, 143, 102, 0.12); color: var(--emerald);
+      animation: stampIn 300ms cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+    @keyframes stampIn { from { opacity: 0; transform: scale(0.84) translateX(-4px); } to { opacity: 1; transform: scale(1) translateX(0); } }
+    .ios-chevron { color: var(--ink-muted); opacity: 0.65; }
+
+    /* === AUTHENTIC iOS LONG-PRESS 3D LIQUID GLASS CONTEXT MENU === */
+    .ctx-scrim {
+      position: absolute; inset: 0; z-index: 50;
+      background: rgba(8, 14, 26, 0.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      opacity: 0; pointer-events: none; transition: opacity 240ms ease;
+      display: flex; flex-direction: column; justify-content: center; padding: 24px 20px; gap: 12px;
+    }
+    .ctx-scrim.is-open { opacity: 1; pointer-events: auto; }
+    .ctx-preview-card {
+      padding: 16px 18px; border-radius: 26px; background: var(--row-surface);
+      border: 1.2px solid var(--dock-rim); box-shadow: 0 24px 54px -16px rgba(8, 16, 36, 0.38);
+      transform: scale(0.92); transition: transform 340ms cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    .ctx-scrim.is-open .ctx-preview-card { transform: scale(1.02); }
+    .ctx-menu-glass {
+      width: 246px; border-radius: 24px; overflow: hidden;
+      background: var(--ctx-bg); border: 1.2px solid var(--dock-rim);
+      backdrop-filter: blur(30px) saturate(210%); -webkit-backdrop-filter: blur(30px) saturate(210%);
+      box-shadow: 0 24px 56px -14px rgba(8, 16, 36, 0.34), inset 0 1.6px 1px rgba(255, 255, 255, 0.72);
+      transform: scale(0.86) translateY(-10px); transform-origin: top left; opacity: 0;
+      transition: transform 340ms cubic-bezier(0.22, 1.24, 0.36, 1), opacity 200ms ease;
+    }
+    .ctx-scrim.is-open .ctx-menu-glass { transform: scale(1) translateY(0); opacity: 1; }
+    .ctx-item {
+      width: 100%; min-height: 46px; padding: 0 16px; border: none; background: transparent;
+      color: var(--ink-primary); font-size: 14.5px; font-weight: 500;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+    }
+    .ctx-item + .ctx-item { border-top: 0.5px solid var(--row-sep); }
+    .ctx-item:active { background: var(--surface-subtle); }
+    .ctx-item.is-danger { color: var(--danger); }
+
+    /* Tab 1 / 2 / 3 Components */
+    .lab-card { padding: 15px 16px; display: flex; flex-direction: column; gap: 10px; }
+    #dropletPadCanvas { width: 100%; height: 238px; border-radius: 20px; background: rgba(11, 19, 32, 0.05); touch-action: none; cursor: grab; position: relative; z-index: 5; }
+    [data-theme="dark"] #dropletPadCanvas { background: rgba(0, 0, 0, 0.34); }
+    #lensSliderCanvas { width: 100%; height: 74px; border-radius: 20px; background: rgba(11, 19, 32, 0.05); touch-action: none; cursor: grab; position: relative; z-index: 5; }
+    [data-theme="dark"] #lensSliderCanvas { background: rgba(0, 0, 0, 0.32); }
+    .tele-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tele-mini { padding: 12px 14px; border-radius: 22px; }
+    .tele-mini span { font-size: 11px; color: var(--ink-muted); display: block; position: relative; z-index: 5; }
+    .tele-mini strong { font-size: 17px; font-weight: 500; position: relative; z-index: 5; }
+
+    @property --beam-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+    .beam-shell { position: relative; border-radius: var(--slab-r); }
+    .beam-shell::before {
+      content: ""; position: absolute; inset: -1px; border-radius: calc(var(--slab-r) + 1px); padding: 1.6px;
+      background: conic-gradient(from var(--beam-angle), transparent 56deg, var(--optic-blue-bright) 108deg, var(--emerald-bright) 148deg, transparent 204deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; z-index: 8; animation: beamSpin 4s linear infinite;
+    }
+    @keyframes beamSpin { to { --beam-angle: 360deg; } }
+    .voice-box { padding: 18px 16px 16px; min-height: 252px; display: flex; flex-direction: column; justify-content: space-between; }
+    .voice-text { position: relative; z-index: 6; font-size: 19px; font-weight: 350; line-height: 1.48; min-height: 58px; }
+    .v-word { display: inline-block; margin-right: 2px; opacity: 0; filter: blur(8px); transform: translateY(4px); transition: all 420ms ease; }
+    .v-word.is-focus { opacity: 1; filter: blur(0); transform: translateY(0); }
+    #voiceWaveCanvas { width: 100%; height: 54px; position: relative; z-index: 6; }
+    #voiceGlowCanvas { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 86px; z-index: 2; pointer-events: none; }
+    .morph-track { position: relative; height: 50px; border-radius: 999px; background: var(--surface-subtle); border: 1px solid var(--slab-border); display: flex; align-items: center; padding: 3px; z-index: 5; overflow: hidden; }
+    .morph-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 50px; border-radius: 999px; background: linear-gradient(90deg, rgba(0, 122, 255, 0.24), rgba(52, 211, 153, 0.36)); pointer-events: none; }
+    .morph-lbl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--ink-secondary); pointer-events: none; }
+    .morph-knob { position: relative; z-index: 3; width: 44px; height: 44px; border-radius: 50%; background: var(--droplet-bg); border: 1px solid var(--dock-rim); box-shadow: var(--droplet-shadow); color: var(--optic-blue); display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab; }
+
+    .orb-card { padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    #thinkingOrbCanvas { width: 210px; height: 210px; cursor: grab; touch-action: none; position: relative; z-index: 5; }
+    #trendCanvas { width: 100%; height: 164px; cursor: crosshair; touch-action: none; position: relative; z-index: 5; }
+
+    /* === iOS 26 Floating Liquid Glass Tab Capsule + Detached '+' Action Glass Orb (Scroll-Minimizable!) === */
+    .dock-wrap {
+      position: absolute; left: 18px; right: 18px; bottom: calc(22px + var(--sab)); z-index: 20;
+      display: flex; align-items: center; gap: 10px; pointer-events: none;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dock-wrap.is-compact { transform: translateY(6px) scale(0.95); }
+    .liquid-dock {
+      pointer-events: auto; position: relative; flex: 1; height: 60px; padding: 4px; border-radius: 999px;
+      background: var(--dock-bg); border: 1.2px solid var(--dock-rim);
+      backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
+      box-shadow: var(--dock-shadow); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;
+      transition: height 260ms ease;
+    }
+    .dock-wrap.is-compact .liquid-dock { height: 50px; }
+    .dock-wrap.is-compact .dock-txt { opacity: 0; max-height: 0; overflow: hidden; }
+    .dock-water-bubble {
+      position: absolute; top: 4px; left: 4px; height: calc(100% - 8px); border-radius: 999px;
+      background: var(--droplet-bg); border: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow: var(--droplet-shadow); will-change: transform; pointer-events: none; z-index: 1;
+    }
+    [data-theme="dark"] .dock-water-bubble { border-color: rgba(210, 232, 255, 0.44); }
+    .dock-btn {
+      position: relative; z-index: 2; height: 100%; min-height: 44px; border: none; background: transparent;
+      color: var(--ink-secondary); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer;
+    }
+    .dock-btn.is-active { color: var(--optic-blue); }
+    .dock-txt { font-size: 10px; font-weight: 600; max-height: 14px; transition: opacity 180ms ease, max-height 220ms ease; }
+    .dock-fab {
+      pointer-events: auto; width: 60px; height: 60px; border-radius: 50%; flex-shrink: 0;
+      border: 1.2px solid var(--dock-rim); background: var(--dock-bg); color: var(--ink-primary);
+      backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
+      box-shadow: var(--dock-shadow); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: width 260ms ease, height 260ms ease;
+    }
+    .dock-wrap.is-compact .dock-fab { width: 50px; height: 50px; }
+
+    .ios-home-bar {
+      position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+      width: 136px; height: 5px; border-radius: 999px; background: var(--ink-primary); opacity: 0.30; z-index: 70; pointer-events: none;
+    }
+
+    /* Thumb-Zone Glass Undo Snackbar */
+    .undo-snackbar {
+      position: absolute; left: 18px; right: 18px; bottom: calc(92px + var(--sab)); z-index: 30;
+      padding: 10px 12px 10px 16px; border-radius: 22px; background: var(--dock-bg); border: 1.2px solid var(--dock-rim);
+      backdrop-filter: blur(24px) saturate(195%); box-shadow: var(--dock-shadow);
+      display: flex; align-items: center; justify-content: space-between;
+      transform: translate3d(0, 20px, 0) scale(0.95); opacity: 0; pointer-events: none;
+      transition: all 280ms cubic-bezier(0.22, 1.15, 0.36, 1);
+    }
+    .undo-snackbar.is-visible { transform: translate3d(0, 0, 0) scale(1); opacity: 1; pointer-events: auto; }
+    .sb-undo { min-height: 34px; padding: 0 13px; border-radius: 999px; border: none; background: var(--optic-blue); color: #FFFFFF; font-size: 12px; font-weight: 600; cursor: pointer; }
+    [data-theme="dark"] .sb-undo { color: #051124; }
+
+    /* Interactive Bi-Directional Apple Zoom Detail Layer (Zero-Squash, Zero-Overlap GPU Clip-Path Morph!) */
+    .detail-scrim {
+      position: absolute; inset: 0; z-index: 33; pointer-events: none;
+      background: rgba(8, 14, 28, 0.26); opacity: 0; display: none;
+    }
+    .detail-shadow-shell {
+      position: absolute; z-index: 34; pointer-events: none; display: none;
+      background: var(--row-surface);
+      box-shadow: 0 24px 56px -12px rgba(10, 22, 48, 0.34), 0 6px 18px -6px rgba(10, 22, 48, 0.16);
+      will-change: opacity;
+    }
+    .detail-layer {
+      position: absolute; inset: 0; z-index: 35; padding-top: 0;
+      background: var(--app-canvas); display: none; flex-direction: column;
+      will-change: clip-path, transform; overflow: hidden;
+    }
+    .detail-layer.is-open { display: flex; }
+    .detail-row-veil {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: var(--row-surface); opacity: 0;
+    }
+    .detail-morph-ghost {
+      position: absolute; z-index: 6; pointer-events: none;
+      display: flex; align-items: center; gap: 12px; padding: 13px 15px;
+      background: transparent; opacity: 0; will-change: transform, opacity;
+    }
+    .detail-inner {
+      position: relative; z-index: 4; flex: 1; display: flex; flex-direction: column;
+      padding-top: calc(54px + var(--sat));
+      min-height: 0; will-change: transform, opacity; transform-origin: center top;
+    }
+    .substep-item {
+      display: flex; align-items: center; gap: 10px; padding: 10px 0; font-size: 13.5px; cursor: pointer;
+    }
+    .substep-item + .substep-item { border-top: 0.5px solid var(--row-sep); }
+    .substep-dot {
+      width: 18px; height: 18px; border-radius: 50%; border: 1.6px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 220ms cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+    .substep-item.is-done .substep-dot { background: var(--emerald); border-color: transparent; color: #FFFFFF; }
+    .substep-item.is-done span { opacity: 0.48; }
+
+    /* Multi-Detent Interruptible Spring Bottom Sheet */
+    .sheet-scrim { position: absolute; inset: 0; z-index: 40; background: var(--scrim-bg); opacity: 0; pointer-events: none; backdrop-filter: blur(4px); }
+    .app-sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 70%; z-index: 45;
+      border-radius: 36px 36px 0 0; background: var(--surface-sheet); border-top: 1.4px solid var(--dock-rim);
+      box-shadow: 0 -18px 48px rgba(10, 18, 36, 0.28); display: flex; flex-direction: column; visibility: hidden; pointer-events: none; will-change: transform;
+    }
+    .sheet-handle { padding: 12px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; touch-action: none; cursor: grab; }
+    .sheet-pill { width: 40px; height: 4.5px; border-radius: 999px; background: var(--border-subtle); }
+    .sheet-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 6px 18px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .sheet-input { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 16px; font-size: 16px; }
+    .tag-chip-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tag-chip {
+      min-height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border-subtle);
+      background: var(--surface-subtle); color: var(--ink-secondary); font-size: 12px; font-weight: 500; cursor: pointer;
+    }
+    .tag-chip.is-picked { background: var(--optic-blue-soft); border-color: var(--optic-blue); color: var(--optic-blue); font-weight: 600; }
+    .ai-human-tip {
+      padding: 12px 14px; border-radius: 18px; background: var(--optic-blue-soft);
+      border: 1px solid rgba(0, 122, 255, 0.18); font-size: 12.5px; line-height: 1.55; color: var(--ink-primary);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    /* Subtle Floating Bottom Studio Control Pill */
+    .studio-dock {
+      display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 999px;
+      background: var(--dock-bg); border: 1.2px solid var(--dock-rim);
+      backdrop-filter: blur(22px) saturate(185%); box-shadow: var(--dock-shadow); flex-shrink: 0; flex-wrap: wrap; justify-content: center;
+    }
+    .studio-btn { height: 32px; padding: 0 11px; border-radius: 999px; border: none; background: transparent; color: var(--ink-secondary); font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .studio-btn.is-on { background: var(--optic-blue); color: #FFFFFF; }
+    [data-theme="dark"] .studio-btn.is-on { color: #051124; font-weight: 600; }
+    .studio-tele { padding: 0 10px; font-size: 11px; color: var(--ink-muted); border-left: 1px solid var(--border-subtle); white-space: nowrap; }
+    .studio-tele strong { color: var(--ink-primary); }
+
+    @media (max-width: 520px) {
+      .stage-shell { padding: 0; gap: 0; }
+      .studio-dock, .hw-antenna, .hw-key, .hw-sensor-pill, .ios-home-bar, .ios-status-bar { display: none !important; }
+      .app-main-layer, .detail-inner { padding-top: var(--sat); }
+      .iphone-chassis { width: 100%; height: 100dvh; border-radius: 0; padding: 0; background: transparent; box-shadow: none; transform: none !important; }
+      .iphone-bezel { border-radius: 0; padding: 0; background: transparent; box-shadow: none; }
+      .iphone-screen { width: 100%; height: 100%; border-radius: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 120ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="liquidWaterTension" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="stage-shell">
+    <div class="iphone-scale-slot" id="iphoneScaleSlot">
+      <section class="iphone-chassis" id="iphoneChassis" aria-label="iPhone 16 Pro 光枢 Prism iOS 26 液态玻璃工作台">
+        <span class="hw-antenna hw-ant-tl" aria-hidden="true"></span>
+        <span class="hw-antenna hw-ant-tr" aria-hidden="true"></span>
+        <span class="hw-antenna hw-ant-bl" aria-hidden="true"></span>
+        <span class="hw-antenna hw-ant-br" aria-hidden="true"></span>
+        <span class="hw-antenna hw-ant-top" aria-hidden="true"></span>
+        <span class="hw-antenna hw-ant-bot" aria-hidden="true"></span>
+        <span class="hw-key hw-action" aria-hidden="true"></span>
+        <span class="hw-key hw-vol-up" aria-hidden="true"></span>
+        <span class="hw-key hw-vol-dn" aria-hidden="true"></span>
+        <span class="hw-key hw-power" aria-hidden="true"></span>
+        <span class="hw-key hw-camctrl" aria-hidden="true"></span>
+
+        <div class="iphone-bezel">
+          <div class="iphone-screen" id="iphoneScreen">
+            <div class="ambient-field" aria-hidden="true">
+              <div class="pole p1"></div><div class="pole p2"></div><div class="pole p3"></div><div class="pole p4"></div>
+            </div>
+            <div class="optical-grain" aria-hidden="true"></div>
+            <canvas id="rippleCanvas" aria-hidden="true"></canvas>
+
+            <!-- Persistent Authentic iPhone 16 Pro Status Bar + Interactive ActivityKit Live Focus Pill -->
+            <div class="ios-status-bar app-chrome" id="iosStatusBar">
+              <span class="ios-time" id="liveClock">9:41</span>
+              <div class="hw-sensor-pill" id="liveActivityPill" aria-label="专注实况活动">
+                <span class="hw-lens-dot" aria-hidden="true"></span>
+                <div class="la-compact">
+                  <span style="display:flex;align-items:center;gap:6px;"><i class="la-dot-ring"></i><span style="font-size:12px;">专注中</span></span>
+                  <span id="laCompactTime" style="color:#34D399;">25:00</span>
+                </div>
+                <div class="la-expanded-ui">
+                  <div class="la-exp-top">
+                    <div>
+                      <div style="font-size:10.5px;color:rgba(248,250,252,0.58);">正在沉浸专注</div>
+                      <div class="la-exp-title" id="laTaskTitle">打磨空间液态光学规范</div>
+                    </div>
+                    <div class="la-exp-time" id="laExpTime">25:00</div>
+                  </div>
+                  <div class="la-exp-actions">
+                    <button class="la-act-btn pressable" id="laBtnPause">暂停</button>
+                    <button class="la-act-btn pressable" id="laBtnPlus5">+5 分钟</button>
+                    <button class="la-act-btn is-stop pressable" id="laBtnStop">结束</button>
+                  </div>
+                </div>
+              </div>
+              <div class="ios-status-icons" aria-hidden="true">
+                <svg width="16" height="11" viewBox="0 0 18 12" fill="currentColor">
+                  <rect x="0" y="7" width="3" height="5" rx="1" /><rect x="5" y="5" width="3" height="7" rx="1" />
+                  <rect x="10" y="2.5" width="3" height="9.5" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" />
+                </svg>
+                <svg width="15" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M1.4 4.2C5.1 0.8 10.9 0.8 14.6 4.2" /><path d="M3.8 6.8C6.2 4.6 9.8 4.6 12.2 6.8" />
+                  <circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+                <svg width="25" height="12" viewBox="0 0 27 12" fill="none">
+                  <rect x="0.8" y="1" width="22.4" height="10" rx="3.2" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2" />
+                  <rect x="2.6" y="2.8" width="17.2" height="6.4" rx="1.6" fill="currentColor" />
+                  <rect x="24.4" y="4" width="1.8" height="4" rx="0.9" fill="currentColor" fill-opacity="0.52" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Art-Directed 3-Act Spatial Prism Launch Screen (Zero Fake Progress Bar!) -->
+            <div class="launch-splash" id="launchSplash" aria-label="光枢 Prism 启动画面">
+              <div class="ambient-field" aria-hidden="true">
+                <div class="pole p1"></div><div class="pole p2"></div><div class="pole p3"></div><div class="pole p4"></div>
+              </div>
+              <canvas id="splashCanvas" aria-hidden="true"></canvas>
+              <div class="splash-core">
+                <div class="splash-emblem-ring">
+                  <div class="splash-emblem">
+                    <div class="splash-prism-jewel">
+                      <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+                        <defs>
+                          <linearGradient id="prismFacetA" x1="8" y1="6" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+                            <stop offset="45%" stop-color="#60A5FA" stop-opacity="0.88"/>
+                            <stop offset="100%" stop-color="#007AFF" stop-opacity="0.95"/>
+                          </linearGradient>
+                          <linearGradient id="prismFacetB" x1="56" y1="12" x2="14" y2="58" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#34D399" stop-opacity="0.92"/>
+                            <stop offset="55%" stop-color="#007AFF" stop-opacity="0.65"/>
+                            <stop offset="100%" stop-color="#FB923C" stop-opacity="0.85"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M32 5 L55 24 L46 55 L18 55 L9 24 Z" fill="url(#prismFacetA)" stroke="rgba(255,255,255,0.92)" stroke-width="1.6"/>
+                        <path d="M32 5 L55 24 L32 36 Z" fill="rgba(255,255,255,0.48)"/>
+                        <path d="M32 36 L55 24 L46 55 L18 55 Z" fill="url(#prismFacetB)" opacity="0.72"/>
+                        <circle cx="26" cy="22" r="5" fill="rgba(255,255,255,0.88)"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="splash-brand">
+                  <div class="splash-title">光枢 · Prism</div>
+                  <div class="splash-sub">SPATIAL WORKBENCH</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary Layer -->
+            <div class="app-main-layer" id="appMainLayer">
+              <div class="sticky-glass-bar" id="stickyBar"><span id="stickyTitle">今日工作台</span></div>
+
+              <div class="ptr-ring" id="ptrRing" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-opacity="0.18" stroke-width="2.2" />
+                  <circle id="ptrArc" cx="12" cy="12" r="8.5" stroke="var(--optic-blue)" stroke-width="2.2" stroke-linecap="round"
+                    stroke-dasharray="53.4" stroke-dashoffset="53.4" transform="rotate(-90 12 12)" />
+                </svg>
+              </div>
+
+              <div class="screen-host" id="screenHost">
+                <!-- ==================== TAB 0: AUTHENTIC iOS 26 LIQUID GLASS HOME ==================== -->
+                <div class="tab-pane is-active" data-pane="0">
+                  <header class="ios-nav-header cascade-item cascade-d1">
+                    <div>
+                      <div class="ios-eyebrow skel-slot" id="dateEyebrow">十月 · 充盈心流</div>
+                      <h1 class="ios-large-title" id="humanGreeting"><span>下午好，</span>James</h1>
+                    </div>
+                    <button class="glass-orb tap-target pressable" id="btnTheme" aria-label="切换日光与暗夜光学">
+                      <svg id="themeSvg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+                    </button>
+                  </header>
+
+                  <article class="prism-hero is-spatial-hero cascade-item cascade-d2" id="heroCard" data-glint>
+                    <div class="hero-unified">
+                      <div class="hero-head-row">
+                        <span class="hero-kicker">深度专注指数</span>
+                        <span class="hero-pill skel-slot" id="focusTag">心流跃升 +4</span>
+                      </div>
+
+                      <div class="hero-metrics-split">
+                        <div class="optic-row">
+                          <div class="optic-num skel-slot" id="focusRoller"></div>
+                          <span class="optic-unit">/100</span>
+                        </div>
+                        <div class="hero-side-stat">
+                          <div class="optic-row">
+                            <div class="optic-num is-sub skel-slot" id="flowRoller"></div>
+                            <span class="optic-unit">h</span>
+                          </div>
+                          <span class="hero-side-lbl skel-slot" id="flowSub">日均心流 · 峰值</span>
+                        </div>
+                      </div>
+
+                      <div class="chamber pressable" id="meniscusTap" title="轻触激起阻尼弯月水波">
+                        <canvas id="meniscusCanvas" class="hyd-blur"></canvas>
+                      </div>
+
+                      <div class="vernier-integrated">
+                        <canvas id="vernierCanvas" class="hyd-blur" aria-label="六个月斯涅尔水滴折射刻度尺"></canvas>
+                      </div>
+                    </div>
+                  </article>
+
+                  <div class="control-duo cascade-item cascade-d3">
+                    <article class="prism-slab ctrl-card" data-glint>
+                      <div class="ctrl-head">
+                        <span>液桥捷径</span>
+                        <span style="font-size:11px;color:var(--optic-blue);" id="bridgeLbl">双珠已连</span>
+                      </div>
+                      <div class="mini-gooey hyd-blur">
+                        <div class="gooey-blobs" aria-hidden="true">
+                          <div class="g-blob s" id="mgL"></div><div class="g-blob s" id="mgR"></div><div class="g-blob c"></div>
+                        </div>
+                        <div class="gooey-icons">
+                          <button class="g-btn s pressable" id="mgBtnL" aria-label="语音舱">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+                          </button>
+                          <button class="g-btn s pressable" id="mgBtnR" aria-label="开启 25 分钟专注">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7.5" /><path d="M12 9.5v3.5l2.2 1.4M9.5 2.5h5" /></svg>
+                          </button>
+                          <button class="g-btn pressable" id="mgBtnC" aria-label="切换液桥">
+                            <svg id="mgPlus" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="ctrl-foot"><span>表面张力</span><span>右珠启专注</span></div>
+                    </article>
+
+                    <article class="prism-hero is-rose ctrl-card" data-glint>
+                      <div class="ctrl-head" style="color:inherit;">
+                        <span>AI 协同场</span>
+                        <span style="font-size:11px;opacity:0.85;" id="pulseLbl">脉冲中</span>
+                      </div>
+                      <div class="pulse-stage hyd-blur">
+                        <div class="p-ring r1"></div><div class="p-ring r2"></div><div class="p-ring r3"></div>
+                        <button class="p-pearl pressable" id="pulsePearl" aria-label="查看 AI 人味建议"></button>
+                      </div>
+                      <div class="ctrl-foot">
+                        <span>端侧伴随</span>
+                        <div class="ios-switch is-on" id="pulseSw" role="switch" aria-checked="true"><i></i></div>
+                      </div>
+                    </article>
+                  </div>
+
+                  <!-- Native Apple Grouped Inset Focus List (Zero Strikethrough + Long-Press Context Menu + Snappy Apple Zoom!) -->
+                  <div class="ios-sec-head cascade-item cascade-d4">
+                    <h2>今日聚焦 <span class="sec-progress-pill" id="doneRatioPill">1/3 已收尾</span></h2>
+                    <span class="sec-tip">长按菜单 · 左滑归档</span>
+                  </div>
+                  <div class="ios-grouped-list hyd-blur cascade-item cascade-d4" id="iosTaskList"></div>
+                </div>
+
+                <!-- ==================== TAB 1: OPTICAL LENSES LAB ==================== -->
+                <div class="tab-pane" data-pane="1">
+                  <header class="ios-nav-header">
+                    <div>
+                      <div class="ios-eyebrow">Snell 折射 · IOR 1.52</div>
+                      <h1 class="ios-large-title">光学<span>液镜</span></h1>
+                    </div>
+                  </header>
+                  <article class="prism-slab lab-card" data-glint>
+                    <div class="ctrl-head">
+                      <span>优先级象限 · <strong id="quadLbl" style="color:var(--optic-blue);">立刻执行</strong></span>
+                      <span style="font-size:11px;color:var(--ink-muted);">拖曳水滴折射放大</span>
+                    </div>
+                    <canvas id="dropletPadCanvas" aria-label="2D 斯涅尔水滴折射垫"></canvas>
+                  </article>
+                  <article class="prism-slab lab-card" data-glint>
+                    <div class="ctrl-head">
+                      <span>专注挡位 · <strong id="depthLbl" style="color:var(--optic-blue);">深度架构</strong></span>
+                      <span style="font-size:11px;color:var(--ink-muted);">1D 凸超椭圆透镜</span>
+                    </div>
+                    <canvas id="lensSliderCanvas" aria-label="1D 光学透镜滑块"></canvas>
+                  </article>
+                  <div class="tele-2col">
+                    <div class="prism-slab tele-mini" data-glint><span>菲涅尔法向 R₀</span><strong>4.26% 清澈芯</strong></div>
+                    <div class="prism-slab tele-mini" data-glint><span>恒容拉伸比 sₓ</span><strong id="labStretch">1.000×</strong></div>
+                  </div>
+                </div>
+
+                <!-- ==================== TAB 2: VOICE FOCUS STUDIO ==================== -->
+                <div class="tab-pane" data-pane="2">
+                  <header class="ios-nav-header">
+                    <div>
+                      <div class="ios-eyebrow">1.6px 纯镂空光棱 · 端侧转写</div>
+                      <h1 class="ios-large-title">灵感<span>语音舱</span></h1>
+                    </div>
+                  </header>
+                  <div class="beam-shell">
+                    <article class="prism-slab voice-box" data-glint>
+                      <div class="voice-text" id="voiceText"></div>
+                      <canvas id="voiceWaveCanvas" aria-hidden="true"></canvas>
+                      <canvas id="voiceGlowCanvas" aria-hidden="true"></canvas>
+                      <div style="position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;">
+                        <span style="font-size:12px;color:var(--ink-secondary);">00:04 · 端侧转写</span>
+                        <button class="sb-undo pressable" id="btnReplayVoice">重播合焦</button>
+                      </div>
+                    </article>
+                  </div>
+                  <article class="prism-slab lab-card" data-glint>
+                    <div class="ctrl-head">
+                      <span>归档手势 · <strong id="morphTitle">拖滑晶体入库</strong></span>
+                      <span style="font-size:11px;color:var(--ink-muted);">右滑变形</span>
+                    </div>
+                    <div class="morph-track" id="morphTrack">
+                      <div class="morph-fill" id="morphFill"></div>
+                      <div class="morph-lbl" id="morphLbl">右滑将灵感写入今日聚焦</div>
+                      <div class="morph-knob" id="morphKnob" role="slider" aria-label="右滑归档">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <!-- ==================== TAB 3: CHRONOS SAPPHIRE DIAL ==================== -->
+                <div class="tab-pane" data-pane="3">
+                  <header class="ios-nav-header">
+                    <div>
+                      <div class="ios-eyebrow">蓝宝石表镜 × 3D 空间光球</div>
+                      <h1 class="ios-large-title">节律<span>星轨</span></h1>
+                    </div>
+                  </header>
+                  <article class="prism-slab orb-card" data-glint>
+                    <canvas id="thinkingOrbCanvas" aria-label="蓝宝石表镜与3D空间光球"></canvas>
+                    <div style="font-size:12px;color:var(--ink-secondary);position:relative;z-index:5;">划动改变倾角 · 轻触激发折射水波</div>
+                  </article>
+                  <article class="prism-slab lab-card" data-glint>
+                    <div class="ctrl-head">
+                      <span>六月心流 · <strong id="trendLbl" style="color:var(--optic-blue);">十月 · 86 分</strong></span>
+                      <span style="font-size:11px;color:var(--ink-muted);">Catmull-Rom 细丝</span>
+                    </div>
+                    <canvas id="trendCanvas" aria-label="六个月焦散趋势曲线"></canvas>
+                  </article>
+                </div>
+              </div>
+
+              <!-- Signature WWDC25 iOS 26 Detached Floating Liquid Glass Bottom Bar -->
+              <div class="dock-wrap app-chrome" id="dockWrap">
+                <nav class="liquid-dock" id="liquidDock" role="tablist" aria-label="主导航">
+                  <div class="dock-water-bubble" id="dockWaterBubble" aria-hidden="true"></div>
+                  <button class="dock-btn is-active" role="tab" aria-selected="true" data-tab="0">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="9" rx="2.5" /><rect x="13" y="3" width="8" height="5" rx="2" /><rect x="13" y="10" width="8" height="11" rx="2.5" /><rect x="3" y="14" width="8" height="7" rx="2" /></svg>
+                    <span class="dock-txt">总览</span>
+                  </button>
+                  <button class="dock-btn" role="tab" aria-selected="false" data-tab="1">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" /><circle cx="10" cy="10" r="2.2" /></svg>
+                    <span class="dock-txt">液镜</span>
+                  </button>
+                  <button class="dock-btn" role="tab" aria-selected="false" data-tab="2">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+                    <span class="dock-txt">灵感</span>
+                  </button>
+                  <button class="dock-btn" role="tab" aria-selected="false" data-tab="3">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" /><path d="M3.8 10.5c4.5 2.4 11.9 2.4 16.4 0M12 3.5c2.2 4.6 2.2 12.4 0 17" /></svg>
+                    <span class="dock-txt">节律</span>
+                  </button>
+                </nav>
+                <button class="dock-fab tap-target pressable" id="btnAdd" aria-label="新建聚焦任务">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="ios-home-bar" aria-hidden="true"></div>
+
+            <!-- Thumb-Zone Glass Undo Snackbar -->
+            <div class="undo-snackbar" id="undoSnackbar" role="status" aria-live="polite">
+              <span style="font-size:13px;font-weight:500;" id="sbMsg">已更新状态</span>
+              <button class="sb-undo pressable" id="sbUndo">撤销</button>
+            </div>
+
+            <!-- Authentic iOS Long-Press 3D Liquid Glass Context Menu -->
+            <div class="ctx-scrim" id="ctxScrim" aria-hidden="true">
+              <div class="ctx-preview-card" id="ctxPreviewCard">
+                <div style="font-size:11.5px;font-weight:600;color:var(--optic-blue);" id="ctxPrevTag">空间光学</div>
+                <div style="font-size:16px;font-weight:600;margin-top:3px;" id="ctxPrevTitle">打磨空间液态光学规范 V3.0</div>
+                <div style="font-size:12px;color:var(--ink-secondary);margin-top:4px;" id="ctxPrevSub">长按触觉浮层 · 选一项直接执行</div>
+              </div>
+              <div class="ctx-menu-glass" role="menu">
+                <button class="ctx-item" id="ctxActFocus">
+                  <span>开始 25 分钟专注</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="7.5" /><path d="M12 9.5v3.5l2.2 1.4M9.5 2.5h5" /></svg>
+                </button>
+                <button class="ctx-item" id="ctxActPin">
+                  <span id="ctxPinTxt">置顶标为优先</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l2.6 5.4 6 .8-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.8z" /></svg>
+                </button>
+                <button class="ctx-item" id="ctxActToggle">
+                  <span id="ctxDoneTxt">标记为已完成</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 13l4 4L19 7" /></svg>
+                </button>
+                <button class="ctx-item is-danger" id="ctxActArchive">
+                  <span>归档这项任务</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Bi-Directional Apple Zoom Detail Layer (Zero-Squash Clip-Path + Zero-Overlap Content Choreography!) -->
+            <div class="detail-scrim" id="detailScrim" aria-hidden="true"></div>
+            <div class="detail-shadow-shell" id="detailShadowShell" aria-hidden="true"></div>
+            <div class="detail-layer" id="detailLayer" aria-hidden="true">
+              <div class="ambient-field" aria-hidden="true"><div class="pole p1"></div><div class="pole p4"></div></div>
+              <div class="detail-row-veil" id="detailRowVeil" aria-hidden="true"></div>
+              <div class="detail-morph-ghost" id="detailMorphGhost" aria-hidden="true"></div>
+              <div class="detail-inner" id="detailInner">
+                <header style="padding:8px 18px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:4;">
+                  <button class="glass-orb tap-target pressable" id="btnDetailBack" aria-label="原路飞回工作台">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M15 18l-6-6 6-6" /></svg>
+                  </button>
+                  <span style="font-size:15px;font-weight:600;">聚焦详情</span>
+                  <button class="glass-orb tap-target pressable" id="btnDetailFocus" aria-label="开启 25 分钟实况专注">
+                    <svg style="transform:translateX(1.5px);" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polygon points="6,4 20,12 6,20" fill="currentColor" stroke="none" /></svg>
+                  </button>
+                </header>
+                <div style="padding:10px 18px 28px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:4;flex:1;overflow-y:auto;overscroll-behavior:contain;">
+                  <article class="prism-slab" style="padding:20px;" data-glint>
+                    <div style="font-size:12px;font-weight:600;color:var(--optic-blue);position:relative;z-index:5;" id="detTag">空间光学</div>
+                    <h2 style="font-size:19.5px;line-height:1.32;font-weight:600;margin-top:4px;text-wrap:balance;position:relative;z-index:5;" id="detTitle">打磨空间液态光学规范 V3.0</h2>
+                    <p class="selectable-body" style="font-size:13.5px;line-height:1.64;color:var(--ink-secondary);margin-top:10px;position:relative;z-index:5;" id="detDesc"></p>
+                  </article>
+
+                  <article class="prism-slab" style="padding:16px 18px;" data-glint>
+                    <div style="font-size:12.5px;font-weight:600;color:var(--ink-secondary);margin-bottom:6px;position:relative;z-index:5;">拆解微步骤（可直接在详情里勾选）</div>
+                    <div id="detSubsteps" style="position:relative;z-index:5;"></div>
+                  </article>
+
+                  <button class="sb-undo pressable" id="btnStartFocusBig" style="width:100%;min-height:48px;font-size:14.5px;">
+                    在灵动岛开启 25 分钟专注
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Multi-Detent Interruptible Spring Bottom Sheet -->
+            <div class="sheet-scrim" id="sheetScrim"></div>
+            <section class="app-sheet" id="appSheet" aria-hidden="true" aria-label="新建聚焦任务">
+              <div class="sheet-handle" data-sheet-handle>
+                <div class="sheet-pill"></div>
+                <strong style="font-size:15px;">新建聚焦任务</strong>
+              </div>
+              <div class="sheet-body">
+                <div class="ai-human-tip">
+                  <span id="aiTipText">下午容易分神，要不要先切一段 15 分钟轻复盘？</span>
+                  <button class="sb-undo pressable" id="btnAdoptTip" style="min-height:30px;padding:0 11px;font-size:11.5px;flex-shrink:0;">采纳</button>
+                </div>
+                <input class="sheet-input" id="sheetInput" type="text" placeholder="写一件真正想做完的小事..." />
+                <div class="tag-chip-row" id="tagChipRow">
+                  <button class="tag-chip is-picked" data-chip="空间光学">空间光学</button>
+                  <button class="tag-chip" data-chip="视频制作">视频制作</button>
+                  <button class="tag-chip" data-chip="开源打磨">开源打磨</button>
+                  <button class="tag-chip" data-chip="生活灵感">生活灵感</button>
+                </div>
+                <button class="sb-undo pressable" id="btnSheetAdd" style="width:100%;min-height:46px;font-size:14px;">放进今日聚焦</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Subtle Floating Studio Control Pill -->
+    <div class="studio-dock" aria-label="iPhone 16 Pro 演播控制台">
+      <button class="studio-btn is-on pressable" id="stTheme">主题：原色钛 · 日光</button>
+      <button class="studio-btn is-on pressable" id="st3D">玻璃：iOS 26 3D</button>
+      <button class="studio-btn is-on pressable" id="stSound">水滴微音效：开</button>
+      <button class="studio-btn pressable" id="stSplash">重播开屏</button>
+      <button class="studio-btn pressable" id="stFocus">灵动岛专注</button>
+      <button class="studio-btn pressable" id="stTour">巡演水滴尺</button>
+      <span class="studio-tele">iPhone 16 Pro · <strong>CLS 0.000</strong></span>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* === 0. Uniform Proportional Scaler + Live Real Clock + Contextual Human Greeting === */
+      const chassisEl = document.getElementById("iphoneChassis");
+      const slotEl = document.getElementById("iphoneScaleSlot");
+      function fitTrueIPhoneRatio() {
+        if (window.innerWidth <= 520) { chassisEl.style.transform = ""; return; }
+        const availW = Math.max(220, slotEl.clientWidth - 20);
+        const availH = Math.max(360, slotEl.clientHeight - 8);
+        chassisEl.style.transform = `scale(${Math.min(1, availW / 420, availH / 879).toFixed(4)})`;
+      }
+      fitTrueIPhoneRatio();
+      window.addEventListener("resize", fitTrueIPhoneRatio);
+
+      function formatNowHHMM() {
+        const d = new Date();
+        return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      }
+      let currentTipTask = "下午 15 分钟轻复盘与整理";
+      function updateHumanTime() {
+        const h = new Date().getHours();
+        const greet = h < 11 ? "早安，" : h < 14 ? "午安，" : h < 18 ? "下午好，" : "晚上好，";
+        document.getElementById("liveClock").textContent = formatNowHHMM();
+        const allDone = tasks.length > 0 && tasks.every((t) => t.done);
+        document.getElementById("humanGreeting").innerHTML = allDone
+          ? `<span>今日清零，</span>James`
+          : `<span>${greet}</span>James`;
+        const tipEl = document.getElementById("aiTipText");
+        if (tipEl) {
+          if (h < 11) { tipEl.textContent = "早间头脑最清澈，要不要先啃一段 25 分钟核心创作？"; currentTipTask = "早间 25 分钟核心创作冲刺"; }
+          else if (h < 14) { tipEl.textContent = "午后有点松弛，先切一段 15 分钟轻复盘醒醒神？"; currentTipTask = "午后 15 分钟轻复盘与整理"; }
+          else if (h < 18) { tipEl.textContent = "下午容易分神，要不要先切一段 15 分钟轻复盘？"; currentTipTask = "下午 15 分钟轻复盘与整理"; }
+          else { tipEl.textContent = "夜深了，只挑一件 10 分钟能安心收尾的小事就好？"; currentTipTask = "睡前 10 分钟轻量收尾整理"; }
+        }
+      }
+
+      /* === 1. Procedural WebAudio Liquid Micro-SFX (Zero External Audio Files!) === */
+      let soundOn = true;
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!soundOn) return null;
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
+        }
+        if (audioCtx && audioCtx.state === "suspended") { try { audioCtx.resume(); } catch {} }
+        return audioCtx;
+      }
+      function playLiquidSound(kind = "tick", stepIdx = 0) {
+        if (!soundOn || (navigator.userActivation && !navigator.userActivation.hasBeenActive)) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (kind === "doneStep") {
+          // Pentatonic rising crystal melody as user completes tasks (C5 -> D5 -> E5 -> G5 -> A5)
+          const notes = [523.25, 587.33, 659.25, 783.99, 880.0];
+          const base = notes[Math.min(notes.length - 1, Math.max(0, stepIdx))];
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(base * 0.88, now);
+          osc.frequency.exponentialRampToValueAtTime(base, now + 0.06);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.08, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+          osc.start(now); osc.stop(now + 0.26);
+        } else if (kind === "drop") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(980, now + 0.085);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.075, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+          osc.start(now); osc.stop(now + 0.15);
+        } else if (kind === "tick") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(1180, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.025);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.042, now + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+          osc.start(now); osc.stop(now + 0.038);
+        } else if (kind === "chime") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(740, now);
+          osc.frequency.exponentialRampToValueAtTime(1046.5, now + 0.16);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.065, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.30);
+          osc.start(now); osc.stop(now + 0.32);
+        }
+      }
+
+      /* === 2. WWDC18/23 Interruptible Springs + Velocity Projection + Haptics === */
+      const SPRING_PRESETS = {
+        smooth: { k: 300, c: 35 },
+        snappy: { k: 420, c: 30 },
+        tension: { k: 340, c: 15 },
+        zoomOpen: { k: 920, c: 56 },
+        zoomClose: { k: 1200, c: 66 },
+      };
+      function projectVelocity(v, decel = 0.998) { return (v / 1000) * decel / (1 - decel); }
+      function rubberBand(d, span = 110, c = 0.55) { const s = d < 0 ? -1 : 1; return s * (1 - 1 / ((Math.abs(d) * c) / span + 1)) * span; }
+
+      class SpringDriver {
+        constructor(init = 0, preset = "snappy", onUp = () => {}, eps = 0.3, vEps = 1.1) {
+          this.x = init; this.v = 0; this.target = init;
+          this.preset = SPRING_PRESETS[preset] || SPRING_PRESETS.snappy;
+          this.onUp = onUp; this.eps = eps; this.vEps = vEps; this.raf = 0; this.last = 0;
+        }
+        setImmediate(val) { this.stop(); this.x = val; this.target = val; this.v = 0; this.onUp(val, 0); }
+        animateTo(target, v0 = this.v, pName = null, onDone = null) {
+          if (pName && SPRING_PRESETS[pName]) this.preset = SPRING_PRESETS[pName];
+          this.target = target; this.v = v0;
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { this.setImmediate(target); if (onDone) onDone(); return; }
+          this.stop(); this.last = performance.now();
+          const step = (now) => {
+            let rem = Math.min((now - this.last) / 1000, 0.05); this.last = now;
+            const { k, c } = this.preset;
+            while (rem > 0) {
+              const h = Math.min(rem, 0.004);
+              this.v += (-k * (this.x - this.target) - c * this.v) * h;
+              this.x += this.v * h;
+              rem -= h;
+            }
+            this.onUp(this.x, this.v);
+            if (Math.abs(this.x - this.target) < this.eps && Math.abs(this.v) < this.vEps) {
+              this.x = this.target; this.v = 0; this.onUp(this.x, 0); this.raf = 0; if (onDone) onDone(); return;
+            }
+            this.raf = requestAnimationFrame(step);
+          };
+          this.raf = requestAnimationFrame(step);
+        }
+        stop() { if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; } }
+      }
+
+      function triggerHaptic(type = "selection") {
+        const b = window.webkit?.messageHandlers?.haptics || window.AppNativeHaptics;
+        if (b?.postMessage) b.postMessage({ type });
+        else if (navigator?.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) {
+          try { navigator.vibrate({ selection: [8], impactLight: [12], impactMedium: [20], success: [12, 42, 18] }[type] || [8]); } catch {}
+        }
+        window.dispatchEvent(new CustomEvent("app:haptic", { detail: { type, ts: Date.now() } }));
+      }
+
+      const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+      const labStretch = document.getElementById("labStretch");
+      const screenEl = document.getElementById("iphoneScreen");
+
+      document.querySelectorAll("[data-glint]").forEach((el) => {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${(((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1)}%`);
+          el.style.setProperty("--my", `${(((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1)}%`);
+        }, { passive: true });
+      });
+
+      /* === 3. REAL ActivityKit Live Focus Timer Inside iPhone 16 Pro Sensor Pill === */
+      const laPill = document.getElementById("liveActivityPill");
+      const iosStatusBar = document.getElementById("iosStatusBar");
+      const laCompactTime = document.getElementById("laCompactTime");
+      const laExpTime = document.getElementById("laExpTime");
+      const laTaskTitle = document.getElementById("laTaskTitle");
+      const laBtnPause = document.getElementById("laBtnPause");
+      let laActive = false, laPaused = false, laSec = 25 * 60, laTimerId = 0;
+
+      function fmtTimer(s) { return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+      function syncLaClock() {
+        const txt = fmtTimer(laSec);
+        laCompactTime.textContent = txt;
+        laExpTime.textContent = txt;
+      }
+      function startFocusActivity(title = "沉浸空间专注") {
+        laActive = true; laPaused = false; laSec = 25 * 60;
+        laTaskTitle.textContent = title;
+        laBtnPause.textContent = "暂停";
+        syncLaClock();
+        laPill.classList.add("is-live");
+        laPill.classList.remove("is-expanded");
+        iosStatusBar.classList.remove("is-expanded");
+        clearInterval(laTimerId);
+        laTimerId = setInterval(() => {
+          if (!laPaused && laSec > 0) { laSec--; syncLaClock(); }
+        }, 1000);
+        playLiquidSound("chime"); triggerHaptic("success");
+        showUndo("灵动岛已开启 25 分钟专注实况，轻点可展开");
+      }
+      function stopFocusActivity() {
+        laActive = false; clearInterval(laTimerId);
+        laPill.classList.remove("is-live", "is-expanded");
+        iosStatusBar.classList.remove("is-expanded");
+        triggerHaptic("impactLight");
+      }
+      laPill.addEventListener("click", (e) => {
+        if (!laActive || e.target.closest("button")) return;
+        const exp = laPill.classList.toggle("is-expanded");
+        iosStatusBar.classList.toggle("is-expanded", exp);
+        playLiquidSound("tick"); triggerHaptic("selection");
+      });
+      document.addEventListener("pointerdown", (e) => {
+        if (laActive && laPill.classList.contains("is-expanded") && !e.target.closest("#liveActivityPill")) {
+          laPill.classList.remove("is-expanded");
+          iosStatusBar.classList.remove("is-expanded");
+        }
+      });
+      laBtnPause.addEventListener("click", (e) => {
+        e.stopPropagation(); laPaused = !laPaused;
+        laBtnPause.textContent = laPaused ? "继续" : "暂停";
+        playLiquidSound("tick"); triggerHaptic("selection");
+      });
+      document.getElementById("laBtnPlus5").addEventListener("click", (e) => {
+        e.stopPropagation(); laSec += 300; syncLaClock();
+        playLiquidSound("drop"); triggerHaptic("impactLight");
+      });
+      document.getElementById("laBtnStop").addEventListener("click", (e) => { e.stopPropagation(); stopFocusActivity(); });
+      document.getElementById("stFocus").addEventListener("click", () => {
+        if (laActive) stopFocusActivity(); else startFocusActivity(tasks[0]?.title || "深度专注会话");
+      });
+
+      /* === 4. Art-Directed 3-Act Spatial Prism Launch -> Staggered Match-Cut (Zero Fake Progress Bar!) === */
+      const splashEl = document.getElementById("launchSplash"), splashCanvas = document.getElementById("splashCanvas");
+      const splashCtx = splashCanvas.getContext("2d");
+      let splashRunning = false, splashStartTs = 0, splashTimers = [];
+      const SPLASH_POLES = [
+        { ang: -2.4, col: [251, 146, 60] },
+        { ang: -0.7, col: [0, 122, 255] },
+        { ang: 0.9, col: [16, 185, 129] },
+        { ang: 2.4, col: [244, 63, 94] },
+      ];
+      const SPLASH_MOTES = Array.from({ length: 14 }, (_, i) => ({
+        ang: (i / 14) * Math.PI * 2 + (i % 2 ? 0.14 : -0.08),
+        dist: 96 + (i % 4) * 34,
+        r: 1.8 + (i % 3) * 0.9,
+      }));
+
+      function renderSplashFrame(now) {
+        if (!splashRunning) return;
+        const elapsed = (now - splashStartTs) / 1000, dpr = Math.min(window.devicePixelRatio || 1, 2), w = 393, h = 852;
+        if (splashCanvas.width !== Math.round(w * dpr)) { splashCanvas.width = Math.round(w * dpr); splashCanvas.height = Math.round(h * dpr); }
+        splashCtx.setTransform(dpr, 0, 0, dpr, 0, 0); splashCtx.clearRect(0, 0, w, h);
+        const cx = w * 0.5, cy = h * 0.455, dark = isDark();
+
+        // ACT I (0.00s - 0.42s): 4-Pole Spectral Liquid Droplets Spiral Convergence + Trails
+        if (elapsed < 0.44) {
+          const p = Math.min(1, elapsed / 0.40);
+          const easeIn = p * p * (2.2 - 1.2 * p);
+          SPLASH_POLES.forEach((pole) => {
+            const rad = 165 * (1 - easeIn);
+            const theta = pole.ang + easeIn * 2.15;
+            const px = cx + Math.cos(theta) * rad;
+            const py = cy + Math.sin(theta) * rad;
+            const [rC, gC, bC] = pole.col;
+
+            // Luminous refractive liquid tail
+            splashCtx.beginPath();
+            for (let s = 0; s <= 10; s++) {
+              const tp = Math.max(0, p - s * 0.022);
+              const te = tp * tp * (2.2 - 1.2 * tp);
+              const tr = 165 * (1 - te), ta = pole.ang + te * 2.15;
+              const tx = cx + Math.cos(ta) * tr, ty = cy + Math.sin(ta) * tr;
+              if (s === 0) splashCtx.moveTo(tx, ty); else splashCtx.lineTo(tx, ty);
+            }
+            splashCtx.strokeStyle = `rgba(${rC},${gC},${bC},${(0.46 * (1 - p * 0.45)).toFixed(3)})`;
+            splashCtx.lineWidth = 8 * (1 - p * 0.35);
+            splashCtx.lineCap = "round";
+            splashCtx.stroke();
+
+            // Droplet body stretched along velocity tangent
+            const dropR = 11 + 4 * p;
+            const g = splashCtx.createRadialGradient(px - 3, py - 3, 1.5, px, py, dropR);
+            g.addColorStop(0, "rgba(255,255,255,0.98)");
+            g.addColorStop(0.55, `rgba(${rC},${gC},${bC},0.78)`);
+            g.addColorStop(1, `rgba(${rC},${gC},${bC},0)`);
+            splashCtx.beginPath(); splashCtx.arc(px, py, dropR, 0, Math.PI * 2); splashCtx.fillStyle = g; splashCtx.fill();
+          });
+
+          // Capillary coalescence white-hot flash right at impact
+          if (p > 0.72) {
+            const fP = (p - 0.72) / 0.28;
+            const fR = 18 + fP * 74;
+            const fg = splashCtx.createRadialGradient(cx, cy, 2, cx, cy, fR);
+            fg.addColorStop(0, `rgba(255,255,255,${(0.95 * fP).toFixed(3)})`);
+            fg.addColorStop(0.5, `rgba(110,182,255,${(0.42 * fP).toFixed(3)})`);
+            fg.addColorStop(1, "rgba(255,255,255,0)");
+            splashCtx.fillStyle = fg; splashCtx.beginPath(); splashCtx.arc(cx, cy, fR, 0, Math.PI * 2); splashCtx.fill();
+          }
+        }
+
+        // ACT II (0.37s - 1.35s): Cauchy RGB Dispersion Caustic Shockwave + Volumetric Rays + Bokeh Motes
+        if (elapsed >= 0.37) {
+          const rt = elapsed - 0.37;
+
+          // Subtle rotating volumetric caustic light rays behind jewel
+          if (rt < 0.95) {
+            const rayA = Math.sin(Math.min(1, rt / 0.95) * Math.PI) * (dark ? 0.24 : 0.18);
+            splashCtx.save(); splashCtx.translate(cx, cy); splashCtx.rotate(rt * 0.45);
+            for (let i = 0; i < 6; i++) {
+              splashCtx.rotate(Math.PI / 3);
+              const rg = splashCtx.createLinearGradient(0, 0, 0, -185);
+              rg.addColorStop(0, dark ? `rgba(138,196,255,${rayA})` : `rgba(255,255,255,${rayA * 1.4})`);
+              rg.addColorStop(1, "rgba(255,255,255,0)");
+              splashCtx.fillStyle = rg;
+              splashCtx.beginPath(); splashCtx.moveTo(-12, 0); splashCtx.lineTo(12, 0); splashCtx.lineTo(38, -185); splashCtx.lineTo(-38, -185); splashCtx.closePath(); splashCtx.fill();
+            }
+            splashCtx.restore();
+          }
+
+          // Primary Cauchy RGB Chromatic-Dispersion Ring (R +3.5px, G 0px, Cyan -3.5px!)
+          if (rt < 0.92) {
+            const prog = rt / 0.92, easeOut = 1 - Math.pow(1 - prog, 3);
+            const baseRad = 32 + easeOut * 215;
+            const alpha = (1 - prog) * (1 - prog) * (dark ? 0.72 : 0.56);
+            const bands = [
+              { dr: 3.6, col: `rgba(244,90,126,${alpha})` },
+              { dr: 0.0, col: `rgba(52,211,153,${alpha})` },
+              { dr: -3.6, col: `rgba(56,162,255,${alpha})` },
+            ];
+            bands.forEach((b) => {
+              splashCtx.beginPath(); splashCtx.arc(cx, cy, Math.max(1, baseRad + b.dr), 0, Math.PI * 2);
+              splashCtx.strokeStyle = b.col; splashCtx.lineWidth = 2.4 * (1 - prog * 0.65); splashCtx.stroke();
+            });
+          }
+
+          // Secondary whisper caustic echo ring
+          if (rt > 0.12 && rt < 0.96) {
+            const p2 = (rt - 0.12) / 0.84, e2 = 1 - Math.pow(1 - p2, 2.6);
+            splashCtx.beginPath(); splashCtx.arc(cx, cy, 40 + e2 * 168, 0, Math.PI * 2);
+            splashCtx.strokeStyle = dark ? `rgba(255,255,255,${(1 - p2) * 0.24})` : `rgba(255,255,255,${(1 - p2) * 0.62})`;
+            splashCtx.lineWidth = 1.4; splashCtx.stroke();
+          }
+
+          // 14 Micro optical bokeh crystal motes drifting outward
+          if (rt < 0.95) {
+            const mp = rt / 0.95, me = 1 - Math.pow(1 - mp, 3), ma = (1 - mp) * 0.82;
+            SPLASH_MOTES.forEach((m) => {
+              const mx = cx + Math.cos(m.ang) * (36 + m.dist * me);
+              const my = cy + Math.sin(m.ang) * (36 + m.dist * me);
+              splashCtx.beginPath(); splashCtx.arc(mx, my, m.r * (1 - mp * 0.4), 0, Math.PI * 2);
+              splashCtx.fillStyle = dark ? `rgba(210,236,255,${ma})` : `rgba(255,255,255,${ma})`;
+              splashCtx.fill();
+            });
+          }
+        }
+      }
+
+      function runZeroClsHydration(ms = 320) {
+        if (activeTab !== 0) switchTab(0);
+        screenEl.classList.add("is-hydrating");
+        meniscus.level = 0.18; meniscus.target = 0.18; bridgeSpring.setImmediate(0);
+        focusRoller.set("00", true); flowRoller.set("0.0", true);
+        setTimeout(() => {
+          screenEl.classList.remove("is-hydrating");
+          const m = MONTHS[activeMonth];
+          focusRoller.set(String(m.focus), false); flowRoller.set(m.flow.toFixed(1), false);
+          meniscus.target = m.focus / 100; exciteMeniscus(6.4);
+          bridgeOpen = true; bridgeSpring.animateTo(1, 0, "tension");
+          document.getElementById("bridgeLbl").textContent = "双珠已连";
+          triggerHaptic("success");
+        }, ms);
+      }
+
+      function playFullLaunchSequence() {
+        splashTimers.forEach(clearTimeout); splashTimers = [];
+        if (activeTab !== 0) switchTab(0);
+        splashEl.classList.remove("is-gone", "is-exit", "is-emblem");
+        screenEl.classList.add("is-hydrating");
+        meniscus.level = 0.14; meniscus.target = 0.14; focusRoller.set("00", true); flowRoller.set("0.0", true); bridgeSpring.setImmediate(0);
+        splashRunning = true; splashStartTs = performance.now();
+
+        // Crisp 1.32s 3-Act Optical Reveal -> Instant Match-Cut Cascade!
+        splashTimers.push(setTimeout(() => {
+          splashEl.classList.add("is-emblem");
+          playLiquidSound("chime"); triggerHaptic("impactLight");
+        }, 380));
+        splashTimers.push(setTimeout(() => {
+          splashEl.classList.add("is-exit");
+          // Start cascading cards in DURING iris exit for seamless Apple match-cut!
+          screenEl.classList.remove("is-hydrating");
+          const m = MONTHS[activeMonth];
+          focusRoller.set(String(m.focus), false); flowRoller.set(m.flow.toFixed(1), false);
+          meniscus.target = m.focus / 100; exciteMeniscus(6.2);
+          bridgeOpen = true; bridgeSpring.animateTo(1, 0, "tension");
+          document.getElementById("bridgeLbl").textContent = "双珠已连";
+        }, 1140));
+        splashTimers.push(setTimeout(() => {
+          splashRunning = false; splashEl.classList.add("is-gone");
+        }, 1560));
+      }
+
+      /* === 5. Six-Month Rhythm Dataset + Optical Rolling Numerals === */
+      const MONTHS = [
+        { short: "五月", eye: "五月 · 沉稳启动", tag: "起步 +2", focus: 68, flow: 3.4, fSub: "早间 2.1h 连续" },
+        { short: "六月", eye: "六月 · 高效爬升", tag: "爬升 +6", focus: 74, flow: 3.9, fSub: "连续深潜块增加" },
+        { short: "七月", eye: "七月 · 轻度微调", tag: "回落 -3", focus: 71, flow: 3.6, fSub: "休整恢复创意储备" },
+        { short: "八月", eye: "八月 · 强势突破", tag: "跃升 +9", focus: 80, flow: 4.3, fSub: "核心作品密集交付" },
+        { short: "九月", eye: "九月 · 稳态高位", tag: "稳态 +2", focus: 82, flow: 4.4, fSub: "每日双段深度心流" },
+        { short: "十月", eye: "十月 · 充盈心流", tag: "心流跃升 +4", focus: 86, flow: 4.6, fSub: "日均心流 · 峰值" },
+      ];
+      let activeMonth = 5;
+
+      class OpticalRoller {
+        constructor(el, str) { this.el = el; this.slots = []; this.set(str, true); }
+        set(str, imm = false) {
+          const chars = String(str).split("");
+          if (this.slots.length !== chars.length) {
+            this.el.innerHTML = "";
+            this.slots = chars.map((ch) => {
+              const slot = document.createElement("span"); slot.className = "optic-slot";
+              if (/\d/.test(ch)) {
+                const reel = document.createElement("span"); reel.className = "optic-reel";
+                for (let d = 0; d <= 9; d++) { const s = document.createElement("span"); s.textContent = String(d); reel.appendChild(s); }
+                slot.appendChild(reel); this.el.appendChild(slot); return { digit: true, reel, val: -1 };
+              }
+              const s = document.createElement("span"); s.textContent = ch; slot.appendChild(s); this.el.appendChild(slot); return { digit: false };
+            });
+          }
+          chars.forEach((ch, i) => {
+            const s = this.slots[i];
+            if (s.digit) {
+              const n = parseInt(ch, 10);
+              if (s.val !== n) {
+                if (!imm) { s.reel.classList.add("is-blur"); setTimeout(() => s.reel.classList.remove("is-blur"), 220); }
+                s.reel.style.transform = `translate3d(0, -${n}em, 0)`; s.val = n;
+              }
+            }
+          });
+        }
+      }
+      const focusRoller = new OpticalRoller(document.getElementById("focusRoller"), String(MONTHS[activeMonth].focus));
+      const flowRoller = new OpticalRoller(document.getElementById("flowRoller"), MONTHS[activeMonth].flow.toFixed(1));
+
+      /* === 6. Human-Crafted Focus List (Zero Strikethrough + Sparkles + Long-Press Context Menu!) === */
+      const INITIAL_TASKS = [
+        {
+          id: "t1", title: "打磨空间液态光学规范 V3.0", sub: "空间光学 · 09:30", tag: "空间光学",
+          done: true, doneAt: "09:41", pinned: true,
+          desc: "以真同心大圆角、斯涅尔折射位移、Schlick 菲涅尔倒角与透射焦散底影，还原纯粹的 iOS 26 液态玻璃质感。",
+          steps: [{ t: "校对 55 / 64 / 68.5px 同心圆角", d: true }, { t: "调校弯月液面阻尼水波参数", d: true }, { t: "录屏校验日光/暗夜对比度", d: false }]
+        },
+        {
+          id: "t2", title: "录制《AI 实战 · LAB 02》对比镜头", sub: "视频制作 · 11:00", tag: "视频制作",
+          done: false, doneAt: "", pinned: false,
+          desc: "以 4:3 原生 60fps 实录开屏液态水滴加载、游标折射刻度、长按玻璃菜单与 2D/3D 玻璃实时对比。",
+          steps: [{ t: "录制开屏液态水滴落入镜头", d: false }, { t: "实拍长按上下文菜单与灵动岛专注", d: false }]
+        },
+        {
+          id: "t3", title: "校验开源仓库零隐私与字体门禁", sub: "开源打磨 · 14:30", tag: "开源打磨",
+          done: false, doneAt: "", pinned: false,
+          desc: "核验 100% 开源思源字体、零闭源字库回退与 16 项自动化体检满通过。",
+          steps: [{ t: "运行 audit.mjs 全量体检", d: true }, { t: "核对仓库级 noreply 邮箱配置", d: false }]
+        },
+      ];
+      let tasks = INITIAL_TASKS.map((t) => ({ ...t, steps: t.steps.map((s) => ({ ...s })) }));
+      let undoFnRef = null, sbTimer = 0;
+      const undoSnackbar = document.getElementById("undoSnackbar");
+      function showUndo(msg, undoFn = null) {
+        document.getElementById("sbMsg").textContent = msg; undoFnRef = undoFn;
+        document.getElementById("sbUndo").style.display = undoFn ? "inline-flex" : "none";
+        undoSnackbar.classList.add("is-visible");
+        clearTimeout(sbTimer); sbTimer = setTimeout(() => undoSnackbar.classList.remove("is-visible"), 4000);
+      }
+      document.getElementById("sbUndo").addEventListener("click", () => { if (undoFnRef) undoFnRef(); undoSnackbar.classList.remove("is-visible"); triggerHaptic("selection"); });
+
+      function spawnCheckSparkles(hitBtn) {
+        for (let i = 0; i < 6; i++) {
+          const ang = (i / 6) * Math.PI * 2 + 0.3;
+          const dist = 16 + Math.random() * 8;
+          const dot = document.createElement("span");
+          dot.className = "spark-dot";
+          dot.style.setProperty("--tx", `${(Math.cos(ang) * dist).toFixed(1)}px`);
+          dot.style.setProperty("--ty", `${(Math.sin(ang) * dist).toFixed(1)}px`);
+          hitBtn.appendChild(dot);
+          setTimeout(() => dot.remove(), 500);
+        }
+      }
+
+      function syncCompletionMood() {
+        const doneCount = tasks.filter((t) => t.done).length;
+        document.getElementById("doneRatioPill").textContent = `${doneCount}/${tasks.length} 已收尾`;
+        const allDone = tasks.length > 0 && doneCount === tasks.length;
+        if (allDone) {
+          document.getElementById("dateEyebrow").textContent = "今天的事都收尾啦 · 留点空白给自己";
+          focusRoller.set("99", false);
+          meniscus.target = 0.96;
+          exciteMeniscus(7.5);
+          playLiquidSound("chime");
+        } else {
+          const base = MONTHS[activeMonth];
+          document.getElementById("dateEyebrow").textContent = base.eye;
+          const bonus = Math.min(98, base.focus + (doneCount - 1) * 2);
+          focusRoller.set(String(bonus), false);
+          meniscus.target = bonus / 100;
+        }
+        updateHumanTime();
+      }
+
+      function toggleTaskDone(task, faceEl = null, hitEl = null) {
+        task.done = !task.done;
+        task.doneAt = task.done ? formatNowHHMM() : "";
+        if (faceEl && hitEl) {
+          faceEl.classList.toggle("is-done", task.done);
+          if (task.done) {
+            faceEl.classList.remove("is-celebrating");
+            void faceEl.offsetWidth;
+            faceEl.classList.add("is-celebrating");
+            spawnCheckSparkles(hitEl);
+          }
+        }
+        const doneCount = tasks.filter((x) => x.done).length;
+        playLiquidSound(task.done ? "doneStep" : "tick", Math.max(0, doneCount - 1));
+        exciteMeniscus(task.done ? 5.2 : 2.6);
+        triggerHaptic(task.done ? "success" : "selection");
+        setTimeout(() => { renderTaskList(); syncCompletionMood(); }, faceEl ? 280 : 0);
+      }
+
+      /* === Authentic iOS Long-Press 3D Context Menu === */
+      const ctxScrim = document.getElementById("ctxScrim");
+      let ctxTask = null;
+      function openContextMenu(task) {
+        ctxTask = task;
+        document.getElementById("ctxPrevTag").textContent = task.tag;
+        document.getElementById("ctxPrevTitle").textContent = task.title;
+        document.getElementById("ctxPrevSub").textContent = task.done ? `已完成于 ${task.doneAt || "刚刚"}` : task.sub;
+        document.getElementById("ctxPinTxt").textContent = task.pinned ? "取消优先标记" : "置顶标为优先";
+        document.getElementById("ctxDoneTxt").textContent = task.done ? "重新开启任务" : "标记为已完成";
+        ctxScrim.classList.add("is-open"); ctxScrim.setAttribute("aria-hidden", "false");
+        playLiquidSound("drop"); triggerHaptic("impactMedium");
+      }
+      function closeContextMenu() {
+        ctxScrim.classList.remove("is-open"); ctxScrim.setAttribute("aria-hidden", "true");
+        ctxTask = null;
+      }
+      ctxScrim.addEventListener("click", (e) => { if (e.target === ctxScrim) closeContextMenu(); });
+      document.getElementById("ctxActFocus").addEventListener("click", () => { const t = ctxTask; closeContextMenu(); if (t) startFocusActivity(t.title); });
+      document.getElementById("ctxActPin").addEventListener("click", () => {
+        if (!ctxTask) return;
+        ctxTask.pinned = !ctxTask.pinned;
+        if (ctxTask.pinned) { tasks = [ctxTask, ...tasks.filter((x) => x.id !== ctxTask.id)]; }
+        closeContextMenu(); renderTaskList(); playLiquidSound("tick"); triggerHaptic("selection");
+      });
+      document.getElementById("ctxActToggle").addEventListener("click", () => { const t = ctxTask; closeContextMenu(); if (t) toggleTaskDone(t); });
+      document.getElementById("ctxActArchive").addEventListener("click", () => {
+        if (!ctxTask) return;
+        const t = ctxTask, idx = tasks.findIndex((x) => x.id === t.id);
+        closeContextMenu();
+        tasks = tasks.filter((x) => x.id !== t.id); renderTaskList(); syncCompletionMood();
+        triggerHaptic("impactMedium");
+        showUndo(`已归档「${t.title.slice(0, 9)}…」`, () => { tasks.splice(idx, 0, t); renderTaskList(); syncCompletionMood(); });
+      });
+
+      function renderTaskList() {
+        const list = document.getElementById("iosTaskList");
+        list.innerHTML = "";
+        if (tasks.length === 0) {
+          list.innerHTML = `<div style="padding:22px 16px;text-align:center;font-size:13px;color:var(--ink-secondary);line-height:1.6;">今日聚焦已全部收尾，留一点慢呼吸给自己。<br><button class="sb-undo pressable" id="btnRestoreAll" style="margin-top:10px;">恢复示例队列</button></div>`;
+          document.getElementById("btnRestoreAll").addEventListener("click", () => {
+            tasks = INITIAL_TASKS.map((t) => ({ ...t, steps: t.steps.map((s) => ({ ...s })) }));
+            renderTaskList(); syncCompletionMood(); triggerHaptic("success");
+          });
+          return;
+        }
+        tasks.forEach((t, idx) => {
+          const row = document.createElement("div"); row.className = "swipe-row"; row.dataset.taskId = t.id;
+          const act = document.createElement("div"); act.className = "swipe-actions";
+          act.innerHTML = '<button class="swipe-del-btn">归档</button>';
+          const face = document.createElement("div"); face.className = `ios-row-face${t.done ? " is-done" : ""}`;
+          face.innerHTML = `
+            <button class="ios-check-hit" aria-label="切换完成"><span class="ios-check-circle">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+            </span></button>
+            <div class="ios-row-main">
+              <div class="ios-row-title-line">
+                ${t.pinned && !t.done ? '<span class="pin-dot" title="优先聚焦"></span>' : ''}
+                <div class="ios-row-title">${t.title}</div>
+              </div>
+              <div class="ios-row-sub">
+                <span>${t.sub}</span>
+                ${t.done ? `<span class="done-stamp">完成于 ${t.doneAt || "09:41"}</span>` : ''}
+              </div>
+            </div>
+            <svg class="ios-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>`;
+
+          const hitBtn = face.querySelector(".ios-check-hit");
+          hitBtn.addEventListener("click", (e) => { e.stopPropagation(); toggleTaskDone(t, face, hitBtn); });
+
+          act.querySelector(".swipe-del-btn").addEventListener("click", (e) => {
+            e.stopPropagation(); row.classList.add("is-removing");
+            const removed = { item: t, idx }; triggerHaptic("impactMedium");
+            setTimeout(() => {
+              tasks = tasks.filter((x) => x.id !== t.id); renderTaskList(); syncCompletionMood();
+              showUndo(`已归档「${t.title.slice(0, 9)}…」`, () => { tasks.splice(removed.idx, 0, removed.item); renderTaskList(); syncCompletionMood(); });
+            }, 260);
+          });
+
+          // Axis-locked horizontal swipe + Long-Press Context Menu!
+          let sx = 0, sy = 0, cx = 0, axis = null, moved = false, lpTimer = 0, lpFired = false;
+          const sp = new SpringDriver(0, "snappy", (x) => { cx = x; face.style.transform = `translate3d(${x}px,0,0)`; row.classList.toggle("is-revealing", x < -2); });
+
+          face.addEventListener("contextmenu", (e) => { e.preventDefault(); openContextMenu(t); });
+          face.addEventListener("pointerdown", (e) => {
+            if (e.target.closest(".ios-check-hit")) return;
+            sp.stop(); sx = e.clientX; sy = e.clientY; axis = null; moved = false; lpFired = false;
+            clearTimeout(lpTimer);
+            lpTimer = setTimeout(() => { if (!moved) { lpFired = true; openContextMenu(t); } }, 380);
+          });
+          face.addEventListener("pointermove", (e) => {
+            if (!sx && !sy) return;
+            const dx = e.clientX - sx, dy = e.clientY - sy;
+            if (Math.hypot(dx, dy) > 8) {
+              clearTimeout(lpTimer);
+              if (!axis) axis = Math.abs(dx) > Math.abs(dy) * 1.25 ? "x" : "y";
+            }
+            if (axis === "x") { moved = true; sp.setImmediate(Math.min(0, Math.max(-96, dx))); }
+          });
+          const endSw = () => { clearTimeout(lpTimer); if (axis === "x") sp.animateTo(cx < -44 ? -82 : 0, 0, "snappy"); sx = 0; sy = 0; axis = null; };
+          face.addEventListener("pointerup", endSw); face.addEventListener("pointercancel", endSw);
+
+          face.addEventListener("click", (e) => {
+            if (lpFired || moved || cx < -8 || e.target.closest(".ios-check-hit")) { if (cx < -8) sp.animateTo(0); return; }
+            openDetail(face, t);
+          });
+
+          row.appendChild(act); row.appendChild(face); list.appendChild(row);
+        });
+      }
+
+      /* === 7. TRUE APPLE iOS 26 ZOOM TRANSITION (Zero-Squash GPU Clip-Path + Mutually-Exclusive Content Choreography!) === */
+      const detailLayer = document.getElementById("detailLayer");
+      const detailScrim = document.getElementById("detailScrim");
+      const detailShadowShell = document.getElementById("detailShadowShell");
+      const detailRowVeil = document.getElementById("detailRowVeil");
+      const detailMorphGhost = document.getElementById("detailMorphGhost");
+      const detailInner = document.getElementById("detailInner");
+      const appMainLayer = document.getElementById("appMainLayer");
+
+      let activeDetailTask = null, activeOriginTaskId = null;
+      let zoomOriginRect = { top: 560, right: 18, bottom: 220, left: 18, w: 357, h: 66 };
+      let zoomOriginRowEl = null;
+
+      function measureOriginSlot(rowEl) {
+        const sr = screenEl.getBoundingClientRect();
+        const sc = Math.max(0.2, sr.width / Math.max(1, screenEl.offsetWidth));
+        const scrW = screenEl.offsetWidth || 393, scrH = screenEl.offsetHeight || 852;
+        const prevT = appMainLayer.style.transform, prevTr = appMainLayer.style.transition;
+        appMainLayer.style.transition = "none";
+        appMainLayer.style.transform = "scale(1)";
+        const r = rowEl.getBoundingClientRect();
+        appMainLayer.style.transform = prevT;
+        appMainLayer.style.transition = prevTr;
+        const left = (r.left - sr.left) / sc;
+        const top = (r.top - sr.top) / sc;
+        const w = r.width / sc;
+        const h = r.height / sc;
+        return {
+          left, top, w, h,
+          right: Math.max(0, scrW - (left + w)),
+          bottom: Math.max(0, scrH - (top + h)),
+        };
+      }
+
+      function applyZoomFrame(rawVal) {
+        const p = Math.max(0, Math.min(1, rawVal / 1000));
+        const o = zoomOriginRect;
+        const scrW = screenEl.offsetWidth || 393, scrH = screenEl.offsetHeight || 852;
+
+        // 1. Source row physically lifts off its slot (ZERO duplicate ghost behind expanding/contracting card!)
+        if (zoomOriginRowEl) {
+          zoomOriginRowEl.style.opacity = p > 0.004 ? "0" : "";
+        }
+
+        // 2. Home layer spatial depth recession (purely outside the opaque expanding window!)
+        appMainLayer.style.transition = "none";
+        appMainLayer.style.transform = p > 0.001 ? `scale(${(1 - 0.045 * p).toFixed(4)})` : "";
+        appMainLayer.style.filter = p > 0.001 ? `brightness(${(1 - 0.08 * p).toFixed(4)})` : "";
+
+        // 3. Soft backdrop scrim
+        detailScrim.style.display = p > 0.001 ? "block" : "none";
+        detailScrim.style.opacity = p.toFixed(4);
+
+        // 4. 100% OPAQUE GPU clip-path window morph (NEVER non-uniformly squashes text or corners!)
+        const curT = o.top * (1 - p);
+        const curR = o.right * (1 - p);
+        const curB = o.bottom * (1 - p);
+        const curL = o.left * (1 - p);
+        const curRad = 18 + (55 - 18) * p;
+        const curW = Math.max(1, scrW - curL - curR);
+        const curH = Math.max(1, scrH - curT - curB);
+
+        if (p >= 0.999) {
+          detailLayer.style.clipPath = "";
+          detailShadowShell.style.display = "none";
+        } else {
+          detailLayer.style.clipPath = `inset(${curT.toFixed(2)}px ${curR.toFixed(2)}px ${curB.toFixed(2)}px ${curL.toFixed(2)}px round ${curRad.toFixed(2)}px)`;
+          // Synchronized elevation shadow shell directly behind the opaque clipped window
+          detailShadowShell.style.display = p > 0.004 ? "block" : "none";
+          detailShadowShell.style.left = `${curL.toFixed(2)}px`;
+          detailShadowShell.style.top = `${curT.toFixed(2)}px`;
+          detailShadowShell.style.width = `${curW.toFixed(2)}px`;
+          detailShadowShell.style.height = `${curH.toFixed(2)}px`;
+          detailShadowShell.style.borderRadius = `${curRad.toFixed(2)}px`;
+          detailShadowShell.style.opacity = Math.sin(p * Math.PI).toFixed(4);
+        }
+
+        // 5. Card surface color crossfade (seamless white row surface -> luminous app canvas, ZERO pop!)
+        const veilOp = Math.max(0, Math.min(1, 1 - (p - 0.02) / 0.34));
+        detailRowVeil.style.opacity = veilOp.toFixed(4);
+
+        // 6. LOCKED-TO-CARD MUTUALLY-EXCLUSIVE CONTENT CHOREOGRAPHY (ZERO overlap, ZERO clipped mid-cards!)
+        //    - Row Ghost rides right at top of expanding/contracting card, visible ONLY in p ∈ [0.00, 0.24]
+        //    - Detail Content rides anchored to the moving card top (curT), visible ONLY in p ∈ [0.28, 1.00]
+        const ghostOp = Math.max(0, Math.min(1, 1 - p / 0.22));
+        const ghostShiftY = curT - o.top;
+        detailMorphGhost.style.opacity = ghostOp.toFixed(4);
+        detailMorphGhost.style.transform = `translate3d(0, ${ghostShiftY.toFixed(2)}px, 0)`;
+
+        const innerOp = Math.max(0, Math.min(1, (p - 0.25) / 0.34));
+        const innerShiftY = curT - 54 * (1 - p);
+        const innerScale = 0.94 + 0.06 * p;
+        detailInner.style.opacity = innerOp.toFixed(4);
+        detailInner.style.transform = p >= 0.999
+          ? ""
+          : `translate3d(0, ${innerShiftY.toFixed(2)}px, 0) scale(${innerScale.toFixed(4)})`;
+      }
+
+      const detailZoomSpring = new SpringDriver(0, "zoomOpen", applyZoomFrame, 10, 65);
+
+      function populateMorphGhost(cardEl, o) {
+        detailMorphGhost.className = `detail-morph-ghost${cardEl.classList.contains("is-done") ? " is-done" : ""}`;
+        detailMorphGhost.style.left = `${o.left.toFixed(2)}px`;
+        detailMorphGhost.style.top = `${o.top.toFixed(2)}px`;
+        detailMorphGhost.style.width = `${o.w.toFixed(2)}px`;
+        detailMorphGhost.style.height = `${o.h.toFixed(2)}px`;
+        detailMorphGhost.innerHTML = cardEl.innerHTML;
+      }
+
+      function flipOpenDetail(cardEl, detEl) {
+        zoomOriginRowEl = cardEl;
+        zoomOriginRect = measureOriginSlot(cardEl);
+        populateMorphGhost(cardEl, zoomOriginRect);
+
+        detEl.classList.add("is-open");
+        detEl.setAttribute("aria-hidden", "false");
+        detEl.style.transform = "";
+        detEl.style.opacity = "1";
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          detailZoomSpring.setImmediate(1000);
+          return;
+        }
+        // Start from exact resting card geometry and expand smoothly via interruptible spring
+        if (detailZoomSpring.x < 10) detailZoomSpring.setImmediate(0);
+        detailZoomSpring.animateTo(1000, detailZoomSpring.v, "zoomOpen");
+      }
+
+      function flipCloseDetail() {
+        if (!detailLayer.classList.contains("is-open")) return;
+        playLiquidSound("tick"); triggerHaptic("impactLight");
+
+        const originRow = activeOriginTaskId
+          ? document.querySelector(`.swipe-row[data-task-id="${activeOriginTaskId}"] .ios-row-face`)
+          : null;
+        if (!originRow || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          finishCloseDetail(); return;
+        }
+
+        zoomOriginRowEl = originRow;
+        zoomOriginRect = measureOriginSlot(originRow);
+        populateMorphGhost(originRow, zoomOriginRect);
+        detailLayer.style.transform = "";
+        detailLayer.style.opacity = "1";
+
+        detailZoomSpring.animateTo(0, detailZoomSpring.v, "zoomClose", () => {
+          finishCloseDetail();
+          originRow.classList.remove("is-return-echo");
+          void originRow.offsetWidth;
+          originRow.classList.add("is-return-echo");
+        });
+      }
+
+      function finishCloseDetail() {
+        detailZoomSpring.stop();
+        detailZoomSpring.x = 0; detailZoomSpring.v = 0; detailZoomSpring.target = 0;
+        if (zoomOriginRowEl) { zoomOriginRowEl.style.opacity = ""; zoomOriginRowEl = null; }
+        detailLayer.classList.remove("is-open"); detailLayer.setAttribute("aria-hidden", "true");
+        detailLayer.style.clipPath = ""; detailLayer.style.transform = ""; detailLayer.style.opacity = "";
+        detailScrim.style.display = "none"; detailScrim.style.opacity = "0";
+        detailShadowShell.style.display = "none";
+        detailRowVeil.style.opacity = "0"; detailMorphGhost.style.opacity = "0";
+        detailInner.style.opacity = "1"; detailInner.style.transform = "";
+        appMainLayer.style.transition = ""; appMainLayer.style.transform = ""; appMainLayer.style.filter = "";
+      }
+
+      function renderDetailSubsteps(task) {
+        const box = document.getElementById("detSubsteps");
+        box.innerHTML = "";
+        (task.steps || []).forEach((st) => {
+          const item = document.createElement("div");
+          item.className = `substep-item${st.d ? " is-done" : ""}`;
+          item.innerHTML = `<i class="substep-dot">${st.d ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>' : ''}</i><span>${st.t}</span>`;
+          item.addEventListener("click", () => {
+            st.d = !st.d; renderDetailSubsteps(task);
+            playLiquidSound(st.d ? "drop" : "tick"); triggerHaptic("selection");
+          });
+          box.appendChild(item);
+        });
+      }
+
+      function openDetail(el, t) {
+        activeDetailTask = t; activeOriginTaskId = t.id;
+        document.getElementById("detTag").textContent = t.done ? `${t.sub} · 完成于 ${t.doneAt || "09:41"}` : t.sub;
+        document.getElementById("detTitle").textContent = t.title;
+        document.getElementById("detDesc").textContent = t.desc;
+        renderDetailSubsteps(t);
+        playLiquidSound("tick"); triggerHaptic("selection");
+        flipOpenDetail(el, detailLayer);
+      }
+
+      document.getElementById("btnDetailBack").addEventListener("click", flipCloseDetail);
+      const launchFromDetail = () => {
+        const title = activeDetailTask?.title || "专注任务";
+        flipCloseDetail();
+        setTimeout(() => startFocusActivity(title), 320);
+      };
+      document.getElementById("btnDetailFocus").addEventListener("click", launchFromDetail);
+      document.getElementById("btnStartFocusBig").addEventListener("click", launchFromDetail);
+
+      function bindEdgeSwipeBack(detEl, underEl, onBack) {
+        let act = false, sx = 0, lx = 0, lt = 0, vel = 0, w = 393, sc = 1;
+        const sp = new SpringDriver(0, "smooth", (x) => {
+          const cl = Math.max(0, Math.min(w, x)), p = cl / w;
+          detEl.style.transform = `translate3d(${cl}px, 0, 0)`;
+          detailScrim.style.opacity = String(Math.max(0, 1 - p));
+          if (zoomOriginRowEl && p > 0.02) zoomOriginRowEl.style.opacity = "";
+          const underShift = -w * 0.30 * (1 - p);
+          underEl.style.transform = `translate3d(${underShift}px, 0, 0) scale(${0.955 + 0.045 * p})`;
+          underEl.style.filter = `brightness(${0.92 + 0.08 * p})`;
+        });
+        detEl.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button, a, input")) return;
+          const r = detEl.getBoundingClientRect();
+          sc = Math.max(0.2, r.width / Math.max(1, detEl.offsetWidth));
+          if ((e.clientX - r.left) / sc > 34) return;
+          w = detEl.offsetWidth || 393; sp.stop(); act = true; sx = lx = e.clientX; lt = performance.now(); vel = 0; detEl.setPointerCapture(e.pointerId);
+        });
+        detEl.addEventListener("pointermove", (e) => {
+          if (!act) return; const now = performance.now(), dt = Math.max(1, now - lt);
+          vel = (((e.clientX - lx) / sc) / dt) * 1000; lx = e.clientX; lt = now; sp.setImmediate(Math.max(0, (e.clientX - sx) / sc));
+        });
+        const end = () => {
+          if (!act) return; act = false;
+          if (vel > 480 || sp.x + projectVelocity(vel, 0.99) > w * 0.45) {
+            triggerHaptic("impactLight"); sp.animateTo(w, vel, "smooth", () => { onBack(); sp.setImmediate(0); });
+          } else sp.animateTo(0, vel, "snappy");
+        };
+        detEl.addEventListener("pointerup", end); detEl.addEventListener("pointercancel", end);
+      }
+      bindEdgeSwipeBack(detailLayer, appMainLayer, finishCloseDetail);
+
+      /* === 8. Multi-Detent Interruptible Spring Bottom Sheet (0.92 Backdrop Recession + Human AI Tip) === */
+      const appSheet = document.getElementById("appSheet"), sheetScrim = document.getElementById("sheetScrim");
+      let pickedChip = "空间光学";
+      document.querySelectorAll("#tagChipRow .tag-chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          document.querySelectorAll("#tagChipRow .tag-chip").forEach((x) => x.classList.remove("is-picked"));
+          c.classList.add("is-picked"); pickedChip = c.dataset.chip;
+          playLiquidSound("tick"); triggerHaptic("selection");
+        });
+      });
+
+      const sheetCtrl = (() => {
+        const closedY = () => (appSheet.offsetHeight || 560) + 24;
+        const medY = () => Math.round((appSheet.offsetHeight || 560) * 0.30);
+        let openSt = false, drag = false, sy = 0, oy = 0, ly = 0, lt = 0, vel = 0;
+        const sp = new SpringDriver(600, "snappy", (y) => {
+          const max = Math.max(1, closedY()), cl = Math.max(-42, Math.min(max, y)), p = Math.max(0, Math.min(1, 1 - cl / max));
+          appSheet.style.transform = `translate3d(0, ${cl}px, 0)`;
+          sheetScrim.style.opacity = String(p); sheetScrim.style.pointerEvents = p > 0.02 ? "auto" : "none";
+          appMainLayer.style.transform = `translate3d(0, ${10 * p}px, 0) scale(${1 - 0.08 * p})`;
+          appMainLayer.style.borderRadius = `${16 * p}px`;
+        });
+        function open() { openSt = true; appSheet.style.visibility = "visible"; appSheet.style.pointerEvents = "auto"; appSheet.setAttribute("aria-hidden", "false"); sp.setImmediate(closedY()); sp.animateTo(medY(), 0, "snappy"); playLiquidSound("tick"); triggerHaptic("impactLight"); }
+        function close(v0 = 0) { openSt = false; sp.animateTo(closedY(), v0, "snappy", () => { appSheet.style.visibility = "hidden"; appSheet.style.pointerEvents = "none"; appSheet.setAttribute("aria-hidden", "true"); appMainLayer.style.transform = ""; appMainLayer.style.borderRadius = ""; }); }
+        const h = appSheet.querySelector("[data-sheet-handle]");
+        h.addEventListener("pointerdown", (e) => { if (!openSt) return; sp.stop(); drag = true; sy = ly = e.clientY; oy = sp.x; lt = performance.now(); vel = 0; h.setPointerCapture(e.pointerId); });
+        h.addEventListener("pointermove", (e) => { if (!drag) return; const now = performance.now(), dt = Math.max(1, now - lt); vel = ((e.clientY - ly) / dt) * 1000; ly = e.clientY; lt = now; let ny = oy + (e.clientY - sy); if (ny < 0) ny = rubberBand(ny, 56, 0.55); sp.setImmediate(ny); });
+        const end = () => { if (!drag) return; drag = false; const max = closedY(), proj = sp.x + projectVelocity(vel, 0.99); if (vel > 520 || proj > max * 0.56) { triggerHaptic("impactLight"); close(vel); } else if (proj < medY() * 0.55 || vel < -420) sp.animateTo(0, vel, "snappy"); else sp.animateTo(medY(), vel, "snappy"); };
+        h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
+        sheetScrim.addEventListener("click", () => openSt && close(0));
+        return { open, close };
+      })();
+      document.getElementById("btnAdd").addEventListener("click", () => sheetCtrl.open());
+      document.getElementById("pulsePearl").addEventListener("click", () => sheetCtrl.open());
+
+      function submitNewTask(customVal = null) {
+        const inp = document.getElementById("sheetInput");
+        const val = (customVal || inp.value).trim() || "优化 iOS 26 液态玻璃交互";
+        tasks.unshift({
+          id: "t" + Date.now(), title: val, sub: `${pickedChip} · ${formatNowHHMM()}`, tag: pickedChip,
+          done: false, doneAt: "", pinned: false, desc: `${val}（由空间工作台实时写入）`,
+          steps: [{ t: "确认视觉与手势手感", d: false }, { t: "完成后在今日聚焦轻轻勾掉", d: false }]
+        });
+        inp.value = ""; renderTaskList(); syncCompletionMood(); exciteMeniscus(4.5); playLiquidSound("drop"); triggerHaptic("success"); sheetCtrl.close(0);
+      }
+      document.getElementById("btnSheetAdd").addEventListener("click", () => submitNewTask());
+      document.getElementById("btnAdoptTip").addEventListener("click", () => submitNewTask(currentTipTask));
+      document.getElementById("sheetInput").addEventListener("keydown", (e) => { if (e.key === "Enter") submitNewTask(); });
+
+      /* === 9. Floating Dock + Scroll-Driven Large Title Collapse & Dock Minimize === */
+      const dockWrap = document.getElementById("dockWrap"), dockEl = document.getElementById("liquidDock"), dockBubble = document.getElementById("dockWaterBubble");
+      const dockBtns = Array.from(dockEl.querySelectorAll(".dock-btn")), panes = Array.from(document.querySelectorAll("[data-pane]"));
+      const stickyBar = document.getElementById("stickyBar"), stickyTitle = document.getElementById("stickyTitle");
+      const tabNames = ["今日工作台", "光学液镜", "灵感语音舱", "节律星轨"];
+      let activeTab = 0;
+
+      const dockSpring = new SpringDriver(0, "tension", (x, v) => {
+        const w = (dockEl.clientWidth - 8) / 4;
+        const stretch = 1 + Math.min(0.28, Math.abs(v) * 0.00055), squash = 1 / Math.sqrt(stretch);
+        dockBubble.style.width = `${w}px`;
+        dockBubble.style.transform = `translate3d(${x}px, 0, 0) scale(${stretch.toFixed(3)}, ${squash.toFixed(3)})`;
+      });
+      function placeDock(idx, imm = false) {
+        const tx = idx * ((dockEl.clientWidth - 8) / 4);
+        if (imm) dockSpring.setImmediate(tx); else dockSpring.animateTo(tx, dockSpring.v, "tension");
+      }
+      function switchTab(idx) {
+        if (idx === activeTab) return; activeTab = idx;
+        dockBtns.forEach((b, i) => { b.classList.toggle("is-active", i === idx); b.setAttribute("aria-selected", String(i === idx)); });
+        panes.forEach((p, i) => p.classList.toggle("is-active", i === idx));
+        stickyTitle.textContent = tabNames[idx];
+        screenHost.scrollTop = 0; stickyBar.classList.remove("is-shown"); dockWrap.classList.remove("is-compact");
+        placeDock(idx); playLiquidSound("tick"); triggerHaptic("selection"); if (idx === 2) replayVoice();
+      }
+      dockBtns.forEach((b) => b.addEventListener("click", () => switchTab(Number(b.dataset.tab))));
+      window.addEventListener("resize", () => placeDock(activeTab, true));
+
+      const screenHost = document.getElementById("screenHost"), ptrRing = document.getElementById("ptrRing"), ptrArc = document.getElementById("ptrArc");
+      let lastSt = 0;
+      screenHost.addEventListener("scroll", () => {
+        const st = screenHost.scrollTop, delta = st - lastSt;
+        stickyBar.classList.toggle("is-shown", st > 38);
+        if (st > 52 && delta > 6) dockWrap.classList.add("is-compact");
+        else if (delta < -6 || st < 24) dockWrap.classList.remove("is-compact");
+        lastSt = st;
+      }, { passive: true });
+
+      let ptrSy = 0, ptrAct = false, ptrHit = false;
+      screenHost.addEventListener("pointerdown", (e) => { if (screenHost.scrollTop <= 0 && !e.target.closest("canvas")) { ptrSy = e.clientY; ptrAct = true; ptrHit = false; } });
+      screenHost.addEventListener("pointermove", (e) => {
+        if (!ptrAct) return; const dy = e.clientY - ptrSy; if (dy <= 0 || screenHost.scrollTop > 0) return;
+        const pull = rubberBand(dy, 96, 0.55), p = Math.min(1, pull / 56);
+        ptrRing.style.opacity = String(p); ptrRing.style.transform = `translate(-50%, ${-18 + pull * 0.48}px) scale(${0.75 + p * 0.25})`;
+        ptrArc.style.strokeDashoffset = String(53.4 * (1 - p));
+        if (pull >= 56 && !ptrHit) { ptrHit = true; playLiquidSound("drop"); triggerHaptic("impactMedium"); }
+      });
+      const endPtr = () => {
+        if (!ptrAct) return; ptrAct = false;
+        if (ptrHit) { runZeroClsHydration(680); showUndo("工作台光学数据已同步"); }
+        ptrRing.style.opacity = "0"; ptrRing.style.transform = "translate(-50%, -22px) scale(0.72)";
+      };
+      screenHost.addEventListener("pointerup", endPtr); screenHost.addEventListener("pointercancel", endPtr);
+
+      /* === 10. Vernier Scale + Meniscus + Liquid Bridge + Lenses + Voice + Orb === */
+      const vCanvas = document.getElementById("vernierCanvas"), vCtx = vCanvas.getContext("2d");
+      const vDrop = { x: 1, tx: 1, v: 0, wobble: 0, wobbleV: 0, dragging: false };
+      function selectMonth(idx, silent = false) {
+        const cl = Math.max(0, Math.min(MONTHS.length - 1, idx)), changed = cl !== activeMonth;
+        activeMonth = cl; vDrop.tx = cl / (MONTHS.length - 1);
+        const m = MONTHS[cl];
+        document.getElementById("dateEyebrow").textContent = m.eye;
+        document.getElementById("focusTag").textContent = m.tag;
+        document.getElementById("flowSub").textContent = m.fSub;
+        focusRoller.set(String(m.focus)); flowRoller.set(m.flow.toFixed(1));
+        meniscus.target = m.focus / 100; trendHover = cl;
+        document.getElementById("trendLbl").textContent = `${m.short} · ${m.focus} 分`;
+        if (changed) { exciteMeniscus(5.2); vDrop.wobbleV += 7.5; if (!silent) { playLiquidSound("tick"); triggerHaptic("selection"); } }
+      }
+      function renderVernier(dt) {
+        if (activeTab !== 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = vCanvas.clientWidth || 320, h = vCanvas.clientHeight || 50;
+        if (vCanvas.width !== Math.round(w * dpr)) { vCanvas.width = Math.round(w * dpr); vCanvas.height = Math.round(h * dpr); }
+        vCtx.setTransform(dpr, 0, 0, dpr, 0, 0); vCtx.clearRect(0, 0, w, h);
+        if (!vDrop.dragging) { vDrop.v += (-340 * (vDrop.x - vDrop.tx) - 18 * vDrop.v) * dt; vDrop.x += vDrop.v * dt; }
+        vDrop.wobbleV += (-320 * vDrop.wobble - 12 * vDrop.wobbleV) * dt; vDrop.wobble += vDrop.wobbleV * dt;
+        const padX = 20, span = w - padX * 2, cx = padX + Math.max(0, Math.min(1, vDrop.x)) * span, cy = 19;
+        const spx = Math.abs(vDrop.v * span), stretch = Math.max(0.86, Math.min(1.24, 1 + spx * 0.00042 + vDrop.wobble * 0.07));
+        const squash = 1 / stretch, rx = 20 * stretch, ry = 14.5 * squash, dark = isDark();
+
+        const cG = vCtx.createRadialGradient(cx, cy + 5, 1, cx, cy + 5, rx * 1.18);
+        cG.addColorStop(0, dark ? "rgba(138,196,255,0.36)" : "rgba(0,122,255,0.30)");
+        cG.addColorStop(0.58, dark ? "rgba(0,0,0,0.36)" : "rgba(11,28,58,0.12)"); cG.addColorStop(1, "transparent");
+        vCtx.fillStyle = cG; vCtx.beginPath(); vCtx.ellipse(cx, cy + 5, rx * 1.18, ry * 0.72, 0, 0, Math.PI * 2); vCtx.fill();
+
+        for (let i = 0; i <= 35; i++) {
+          const gx = padX + (i / 35) * span, major = i % 7 === 0, dx = gx - cx, normD = Math.abs(dx) / rx;
+          let drawX = gx, th = major ? 14 : 7, lw = major ? 1.2 : 0.8, al = major ? 0.56 : 0.24;
+          if (normD < 1) {
+            const bend = 1 + 0.42 * (1 - normD * normD);
+            drawX = cx + dx * bend; th *= 1 + 0.38 * Math.cos(normD * Math.PI * 0.5); lw += 0.65 * (1 - normD); al = 0.96;
+            if (normD > 0.54) { vCtx.beginPath(); vCtx.moveTo(drawX + 1.1, cy - th * 0.5); vCtx.lineTo(drawX + 1.1, cy + th * 0.5); vCtx.strokeStyle = "rgba(64,158,255,0.48)"; vCtx.lineWidth = lw; vCtx.stroke(); }
+          }
+          vCtx.beginPath(); vCtx.moveTo(drawX, cy - th * 0.5); vCtx.lineTo(drawX, cy + th * 0.5);
+          vCtx.strokeStyle = normD < 1 ? (dark ? `rgba(234,245,255,${al})` : `rgba(0,92,214,${al})`) : (dark ? `rgba(226,236,250,${al})` : `rgba(11,19,32,${al})`);
+          vCtx.lineWidth = lw; vCtx.lineCap = "round"; vCtx.stroke();
+        }
+        vCtx.font = '500 10px "Noto Sans SC", "Source Han Sans SC", sans-serif'; vCtx.textAlign = "center";
+        MONTHS.forEach((m, i) => { vCtx.fillStyle = i === activeMonth ? (dark ? "#8CC4FF" : "#006AE6") : (dark ? "rgba(220,230,245,0.46)" : "rgba(11,19,32,0.48)"); vCtx.fillText(m.short, padX + (i / 5) * span, 44); });
+
+        vCtx.save(); vCtx.translate(cx, cy); vCtx.scale(stretch, squash);
+        const dG = vCtx.createRadialGradient(-5, -5, 1.5, 0, 0, 20);
+        if (dark) { dG.addColorStop(0, "rgba(255,255,255,0.14)"); dG.addColorStop(0.66, "rgba(138,180,255,0.08)"); dG.addColorStop(0.88, "rgba(184,218,255,0.32)"); dG.addColorStop(1, "rgba(255,255,255,0.68)"); }
+        else { dG.addColorStop(0, "rgba(255,255,255,0.22)"); dG.addColorStop(0.62, "rgba(176,214,255,0.12)"); dG.addColorStop(0.86, "rgba(255,255,255,0.62)"); dG.addColorStop(1, "rgba(255,255,255,0.96)"); }
+        vCtx.beginPath(); vCtx.ellipse(0, 0, 20, 14.5, 0, 0, Math.PI * 2); vCtx.fillStyle = dG; vCtx.fill();
+        vCtx.lineWidth = 1.4; vCtx.strokeStyle = dark ? "rgba(230,242,255,0.84)" : "rgba(0,122,255,0.34)"; vCtx.stroke();
+        vCtx.beginPath(); vCtx.ellipse(0, 0, 17.4, 12, 0, -Math.PI * 0.86, -Math.PI * 0.22); vCtx.strokeStyle = "rgba(255,255,255,0.98)"; vCtx.lineWidth = 1.9; vCtx.lineCap = "round"; vCtx.stroke();
+        vCtx.beginPath(); vCtx.ellipse(0, 0, 17.2, 11.8, 0, Math.PI * 0.16, Math.PI * 0.72); vCtx.strokeStyle = dark ? "rgba(138,196,255,0.74)" : "rgba(0,122,255,0.44)"; vCtx.lineWidth = 1.5; vCtx.stroke();
+        vCtx.restore();
+      }
+      const toVU = (e) => { const r = vCanvas.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left - 20) / Math.max(1, r.width - 40))); };
+      vCanvas.addEventListener("pointerdown", (e) => { vDrop.dragging = true; vCanvas.setPointerCapture(e.pointerId); const u = toVU(e); vDrop.v = (u - vDrop.x) * 18; vDrop.x = u; selectMonth(Math.round(u * 5)); });
+      vCanvas.addEventListener("pointermove", (e) => { if (!vDrop.dragging) return; const u = toVU(e); vDrop.v = (u - vDrop.x) * 30; vDrop.x = u; selectMonth(Math.round(u * 5)); });
+      const endV = () => { if (vDrop.dragging) { vDrop.dragging = false; vDrop.wobbleV += 6; selectMonth(Math.round(vDrop.x * 5), true); } };
+      vCanvas.addEventListener("pointerup", endV); vCanvas.addEventListener("pointercancel", endV);
+
+      const meniscus = { level: 0.86, target: 0.86, amp: 2.2, phase: 0 };
+      const mCanvas = document.getElementById("meniscusCanvas"), mCtx = mCanvas.getContext("2d");
+      function exciteMeniscus(b = 5) { meniscus.amp = Math.min(8.5, meniscus.amp + b); }
+      document.getElementById("meniscusTap").addEventListener("click", () => { exciteMeniscus(6.2); playLiquidSound("drop"); triggerHaptic("impactLight"); });
+      function renderMeniscus(dt) {
+        if (activeTab !== 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = mCanvas.clientWidth || 320, h = mCanvas.clientHeight || 44;
+        if (mCanvas.width !== Math.round(w * dpr)) { mCanvas.width = Math.round(w * dpr); mCanvas.height = Math.round(h * dpr); }
+        mCtx.setTransform(dpr, 0, 0, dpr, 0, 0); mCtx.clearRect(0, 0, w, h);
+        meniscus.level += (meniscus.target - meniscus.level) * Math.min(1, dt * 6.5);
+        meniscus.amp = Math.max(0.65, meniscus.amp * Math.exp(-dt * 2)); meniscus.phase += dt * 4.4;
+        const by = h * (1 - (0.24 + meniscus.level * 0.58)), dark = isDark();
+        mCtx.strokeStyle = dark ? "rgba(255,255,255,0.16)" : "rgba(11,19,32,0.14)"; mCtx.lineWidth = 1;
+        for (let i = 1; i < 18; i++) { const tx = (w / 18) * i; mCtx.beginPath(); mCtx.moveTo(tx, h - 2); mCtx.lineTo(tx, h - 2 - (i % 3 === 0 ? 11 : 5)); mCtx.stroke(); }
+        mCtx.beginPath(); mCtx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 2) { const u = x / w, wall = -3.4 * Math.pow(Math.abs(u - 0.5) * 2, 4); mCtx.lineTo(x, by + wall + Math.sin(u * Math.PI * 3.8 + meniscus.phase) * meniscus.amp + Math.cos(u * Math.PI * 6.2 - meniscus.phase * 1.4) * meniscus.amp * 0.32); }
+        mCtx.lineTo(w, h); mCtx.closePath();
+        const g = mCtx.createLinearGradient(0, by - 4, 0, h);
+        if (dark) { g.addColorStop(0, "rgba(110,231,183,0.74)"); g.addColorStop(0.45, "rgba(24,182,126,0.52)"); g.addColorStop(1, "rgba(10,92,68,0.44)"); }
+        else { g.addColorStop(0, "rgba(255,255,255,0.82)"); g.addColorStop(0.24, "rgba(32,182,130,0.58)"); g.addColorStop(1, "rgba(14,132,90,0.52)"); }
+        mCtx.fillStyle = g; mCtx.fill();
+        mCtx.beginPath();
+        for (let x = 0; x <= w; x += 2) { const u = x / w, wall = -3.4 * Math.pow(Math.abs(u - 0.5) * 2, 4); const y = by + wall + Math.sin(u * Math.PI * 3.8 + meniscus.phase) * meniscus.amp + Math.cos(u * Math.PI * 6.2 - meniscus.phase * 1.4) * meniscus.amp * 0.32; if (x === 0) mCtx.moveTo(x, y); else mCtx.lineTo(x, y); }
+        mCtx.strokeStyle = dark ? "rgba(234,255,246,0.94)" : "rgba(255,255,255,0.98)"; mCtx.lineWidth = 1.9; mCtx.stroke();
+      }
+
+      let bridgeOpen = true;
+      const mgL = document.getElementById("mgL"), mgR = document.getElementById("mgR"), mgBtnL = document.getElementById("mgBtnL"), mgBtnR = document.getElementById("mgBtnR"), mgPlus = document.getElementById("mgPlus");
+      const bridgeSpring = new SpringDriver(1, "tension", (v) => {
+        const off = v * 46;
+        mgL.style.transform = `translate3d(${-off}px,0,0)`; mgR.style.transform = `translate3d(${off}px,0,0)`;
+        mgBtnL.style.transform = `translate3d(${-off}px,0,0) scale(${0.5 + 0.5 * Math.min(1, v)})`;
+        mgBtnR.style.transform = `translate3d(${off}px,0,0) scale(${0.5 + 0.5 * Math.min(1, v)})`;
+        mgBtnL.style.opacity = String(Math.min(1, v * 1.4)); mgBtnR.style.opacity = String(Math.min(1, v * 1.4));
+        mgPlus.style.transform = `rotate(${v * 45}deg)`;
+      });
+      bridgeSpring.setImmediate(1);
+      document.getElementById("mgBtnC").addEventListener("click", () => {
+        bridgeOpen = !bridgeOpen; bridgeSpring.animateTo(bridgeOpen ? 1 : 0, 0, "tension");
+        document.getElementById("bridgeLbl").textContent = bridgeOpen ? "双珠已连" : "已融合";
+        playLiquidSound("drop"); triggerHaptic(bridgeOpen ? "impactMedium" : "impactLight");
+      });
+      mgBtnL.addEventListener("click", () => switchTab(2));
+      mgBtnR.addEventListener("click", () => startFocusActivity(tasks.find((x) => !x.done)?.title || "深度专注会话"));
+
+      const pulseSw = document.getElementById("pulseSw");
+      pulseSw.addEventListener("click", () => {
+        const on = pulseSw.classList.toggle("is-on"); pulseSw.setAttribute("aria-checked", String(on));
+        document.getElementById("pulseLbl").textContent = on ? "脉冲中" : "已静默";
+        playLiquidSound("tick"); triggerHaptic("selection");
+      });
+
+      const padCanvas = document.getElementById("dropletPadCanvas"), padCtx = padCanvas.getContext("2d");
+      const padDrop = { x: 0.72, y: 0.30, tx: 0.72, ty: 0.30, vx: 0, vy: 0, wobble: 0, wobbleV: 0, dragging: false };
+      function renderRefractiveWaterDroplet(ctx, w, h, drop, dark) {
+        const cx = drop.x * w, cy = drop.y * h, spd = Math.hypot(drop.vx * w, drop.vy * h);
+        const ang = spd > 6 ? Math.atan2(drop.vy * h, drop.vx * w) : 0, baseR = 36;
+        const stretch = Math.max(0.85, Math.min(1.24, 1 + spd * 0.00042 + drop.wobble * 0.12)), squash = 1 / stretch;
+        if (labStretch) labStretch.textContent = `${stretch.toFixed(3)}×`;
+        const cA = Math.cos(-ang), sA = Math.sin(-ang);
+        const cG = ctx.createRadialGradient(cx + 4, cy + 10, 2, cx + 4, cy + 10, baseR * 1.3);
+        cG.addColorStop(0, dark ? "rgba(138,196,255,0.34)" : "rgba(0,122,255,0.30)"); cG.addColorStop(0.6, dark ? "rgba(0,0,0,0.38)" : "rgba(11,28,58,0.12)"); cG.addColorStop(1, "transparent");
+        ctx.fillStyle = cG; ctx.beginPath(); ctx.arc(cx + 4, cy + 10, baseR * 1.3, 0, Math.PI * 2); ctx.fill();
+        const cols = 17, rows = 9, px = 22, py = 24, sx = (w - px * 2) / (cols - 1), sy = (h - py * 2) / (rows - 1);
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const gx = px + c * sx, gy = py + r * sy, dx = gx - cx, dy = gy - cy;
+          const lx = (dx * cA - dy * sA) / (baseR * stretch), ly = (dx * sA + dy * cA) / (baseR * squash), normD = Math.hypot(lx, ly);
+          if (normD < 1.0) {
+            const bend = 1 + 0.54 * (1 - normD * normD), rLx = lx * bend * (baseR * stretch), rLy = ly * bend * (baseR * squash);
+            const fx = cx + rLx * Math.cos(ang) - rLy * Math.sin(ang), fy = cy + rLx * Math.sin(ang) + rLy * Math.cos(ang);
+            const magR = 1.9 + 2.3 * Math.cos(normD * Math.PI * 0.48), sh = 1 + 0.44 * Math.pow(normD, 2.2);
+            ctx.save(); ctx.translate(fx, fy); ctx.rotate(Math.atan2(fy - cy, fx - cx));
+            if (normD > 0.58) { ctx.beginPath(); ctx.ellipse(1.2, 0, magR / sh, magR * sh, 0, 0, Math.PI * 2); ctx.fillStyle = "rgba(64,158,255,0.56)"; ctx.fill(); }
+            ctx.beginPath(); ctx.ellipse(0, 0, magR / sh, magR * sh, 0, 0, Math.PI * 2); ctx.fillStyle = dark ? "rgba(255,255,255,0.96)" : "rgba(0,72,188,0.92)"; ctx.fill(); ctx.restore();
+          } else {
+            const g = Math.exp(-(dx * dx + dy * dy) / (2 * 64 * 64));
+            ctx.beginPath(); ctx.arc(gx, gy, 1.2 + g * 2.0, 0, Math.PI * 2);
+            ctx.fillStyle = dark ? `rgba(${Math.round(142 + g * 110)},${Math.round(180 + g * 74)},255,${0.15 + g * 0.78})` : `rgba(0,122,255,${(0.14 + g * 0.72) * 0.82})`; ctx.fill();
+          }
+        }
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang); ctx.scale(stretch, squash);
+        const grad = ctx.createRadialGradient(-baseR * 0.25, -baseR * 0.28, baseR * 0.08, 0, 0, baseR);
+        grad.addColorStop(0, dark ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.22)"); grad.addColorStop(0.68, dark ? "rgba(138,180,255,0.08)" : "rgba(148,196,255,0.12)");
+        grad.addColorStop(0.88, dark ? "rgba(186,218,255,0.32)" : "rgba(255,255,255,0.66)"); grad.addColorStop(1, dark ? "rgba(255,255,255,0.66)" : "rgba(255,255,255,0.98)");
+        ctx.beginPath(); ctx.arc(0, 0, baseR, 0, Math.PI * 2); ctx.fillStyle = grad; ctx.fill();
+        ctx.lineWidth = 1.6; ctx.strokeStyle = dark ? "rgba(232,244,255,0.84)" : "rgba(0,122,255,0.34)"; ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, baseR - 2.8, -Math.PI * 0.84, -Math.PI * 0.22); ctx.strokeStyle = "rgba(255,255,255,0.98)"; ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, baseR - 3.4, Math.PI * 0.16, Math.PI * 0.68); ctx.strokeStyle = dark ? "rgba(148,196,255,0.74)" : "rgba(0,122,255,0.44)"; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.restore();
+      }
+      const movePad = (e) => {
+        const r = padCanvas.getBoundingClientRect();
+        padDrop.tx = Math.max(0.14, Math.min(0.86, (e.clientX - r.left) / r.width));
+        padDrop.ty = Math.max(0.18, Math.min(0.82, (e.clientY - r.top) / r.height));
+        document.getElementById("quadLbl").textContent = padDrop.tx > 0.5 ? (padDrop.ty < 0.5 ? "立刻执行" : "重要沉淀") : (padDrop.ty < 0.5 ? "快速推进" : "稍后排期");
+      };
+      padCanvas.addEventListener("pointerdown", (e) => { padDrop.dragging = true; padCanvas.setPointerCapture(e.pointerId); movePad(e); playLiquidSound("tick"); triggerHaptic("selection"); });
+      padCanvas.addEventListener("pointermove", (e) => { if (padDrop.dragging) movePad(e); });
+      const endPad = () => { if (padDrop.dragging) { padDrop.dragging = false; padDrop.wobbleV += 8.2; playLiquidSound("drop"); triggerHaptic("impactLight"); } };
+      padCanvas.addEventListener("pointerup", endPad); padCanvas.addEventListener("pointercancel", endPad);
+
+      const sCanvas = document.getElementById("lensSliderCanvas"), sCtx = sCanvas.getContext("2d");
+      const lSlider = { x: 0.72, tx: 0.72, v: 0, dragging: false };
+      const dNames = ["轻度浏览", "稳态推进", "深度架构", "绝对心流"];
+      function renderSlider(dt) {
+        if (activeTab !== 1) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = sCanvas.clientWidth || 320, h = sCanvas.clientHeight || 74;
+        if (sCanvas.width !== Math.round(w * dpr)) { sCanvas.width = Math.round(w * dpr); sCanvas.height = Math.round(h * dpr); }
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0); sCtx.clearRect(0, 0, w, h);
+        lSlider.v += (-360 * (lSlider.x - lSlider.tx) - 22 * lSlider.v) * dt; lSlider.x += lSlider.v * dt;
+        const padX = 32, cx = padX + Math.max(0, Math.min(1, lSlider.x)) * (w - padX * 2), cy = h * 0.5, dark = isDark();
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 25; c++) {
+          const gx = 16 + (c / 24) * (w - 32), gy = 14 + (r / 4) * (h - 28), dx = (gx - cx) / 26, dy = (gy - cy) / 25;
+          if (Math.abs(dx) < 1 && Math.abs(dy) < 1) {
+            const dist = Math.min(1, Math.hypot(dx, dy)), bend = 1 + 0.34 * (1 - dist * dist);
+            sCtx.beginPath(); sCtx.roundRect(cx + dx * 26 * bend - 2.2, cy + dy * 25 * bend - 2.2, 4.4, 4.4, 1.6);
+            sCtx.fillStyle = dark ? "rgba(255,255,255,0.96)" : "rgba(0,72,188,0.92)"; sCtx.fill();
+          } else {
+            const g = Math.exp(-((gx - cx) * (gx - cx)) / (2 * 56 * 56));
+            sCtx.beginPath(); sCtx.roundRect(gx - 1.4, gy - 1.4, 2.8, 2.8, 1);
+            sCtx.fillStyle = dark ? `rgba(148,188,255,${0.18 + g * 0.64})` : `rgba(0,122,255,${0.15 + g * 0.58})`; sCtx.fill();
+          }
+        }
+        sCtx.save(); sCtx.translate(cx, cy);
+        const bg = sCtx.createLinearGradient(-26, -25, 26, 25);
+        bg.addColorStop(0, dark ? "rgba(255,255,255,0.26)" : "rgba(255,255,255,0.76)"); bg.addColorStop(0.5, dark ? "rgba(138,180,255,0.08)" : "rgba(196,222,255,0.14)"); bg.addColorStop(1, dark ? "rgba(180,214,255,0.28)" : "rgba(255,255,255,0.88)");
+        sCtx.beginPath(); sCtx.roundRect(-26, -25, 52, 50, 16); sCtx.fillStyle = bg; sCtx.fill();
+        sCtx.lineWidth = 1.7; sCtx.strokeStyle = dark ? "rgba(232,244,255,0.88)" : "rgba(0,122,255,0.42)"; sCtx.stroke();
+        sCtx.beginPath(); sCtx.moveTo(-13, -22.5); sCtx.lineTo(13, -22.5); sCtx.strokeStyle = "rgba(255,255,255,0.98)"; sCtx.lineWidth = 2.1; sCtx.lineCap = "round"; sCtx.stroke();
+        sCtx.restore();
+      }
+      const moveS = (e) => { const r = sCanvas.getBoundingClientRect(); lSlider.tx = Math.max(0, Math.min(1, (e.clientX - r.left - 32) / Math.max(1, r.width - 64))); document.getElementById("depthLbl").textContent = dNames[Math.min(3, Math.floor(lSlider.tx * 3.99))]; };
+      sCanvas.addEventListener("pointerdown", (e) => { lSlider.dragging = true; sCanvas.setPointerCapture(e.pointerId); moveS(e); playLiquidSound("tick"); triggerHaptic("selection"); });
+      sCanvas.addEventListener("pointermove", (e) => { if (lSlider.dragging) moveS(e); });
+      sCanvas.addEventListener("pointerup", () => { lSlider.dragging = false; });
+
+      const words = ["把", "iOS 26 液态玻璃", "的", "斯涅尔折射", "与", "弯月液面", "同步写入", "iPhone 16 Pro。"];
+      let vTimers = [];
+      function replayVoice() {
+        const el = document.getElementById("voiceText"); vTimers.forEach(clearTimeout); vTimers = []; el.innerHTML = "";
+        words.forEach((w, i) => { const sp = document.createElement("span"); sp.className = "v-word"; sp.textContent = w; el.appendChild(sp); vTimers.push(setTimeout(() => sp.classList.add("is-focus"), 100 + i * 200)); });
+      }
+      document.getElementById("btnReplayVoice").addEventListener("click", () => { playLiquidSound("tick"); triggerHaptic("selection"); replayVoice(); });
+
+      const vwCanvas = document.getElementById("voiceWaveCanvas"), vwCtx = vwCanvas.getContext("2d");
+      const vgCanvas = document.getElementById("voiceGlowCanvas"), vgCtx = vgCanvas.getContext("2d");
+      function renderVoice(t) {
+        if (activeTab !== 2) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), dark = isDark();
+        const w = vwCanvas.clientWidth || 310, h = vwCanvas.clientHeight || 54;
+        if (vwCanvas.width !== Math.round(w * dpr)) { vwCanvas.width = Math.round(w * dpr); vwCanvas.height = Math.round(h * dpr); }
+        vwCtx.setTransform(dpr, 0, 0, dpr, 0, 0); vwCtx.clearRect(0, 0, w, h);
+        (dark ? ["rgba(148,194,255,0.90)", "rgba(52,211,153,0.60)", "rgba(251,146,60,0.44)"] : ["rgba(0,122,255,0.84)", "rgba(19,143,102,0.56)", "rgba(223,107,32,0.42)"]).forEach((c, k) => {
+          vwCtx.beginPath();
+          for (let x = 0; x <= w; x += 3) { const u = x / w, y = h * 0.5 + Math.sin(u * (8 + k * 3) + t * (2.6 + k * 0.5)) * (14 - k * 3) * Math.sin(u * Math.PI); if (x === 0) vwCtx.moveTo(x, y); else vwCtx.lineTo(x, y); }
+          vwCtx.strokeStyle = c; vwCtx.lineWidth = k === 0 ? 2 : 1.3; vwCtx.stroke();
+        });
+        const gw = vgCanvas.clientWidth || 340, gh = vgCanvas.clientHeight || 86;
+        if (vgCanvas.width !== Math.round(gw * dpr)) { vgCanvas.width = Math.round(gw * dpr); vgCanvas.height = Math.round(gh * dpr); }
+        vgCtx.setTransform(dpr, 0, 0, dpr, 0, 0); vgCtx.clearRect(0, 0, gw, gh);
+        vgCtx.globalCompositeOperation = dark ? "lighter" : "source-over";
+        [{ x: gw * (0.3 + 0.14 * Math.sin(t)), c: dark ? "rgba(88,154,255,0.34)" : "rgba(0,122,255,0.18)" }, { x: gw * (0.65 + 0.12 * Math.cos(t)), c: dark ? "rgba(52,211,153,0.28)" : "rgba(19,143,102,0.16)" }].forEach((o) => {
+          const g = vgCtx.createRadialGradient(o.x, gh + 6, 4, o.x, gh + 6, 98); g.addColorStop(0, o.c); g.addColorStop(1, "transparent"); vgCtx.fillStyle = g; vgCtx.fillRect(0, 0, gw, gh);
+        });
+      }
+
+      const mTrack = document.getElementById("morphTrack"), mKnob = document.getElementById("morphKnob"), mFill = document.getElementById("morphFill"), mLbl = document.getElementById("morphLbl");
+      let mDrag = false, mSx = 0, mDone = false;
+      const mSp = new SpringDriver(0, "snappy", (x) => { mKnob.style.transform = `translate3d(${x}px,0,0)`; mFill.style.width = `${50 + x}px`; });
+      mKnob.addEventListener("pointerdown", (e) => {
+        if (mDone) { mDone = false; mLbl.textContent = "右滑将灵感写入今日聚焦"; document.getElementById("morphTitle").textContent = "拖滑晶体入库"; mSp.animateTo(0); return; }
+        mDrag = true; mSx = e.clientX; mKnob.setPointerCapture(e.pointerId);
+      });
+      mKnob.addEventListener("pointermove", (e) => { if (!mDrag) return; mSp.setImmediate(Math.max(0, Math.min(mTrack.clientWidth - 50, e.clientX - mSx))); });
+      const endM = () => {
+        if (!mDrag) return; mDrag = false; const max = mTrack.clientWidth - 50;
+        if (mSp.x > max * 0.72) { mDone = true; mSp.animateTo(max); mLbl.textContent = "已入库聚焦 · 轻点重置"; document.getElementById("morphTitle").textContent = "灵感已归档"; playLiquidSound("drop"); triggerHaptic("success"); }
+        else mSp.animateTo(0);
+      };
+      mKnob.addEventListener("pointerup", endM); mKnob.addEventListener("pointercancel", endM);
+
+      const orbCanvas = document.getElementById("thinkingOrbCanvas"), orbCtx = orbCanvas.getContext("2d");
+      const orbPts = [], gA = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < 200; i++) { const y = 1 - (i / 199) * 2, r = Math.sqrt(1 - y * y), th = gA * i; orbPts.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r }); }
+      const orb = { yaw: 0, pitch: 0.35, speed: 0.55, drag: false, lx: 0, ly: 0 };
+      orbCanvas.addEventListener("pointerdown", (e) => { orb.drag = true; orb.lx = e.clientX; orb.ly = e.clientY; orb.speed = 2.1; spawnRipple(e.clientX, e.clientY); playLiquidSound("drop"); triggerHaptic("impactLight"); });
+      window.addEventListener("pointermove", (e) => { if (!orb.drag) return; orb.yaw += (e.clientX - orb.lx) * 0.012; orb.pitch = Math.max(-1.1, Math.min(1.1, orb.pitch + (e.clientY - orb.ly) * 0.012)); orb.lx = e.clientX; orb.ly = e.clientY; }, { passive: true });
+      window.addEventListener("pointerup", () => { orb.drag = false; });
+
+      function renderOrb(dt) {
+        if (activeTab !== 3) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), s = 210;
+        if (orbCanvas.width !== Math.round(s * dpr)) { orbCanvas.width = Math.round(s * dpr); orbCanvas.height = Math.round(s * dpr); }
+        orbCtx.setTransform(dpr, 0, 0, dpr, 0, 0); orbCtx.clearRect(0, 0, s, s);
+        orb.speed += (0.55 - orb.speed) * Math.min(1, dt * 3); if (!orb.drag) orb.yaw += dt * orb.speed;
+        const cx = 105, cy = 105, rad = 74, dark = isDark();
+        for (let i = 0; i < 60; i++) {
+          const a = (i / 60) * Math.PI * 2 - Math.PI * 0.5, mj = i % 5 === 0;
+          orbCtx.beginPath(); orbCtx.moveTo(cx + Math.cos(a) * 96, cy + Math.sin(a) * 96); orbCtx.lineTo(cx + Math.cos(a) * (mj ? 88 : 92), cy + Math.sin(a) * (mj ? 88 : 92));
+          orbCtx.strokeStyle = mj ? (dark ? "rgba(186,216,255,0.56)" : "rgba(0,122,255,0.44)") : (dark ? "rgba(255,255,255,0.16)" : "rgba(11,19,32,0.16)");
+          orbCtx.lineWidth = mj ? 1.3 : 0.8; orbCtx.stroke();
+        }
+        const cyw = Math.cos(orb.yaw), syw = Math.sin(orb.yaw), cp = Math.cos(orb.pitch), sp = Math.sin(orb.pitch);
+        const proj = orbPts.map((p) => { const x1 = p.x * cyw - p.z * syw, z1 = p.x * syw + p.z * cyw; return { x: cx + x1 * rad, y: cy + (p.y * cp - z1 * sp) * rad, z: p.y * sp + z1 * cp }; }).sort((a, b) => a.z - b.z);
+        for (const p of proj) {
+          const d = (p.z + 1) * 0.5;
+          orbCtx.beginPath(); orbCtx.arc(p.x, p.y, 1.1 + d * 2.1, 0, Math.PI * 2);
+          orbCtx.fillStyle = dark ? `rgba(${Math.round(120 + d * 126)},${Math.round(188 + d * 64)},255,${0.15 + d * 0.82})` : `rgba(${Math.round(0 + d * 22)},${Math.round(98 + d * 68)},${Math.round(230 + d * 25)},${0.16 + d * 0.80})`;
+          orbCtx.fill();
+        }
+      }
+
+      function traceCR(ctx, pts) {
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+          ctx.bezierCurveTo(p1.x + (p2.x - p0.x) / 6, p1.y + (p2.y - p0.y) / 6, p2.x - (p3.x - p1.x) / 6, p2.y - (p3.y - p1.y) / 6, p2.x, p2.y);
+        }
+      }
+      const tCanvas = document.getElementById("trendCanvas"), tCtx = tCanvas.getContext("2d");
+      let trendHover = activeMonth;
+      function renderTrend() {
+        if (activeTab !== 3) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = tCanvas.clientWidth || 320, h = tCanvas.clientHeight || 164;
+        if (tCanvas.width !== Math.round(w * dpr)) { tCanvas.width = Math.round(w * dpr); tCanvas.height = Math.round(h * dpr); }
+        tCtx.setTransform(dpr, 0, 0, dpr, 0, 0); tCtx.clearRect(0, 0, w, h);
+        const dark = isDark(), px = 22, pt = 18, pb = 26;
+        const pts = MONTHS.map((m, i) => ({ x: px + (i / 5) * (w - px * 2), y: h - pb - ((m.focus - 60) / 32) * (h - pt - pb), m }));
+        tCtx.beginPath(); traceCR(tCtx, pts); tCtx.lineTo(pts[5].x, h - pb); tCtx.lineTo(pts[0].x, h - pb); tCtx.closePath();
+        const g = tCtx.createLinearGradient(0, pt, 0, h - pb); g.addColorStop(0, dark ? "rgba(52,211,153,0.34)" : "rgba(0,122,255,0.24)"); g.addColorStop(1, "transparent");
+        tCtx.fillStyle = g; tCtx.fill();
+        tCtx.beginPath(); traceCR(tCtx, pts); tCtx.strokeStyle = dark ? "#64A8FF" : "#007AFF"; tCtx.lineWidth = 2.2; tCtx.stroke();
+        const act = pts[trendHover];
+        tCtx.beginPath(); tCtx.moveTo(act.x, act.y + 8); tCtx.lineTo(act.x, h - pb); tCtx.strokeStyle = dark ? "rgba(255,255,255,0.22)" : "rgba(0,122,255,0.24)"; tCtx.lineWidth = 1; tCtx.stroke();
+        pts.forEach((p, i) => {
+          tCtx.beginPath(); tCtx.arc(p.x, p.y, i === trendHover ? 6.5 : 3.6, 0, Math.PI * 2);
+          tCtx.fillStyle = i === trendHover ? (dark ? "#B8D8FF" : "#FFFFFF") : (dark ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.88)");
+          tCtx.fill(); tCtx.lineWidth = i === trendHover ? 2.2 : 1.3; tCtx.strokeStyle = dark ? "#64A8FF" : "#007AFF"; tCtx.stroke();
+        });
+        tCtx.font = '500 10px "Noto Sans SC", "Source Han Sans SC", sans-serif'; tCtx.textAlign = "center";
+        pts.forEach((p, i) => { tCtx.fillStyle = i === trendHover ? (dark ? "#B8D8FF" : "#007AFF") : (dark ? "rgba(220,230,245,0.44)" : "rgba(11,19,32,0.46)"); tCtx.fillText(p.m.short, p.x, h - 8); });
+      }
+      const scrubT = (e) => { const r = tCanvas.getBoundingClientRect(); const idx = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left - 22) / Math.max(1, r.width - 44))) * 5); if (idx !== trendHover) { trendHover = idx; document.getElementById("trendLbl").textContent = `${MONTHS[idx].short} · ${MONTHS[idx].focus} 分`; playLiquidSound("tick"); triggerHaptic("selection"); } };
+      tCanvas.addEventListener("pointerdown", scrubT); tCanvas.addEventListener("pointermove", (e) => { if (e.buttons > 0) scrubT(e); });
+
+      /* === 11. Global DistortionWaves + Studio Bar === */
+      const rCanvas = document.getElementById("rippleCanvas"), rCtx = rCanvas.getContext("2d");
+      const ripples = [];
+      function spawnRipple(cx, cy) {
+        const r = screenEl.getBoundingClientRect();
+        ripples.push({ x: (cx - r.left) * (393 / Math.max(1, r.width)), y: (cy - r.top) * (852 / Math.max(1, r.height)), r: 6, a: 0.52 });
+      }
+      screenEl.addEventListener("pointerdown", (e) => spawnRipple(e.clientX, e.clientY), { passive: true });
+      function renderRipples(dt) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2), w = 393, h = 852;
+        if (rCanvas.width !== Math.round(w * dpr)) { rCanvas.width = Math.round(w * dpr); rCanvas.height = Math.round(h * dpr); }
+        rCtx.setTransform(dpr, 0, 0, dpr, 0, 0); rCtx.clearRect(0, 0, w, h);
+        const dark = isDark();
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i]; rp.r += dt * 155; rp.a -= dt * 1.15;
+          if (rp.a <= 0) { ripples.splice(i, 1); continue; }
+          rCtx.beginPath(); rCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          rCtx.strokeStyle = dark ? `rgba(148,198,255,${rp.a * 0.55})` : `rgba(0,122,255,${rp.a * 0.36})`; rCtx.lineWidth = 1.4; rCtx.stroke();
+        }
+      }
+
+      const stTheme = document.getElementById("stTheme"), themeSvg = document.getElementById("themeSvg");
+      function toggleTheme() {
+        const next = isDark() ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        stTheme.textContent = next === "light" ? "主题：原色钛 · 日光" : "主题：黑色钛 · 暗夜";
+        themeSvg.innerHTML = next === "light"
+          ? '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />'
+          : '<circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />';
+        exciteMeniscus(4.2); playLiquidSound("tick"); triggerHaptic("impactLight");
+      }
+      document.getElementById("btnTheme").addEventListener("click", toggleTheme); stTheme.addEventListener("click", toggleTheme);
+
+      let is3D = true;
+      const st3D = document.getElementById("st3D");
+      st3D.addEventListener("click", () => {
+        is3D = !is3D; screenEl.classList.toggle("flat-2d-compare", !is3D); st3D.classList.toggle("is-on", is3D);
+        st3D.textContent = is3D ? "玻璃：iOS 26 3D" : "玻璃：2D 扁平对比"; playLiquidSound("tick"); triggerHaptic("selection");
+      });
+
+      const stSound = document.getElementById("stSound");
+      stSound.addEventListener("click", () => {
+        soundOn = !soundOn; stSound.classList.toggle("is-on", soundOn);
+        stSound.textContent = soundOn ? "水滴微音效：开" : "水滴微音效：关";
+        if (soundOn) playLiquidSound("drop");
+      });
+
+      document.getElementById("stSplash").addEventListener("click", () => playFullLaunchSequence());
+      let tourId = 0;
+      document.getElementById("stTour").addEventListener("click", () => {
+        if (activeTab !== 0) switchTab(0);
+        clearInterval(tourId); let i = 0; selectMonth(0);
+        tourId = setInterval(() => { i++; if (i >= MONTHS.length) { clearInterval(tourId); return; } selectMonth(i); }, 720);
+      });
+
+      /* === 12. Master 60/120fps Loop === */
+      let prev = performance.now();
+      function frame(now) {
+        const dt = Math.min((now - prev) / 1000, 0.033), t = now / 1000; prev = now;
+        if (splashRunning) renderSplashFrame(now);
+        renderVernier(dt); renderMeniscus(dt);
+        if (activeTab === 1) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2), w = padCanvas.clientWidth || 320, h = padCanvas.clientHeight || 238;
+          if (padCanvas.width !== Math.round(w * dpr)) { padCanvas.width = Math.round(w * dpr); padCanvas.height = Math.round(h * dpr); }
+          padDrop.vx += (-280 * (padDrop.x - padDrop.tx) - 18 * padDrop.vx) * dt; padDrop.x += padDrop.vx * dt;
+          padDrop.vy += (-280 * (padDrop.y - padDrop.ty) - 18 * padDrop.vy) * dt; padDrop.y += padDrop.vy * dt;
+          padDrop.wobbleV += (-320 * padDrop.wobble - 12 * padDrop.wobbleV) * dt; padDrop.wobble += padDrop.wobbleV * dt;
+          padCtx.setTransform(dpr, 0, 0, dpr, 0, 0); padCtx.clearRect(0, 0, w, h);
+          renderRefractiveWaterDroplet(padCtx, w, h, padDrop, isDark());
+          renderSlider(dt);
+        }
+        renderVoice(t); renderOrb(dt); renderTrend();
+        if (ripples.length) renderRipples(dt);
+        requestAnimationFrame(frame);
+      }
+
+      renderTaskList(); updateHumanTime(); selectMonth(activeMonth, true); placeDock(0, true);
+      setInterval(updateHumanTime, 30000);
+      requestAnimationFrame(frame);
+      playFullLaunchSequence();
+    })();
+  </script>
+</body>
+</html>

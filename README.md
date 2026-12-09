@@ -9,6 +9,14 @@
 
 ---
 
+## 在线交互试玩（免下载，点开直接滑水滴、点原位缩放、放跨屏飞珠！）
+
+- **统一试玩大厅**：[https://gituser-ov.github.io/app-craft-pro/](https://gituser-ov.github.io/app-craft-pro/)
+- **手机端 iPhone 16 Pro V3 直达**：[https://gituser-ov.github.io/app-craft-pro/iphone.html](https://gituser-ov.github.io/app-craft-pro/iphone.html)（拖刻度尺看折射 · 拉液桥 · 点任务体验 0.20s 零重影原位缩放 · 勾选看翡翠星花）
+- **电脑端 Windows 11 Mica V3 直达**：[https://gituser-ov.github.io/app-craft-pro/windows.html](https://gituser-ov.github.io/app-craft-pro/windows.html)（点左下蓝键看翡翠小水滴跨屏起飞 · 切节律星轨试 24h 表镜与 4-4-6 呼吸复位）
+
+---
+
 ## 实机效果预览（单文件 HTML 离线双击秒开 · 18 项体检通过）
 
 | iPhone 16 Pro 真实比例（`393×852` 立体液态玻璃 + 刻度尺水滴 + 液桥） | Windows 11 日光 Mica 工作台（四极光场 + 二八法则 + 跨屏飞珠） | 极简 24h 节律表镜 × 三时段水滴张力切页 × 4-4-6 呼吸复位 |
@@ -74,6 +82,7 @@ app-craft-pro/
 ├── SKILL.md                                ← Agent 核心执行总纲（V3.0 空间液态光学双端规范）
 ├── STANDALONE_PROMPT.md                    ← 网页版 DeepSeek / 豆包 / ChatGPT 一键直用提示词
 ├── assets/                                 ← iPhone 16 Pro & Windows 11 实机 2× 渲染预览图
+├── docs/                                   ← GitHub Pages 在线试玩源码（index.html / iphone.html / windows.html）
 ├── scripts/
 │   ├── setup.mjs                           ← 上游 ui-ux-pro-max-skill 探测、盲区拦截与脱敏检索
 │   └── audit.mjs                           ← 零依赖 18 项 App 质感、手感与去 AI 味自动体检脚本
