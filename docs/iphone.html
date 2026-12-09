@@ -2267,12 +2267,16 @@
       document.getElementById("btnAdd").addEventListener("click", () => sheetCtrl.open());
       document.getElementById("pulsePearl").addEventListener("click", () => sheetCtrl.open());
 
+      function escHtml(s) {
+        return String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+      }
       function submitNewTask(customVal = null) {
         const inp = document.getElementById("sheetInput");
-        const val = (customVal || inp.value).trim() || "优化 iOS 26 液态玻璃交互";
+        const raw = (customVal || inp.value).trim() || "优化 iOS 26 液态玻璃交互";
+        const val = escHtml(raw);
         tasks.unshift({
-          id: "t" + Date.now(), title: val, sub: `${pickedChip} · ${formatNowHHMM()}`, tag: pickedChip,
-          done: false, doneAt: "", pinned: false, desc: `${val}（由空间工作台实时写入）`,
+          id: "t" + Date.now(), title: val, sub: `${escHtml(pickedChip)} · ${formatNowHHMM()}`, tag: pickedChip,
+          done: false, doneAt: "", pinned: false, desc: `${raw}（由空间工作台实时写入）`,
           steps: [{ t: "确认视觉与手势手感", d: false }, { t: "完成后在今日聚焦轻轻勾掉", d: false }]
         });
         inp.value = ""; renderTaskList(); syncCompletionMood(); exciteMeniscus(4.5); playLiquidSound("drop"); triggerHaptic("success"); sheetCtrl.close(0);
